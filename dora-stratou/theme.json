@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": false,
+		"color": {
+			"custom": false,
+			"customGradient": false,
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "seal", "name": "Seal", "color": "#63240f" },
+				{ "slug": "ink", "name": "Ink", "color": "#1f1a14" },
+				{ "slug": "ink-muted", "name": "Ink muted", "color": "#5e5446" },
+				{ "slug": "linen", "name": "Linen", "color": "#f6f1e7" },
+				{ "slug": "night", "name": "Night", "color": "#120e0b" },
+				{ "slug": "indigo", "name": "Indigo (school season)", "color": "#52668a" },
+				{ "slug": "ochre", "name": "Ochre (summer)", "color": "#c08a2b" }
+			]
+		},
+		"typography": {
+			"customFontSize": false,
+			"dropCap": false,
+			"fontFamilies": [
+				{ "slug": "display", "name": "Noto Serif Display", "fontFamily": "\"Noto Serif Display\", \"Noto Serif\", Georgia, serif" },
+				{ "slug": "sans", "name": "Commissioner", "fontFamily": "Commissioner, \"Noto Sans\", system-ui, sans-serif" }
+			],
+			"fontSizes": [
+				{ "slug": "small", "name": "Small", "size": "14px" },
+				{ "slug": "body", "name": "Body", "size": "17px" },
+				{ "slug": "lead", "name": "Lead", "size": "22px" },
+				{ "slug": "quote", "name": "Quote", "size": "24px" }
+			]
+		},
+		"layout": { "contentSize": "68ch", "wideSize": "1208px" },
+		"spacing": { "units": [ "px", "em", "rem" ] },
+		"blocks": {
+			"core/button": { "border": { "radius": false } }
+		}
+	},
+	"styles": {
+		"elements": {
+			"button": { "border": { "radius": "0" } }
+		}
+	}
+}

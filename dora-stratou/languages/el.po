@@ -1,0 +1,281 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Dora Stratou 0.1.0\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s, home"
+msgstr "%s, αρχική"
+
+msgid "All"
+msgstr "Όλα"
+
+msgid "All news"
+msgstr "Όλα τα νέα"
+
+msgid "All stories"
+msgstr "Όλες οι ιστορίες"
+
+msgid "Announcement"
+msgstr "Ανακοίνωση"
+
+msgid "Appearance and season"
+msgstr "Εμφάνιση και εποχή"
+
+msgid "Automatic"
+msgstr "Αυτόματα"
+
+msgid "Automatic: school from October to April, summer performances from May to September."
+msgstr "Αυτόματα: σχολή από Οκτώβριο έως Απρίλιο, θερινές παραστάσεις από Μάιο έως Σεπτέμβριο."
+
+msgid "Back to the home page"
+msgstr "Επιστροφή στην αρχική"
+
+msgid "Back to top"
+msgstr "Επιστροφή επάνω"
+
+msgid "Background photo (empty = archive photo)"
+msgstr "Φωτογραφία φόντου (κενό = φωτογραφία αρχείου)"
+
+msgid "Book"
+msgstr "Κράτηση"
+
+msgid "Button link"
+msgstr "Σύνδεσμος κουμπιού"
+
+msgid "Button text"
+msgstr "Κείμενο κουμπιού"
+
+msgid "Cancelled"
+msgstr "Ακυρώθηκε"
+
+msgid "Changed"
+msgstr "Αλλαγή"
+
+msgid "Classes"
+msgstr "Μαθήματα"
+
+msgid "Close menu"
+msgstr "Κλείσιμο μενού"
+
+msgid "Dark"
+msgstr "Σκούρο"
+
+msgid "Dark theme"
+msgstr "Σκούρο θέμα"
+
+msgid "Default colour theme"
+msgstr "Προεπιλεγμένο χρωματικό θέμα"
+
+msgid "Don't miss"
+msgstr "Μην χάσετε"
+
+msgid "Dora Stratou"
+msgstr "Δώρα Στράτου"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Filter"
+msgstr "Φίλτρο"
+
+msgid "Follow the visitor's device"
+msgstr "Όπως η συσκευή του επισκέπτη"
+
+msgid "Footer: office address and contact"
+msgstr "Υποσέλιδο: διεύθυνση και επικοινωνία γραμματείας"
+
+msgid "Footer: office heading"
+msgstr "Υποσέλιδο: τίτλος γραμματείας"
+
+msgid "Footer: social links"
+msgstr "Υποσέλιδο: κοινωνικά δίκτυα"
+
+msgid "Footer: the theatre"
+msgstr "Υποσέλιδο: το θέατρο"
+
+msgid "Footer: venue address"
+msgstr "Υποσέλιδο: διεύθυνση θεάτρου"
+
+msgid "Footer: venue heading"
+msgstr "Υποσέλιδο: τίτλος θεάτρου"
+
+msgid "Full"
+msgstr "Πλήρες"
+
+msgid "Full calendar"
+msgstr "Όλο το ημερολόγιο"
+
+msgid "Full name (footer)"
+msgstr "Πλήρης επωνυμία (υποσέλιδο)"
+
+msgid "Full programme"
+msgstr "Όλο το πρόγραμμα"
+
+msgid "Groups band: button"
+msgstr "Ομάδες: κουμπί"
+
+msgid "Groups band: label"
+msgstr "Ομάδες: ετικέτα"
+
+msgid "Groups band: link"
+msgstr "Ομάδες: σύνδεσμος"
+
+msgid "Groups band: text"
+msgstr "Ομάδες: κείμενο"
+
+msgid "Groups band: title"
+msgstr "Ομάδες: τίτλος"
+
+msgid "Header name, line 1"
+msgstr "Όνομα στην κεφαλίδα, γραμμή 1"
+
+msgid "Header name, line 2"
+msgstr "Όνομα στην κεφαλίδα, γραμμή 2"
+
+msgid "Hero photo caption"
+msgstr "Λεζάντα φωτογραφίας"
+
+msgid "Home hero: school season"
+msgstr "Αρχική: περίοδος σχολής"
+
+msgid "Home hero: summer"
+msgstr "Αρχική: καλοκαίρι"
+
+msgid "Home page season"
+msgstr "Εποχή αρχικής σελίδας"
+
+msgid "I'm interested in"
+msgstr "Με ενδιαφέρουν"
+
+msgid "Language"
+msgstr "Γλώσσα"
+
+msgid "Life at the theatre"
+msgstr "Η ζωή στο θέατρο"
+
+msgid "Light"
+msgstr "Ανοιχτό"
+
+msgid "Light theme"
+msgstr "Ανοιχτό θέμα"
+
+msgid "Line under the title"
+msgstr "Γραμμή κάτω από τον τίτλο"
+
+msgid "Main menu"
+msgstr "Κύριο μενού"
+
+msgid "Menu"
+msgstr "Μενού"
+
+msgid "More info"
+msgstr "Πληροφορίες"
+
+msgid "Name, groups, contact"
+msgstr "Όνομα, ομάδες, επικοινωνία"
+
+msgid "News"
+msgstr "Νέα"
+
+msgid "Newsletter"
+msgstr "Ενημερωτικό δελτίο"
+
+msgid "Newsletter text"
+msgstr "Κείμενο ενημερωτικού δελτίου"
+
+msgid "Nothing here yet."
+msgstr "Δεν υπάρχει τίποτα ακόμη."
+
+msgid "Nothing scheduled in this category yet."
+msgstr "Δεν υπάρχει ακόμη πρόγραμμα σε αυτή την κατηγορία."
+
+msgid "Now at the theatre"
+msgstr "Τώρα στο θέατρο"
+
+msgid "Online booking is coming soon. Until then, please contact the box office or the school office."
+msgstr "Οι ηλεκτρονικές κρατήσεις έρχονται σύντομα. Μέχρι τότε, επικοινωνήστε με το ταμείο ή τη γραμματεία της σχολής."
+
+msgid "Past"
+msgstr "Παρελθόν"
+
+msgid "Past programme"
+msgstr "Προηγούμενο πρόγραμμα"
+
+msgid "Performances"
+msgstr "Παραστάσεις"
+
+msgid "Programme"
+msgstr "Πρόγραμμα"
+
+msgid "Register"
+msgstr "Εγγραφή"
+
+msgid "School season"
+msgstr "Περίοδος σχολής"
+
+msgid "Search"
+msgstr "Αναζήτηση"
+
+msgid "Search for"
+msgstr "Αναζήτηση για"
+
+msgid "Search: %s"
+msgstr "Αναζήτηση: %s"
+
+msgid "Secondary link"
+msgstr "Δευτερεύων σύνδεσμος"
+
+msgid "Secondary link text"
+msgstr "Κείμενο δευτερεύοντος συνδέσμου"
+
+msgid "Sign-up opens soon."
+msgstr "Οι εγγραφές ανοίγουν σύντομα."
+
+msgid "Skip to content"
+msgstr "Μετάβαση στο περιεχόμενο"
+
+msgid "Small label above the title"
+msgstr "Μικρή ετικέτα πάνω από τον τίτλο"
+
+msgid "Subscribe"
+msgstr "Εγγραφή"
+
+msgid "Summer season"
+msgstr "Θερινή περίοδος"
+
+msgid "The new programme will be announced soon."
+msgstr "Το νέο πρόγραμμα θα ανακοινωθεί σύντομα."
+
+msgid "The theatre"
+msgstr "Το θέατρο"
+
+msgid "This page could not be found"
+msgstr "Η σελίδα δεν βρέθηκε"
+
+msgid "Time"
+msgstr "Ώρα"
+
+msgid "Title"
+msgstr "Τίτλος"
+
+msgid "Top bar"
+msgstr "Πάνω γραμμή"
+
+msgid "Upcoming"
+msgstr "Προσεχώς"
+
+msgid "Visitors can still switch; their choice is remembered on their device."
+msgstr "Οι επισκέπτες μπορούν να το αλλάξουν· η επιλογή τους μένει στη συσκευή τους."
+
+msgid "When"
+msgstr "Πότε"
+
+msgid "Where"
+msgstr "Πού"
+
+msgid "Workshops"
+msgstr "Εργαστήρια"

@@ -1,0 +1,239 @@
+<?php
+/**
+ * Post meta for programme entries and stories, plus a plain meta box.
+ *
+ * Every field is registered with show_in_rest so the secretariat assistant
+ * (planned as a separate Nooscope module) can read and write it over REST.
+ *
+ * @package DoraStratouCore
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Field definitions. type: date | time | text | url | select | bool.
+ */
+function ds_core_event_fields(): array {
+	return array(
+		'ds_start'       => array(
+			'label' => __( 'Start date', 'dora-stratou-core' ),
+			'type'  => 'date',
+			'help'  => __( 'First (or only) date. Entries are listed by this date.', 'dora-stratou-core' ),
+		),
+		'ds_end'         => array(
+			'label' => __( 'End date', 'dora-stratou-core' ),
+			'type'  => 'date',
+			'help'  => __( 'Optional. For runs, courses and multi-day workshops.', 'dora-stratou-core' ),
+		),
+		'ds_time'        => array(
+			'label' => __( 'Time', 'dora-stratou-core' ),
+			'type'  => 'text',
+			'help'  => __( 'Free text, e.g. 21:30 or Tue & Thu 18:00.', 'dora-stratou-core' ),
+		),
+		'ds_venue'       => array(
+			'label' => __( 'Venue', 'dora-stratou-core' ),
+			'type'  => 'text',
+		),
+		'ds_action'      => array(
+			'label'   => __( 'Main action', 'dora-stratou-core' ),
+			'type'    => 'select',
+			'choices' => array(
+				'book'     => __( 'Book', 'dora-stratou-core' ),
+				'register' => __( 'Register', 'dora-stratou-core' ),
+				'info'     => __( 'More info', 'dora-stratou-core' ),
+				'none'     => __( 'None', 'dora-stratou-core' ),
+			),
+			'default' => 'book',
+		),
+		'ds_action_url'  => array(
+			'label' => __( 'Action link', 'dora-stratou-core' ),
+			'type'  => 'url',
+			'help'  => __( 'Optional external link (ticketing, form). Empty uses the site booking placeholder.', 'dora-stratou-core' ),
+		),
+		'ds_status'      => array(
+			'label'   => __( 'Status', 'dora-stratou-core' ),
+			'type'    => 'select',
+			'choices' => array(
+				'scheduled' => __( 'Scheduled', 'dora-stratou-core' ),
+				'changed'   => __( 'Changed', 'dora-stratou-core' ),
+				'cancelled' => __( 'Cancelled', 'dora-stratou-core' ),
+				'soldout'   => __( 'Sold out / full', 'dora-stratou-core' ),
+			),
+			'default' => 'scheduled',
+		),
+		'ds_status_note' => array(
+			'label' => __( 'Status note', 'dora-stratou-core' ),
+			'type'  => 'text',
+			'help'  => __( 'Shown next to the entry, e.g. "Moved to 22:00".', 'dora-stratou-core' ),
+		),
+		'ds_featured'    => array(
+			'label' => __( 'Feature on the home page ("Don\'t miss")', 'dora-stratou-core' ),
+			'type'  => 'bool',
+		),
+	);
+}
+
+function ds_core_story_fields(): array {
+	return array(
+		'ds_label'    => array(
+			'label' => __( 'Label', 'dora-stratou-core' ),
+			'type'  => 'text',
+			'help'  => __( 'Short tag shown above the title, e.g. "Video · 6′" or "Audio".', 'dora-stratou-core' ),
+		),
+		'ds_featured' => array(
+			'label' => __( 'Lead story on the home page', 'dora-stratou-core' ),
+			'type'  => 'bool',
+		),
+	);
+}
+
+function ds_core_sanitize_field( $value, array $field ) {
+	switch ( $field['type'] ) {
+		case 'date':
+			$value = sanitize_text_field( (string) $value );
+			return preg_match( '/^\d{4}-\d{2}-\d{2}$/', $value ) ? $value : '';
+		case 'url':
+			return esc_url_raw( (string) $value );
+		case 'select':
+			return array_key_exists( (string) $value, $field['choices'] ) ? (string) $value : ( $field['default'] ?? '' );
+		case 'bool':
+			return (bool) $value;
+		default:
+			return sanitize_text_field( (string) $value );
+	}
+}
+
+function ds_core_register_meta(): void {
+	$sets = array(
+		'ds_event' => ds_core_event_fields(),
+		'ds_story' => ds_core_story_fields(),
+	);
+	foreach ( $sets as $post_type => $fields ) {
+		foreach ( $fields as $key => $field ) {
+			register_post_meta(
+				$post_type,
+				$key,
+				array(
+					'type'              => 'bool' === $field['type'] ? 'boolean' : 'string',
+					'single'            => true,
+					'show_in_rest'      => true,
+					'default'           => 'bool' === $field['type'] ? false : ( $field['default'] ?? '' ),
+					'sanitize_callback' => static fn( $v ) => ds_core_sanitize_field( $v, $field ),
+					'auth_callback'     => static fn() => current_user_can( 'edit_posts' ),
+				)
+			);
+		}
+	}
+}
+add_action( 'init', 'ds_core_register_meta' );
+
+/* ------------------------------------------------------------------ */
+/* Meta box                                                            */
+/* ------------------------------------------------------------------ */
+
+add_action(
+	'add_meta_boxes',
+	static function () {
+		add_meta_box( 'ds_event_details', __( 'Programme details', 'dora-stratou-core' ), 'ds_core_render_box', 'ds_event', 'normal', 'high', array( 'fields' => ds_core_event_fields() ) );
+		add_meta_box( 'ds_story_details', __( 'Story details', 'dora-stratou-core' ), 'ds_core_render_box', 'ds_story', 'side', 'default', array( 'fields' => ds_core_story_fields() ) );
+	}
+);
+
+function ds_core_render_box( WP_Post $post, array $box ): void {
+	wp_nonce_field( 'ds_core_meta', 'ds_core_meta_nonce' );
+	echo '<div class="ds-core-fields" style="display:grid;gap:12px">';
+	foreach ( $box['args']['fields'] as $key => $field ) {
+		$value = get_post_meta( $post->ID, $key, true );
+		$id    = 'ds-' . $key;
+		echo '<p style="margin:0">';
+		if ( 'bool' === $field['type'] ) {
+			printf(
+				'<label for="%1$s"><input type="checkbox" id="%1$s" name="%2$s" value="1" %3$s> %4$s</label>',
+				esc_attr( $id ),
+				esc_attr( $key ),
+				checked( (bool) $value, true, false ),
+				esc_html( $field['label'] )
+			);
+		} else {
+			printf( '<label for="%s" style="display:block;font-weight:600;margin-bottom:4px">%s</label>', esc_attr( $id ), esc_html( $field['label'] ) );
+			if ( 'select' === $field['type'] ) {
+				$value = $value ? $value : ( $field['default'] ?? '' );
+				printf( '<select id="%1$s" name="%2$s">', esc_attr( $id ), esc_attr( $key ) );
+				foreach ( $field['choices'] as $k => $label ) {
+					printf( '<option value="%s" %s>%s</option>', esc_attr( $k ), selected( $value, $k, false ), esc_html( $label ) );
+				}
+				echo '</select>';
+			} else {
+				$type = array(
+					'date' => 'date',
+					'url'  => 'url',
+				)[ $field['type'] ] ?? 'text';
+				printf( '<input class="widefat" type="%1$s" id="%2$s" name="%3$s" value="%4$s">', esc_attr( $type ), esc_attr( $id ), esc_attr( $key ), esc_attr( (string) $value ) );
+			}
+		}
+		if ( ! empty( $field['help'] ) ) {
+			printf( '<span class="description" style="display:block">%s</span>', esc_html( $field['help'] ) );
+		}
+		echo '</p>';
+	}
+	echo '</div>';
+}
+
+add_action(
+	'save_post',
+	static function ( int $post_id, WP_Post $post ) {
+		if ( ! isset( $_POST['ds_core_meta_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['ds_core_meta_nonce'] ), 'ds_core_meta' ) ) {
+			return;
+		}
+		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+		$fields = 'ds_event' === $post->post_type ? ds_core_event_fields() : ( 'ds_story' === $post->post_type ? ds_core_story_fields() : array() );
+		foreach ( $fields as $key => $field ) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per field type.
+			$raw = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : ( 'bool' === $field['type'] ? false : '' );
+			update_post_meta( $post_id, $key, ds_core_sanitize_field( $raw, $field ) );
+		}
+	},
+	10,
+	2
+);
+
+/* Admin list: show the start date and status. */
+add_filter(
+	'manage_ds_event_posts_columns',
+	static function ( array $cols ): array {
+		$cols['ds_start']  = __( 'Date', 'dora-stratou-core' );
+		$cols['ds_status'] = __( 'Status', 'dora-stratou-core' );
+		return $cols;
+	}
+);
+add_action(
+	'manage_ds_event_posts_custom_column',
+	static function ( string $col, int $post_id ) {
+		if ( 'ds_start' === $col ) {
+			echo esc_html( (string) get_post_meta( $post_id, 'ds_start', true ) );
+		} elseif ( 'ds_status' === $col ) {
+			$s = get_post_meta( $post_id, 'ds_status', true );
+			echo esc_html( ds_core_event_fields()['ds_status']['choices'][ $s ] ?? '' );
+		}
+	},
+	10,
+	2
+);
+add_filter(
+	'manage_edit-ds_event_sortable_columns',
+	static function ( array $cols ): array {
+		$cols['ds_start'] = 'ds_start';
+		return $cols;
+	}
+);
+add_action(
+	'pre_get_posts',
+	static function ( WP_Query $q ) {
+		if ( is_admin() && $q->is_main_query() && 'ds_start' === $q->get( 'orderby' ) ) {
+			$q->set( 'meta_key', 'ds_start' );
+			$q->set( 'orderby', 'meta_value' );
+		}
+	}
+);

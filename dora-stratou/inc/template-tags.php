@@ -1,0 +1,233 @@
+<?php
+/**
+ * Template helpers.
+ *
+ * @package DoraStratou
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** Whether the Dora Stratou Core plugin is active. */
+function ds_has_core(): bool {
+	return function_exists( 'ds_core_upcoming_events' );
+}
+
+/**
+ * The seal, drawn as a CSS mask in the current text colour.
+ * Decorative by default; pass a label when it is the only content of a link.
+ */
+function ds_seal( string $class = '', string $label = '' ): void {
+	printf(
+		'<span class="seal %1$s" %2$s></span>',
+		esc_attr( $class ),
+		$label ? 'role="img" aria-label="' . esc_attr( $label ) . '"' : 'aria-hidden="true"'
+	);
+}
+
+/** Day and short month of an entry, in the current locale. */
+function ds_event_date_parts( int $post_id ): array {
+	$start = (string) get_post_meta( $post_id, 'ds_start', true );
+	if ( ! $start ) {
+		return array(
+			'day'      => '',
+			'month'    => '',
+			'datetime' => '',
+		);
+	}
+	$ts = strtotime( $start . ' 12:00:00' );
+	return array(
+		'day'      => wp_date( 'j', $ts ),
+		'month'    => wp_date( 'M', $ts ),
+		'datetime' => $start,
+	);
+}
+
+/** "12 – 30 Jun" style range for cards. */
+function ds_event_date_range( int $post_id ): string {
+	$start = (string) get_post_meta( $post_id, 'ds_start', true );
+	$end   = (string) get_post_meta( $post_id, 'ds_end', true );
+	if ( ! $start ) {
+		return '';
+	}
+	$s = strtotime( $start . ' 12:00:00' );
+	if ( ! $end || $end === $start ) {
+		return wp_date( 'j M Y', $s );
+	}
+	$e = strtotime( $end . ' 12:00:00' );
+	if ( wp_date( 'Y-m', $s ) === wp_date( 'Y-m', $e ) ) {
+		return wp_date( 'j', $s ) . ' – ' . wp_date( 'j M Y', $e );
+	}
+	return wp_date( 'j M', $s ) . ' – ' . wp_date( 'j M Y', $e );
+}
+
+/** Venue · time line. */
+function ds_event_where( int $post_id ): string {
+	$parts = array_filter(
+		array(
+			(string) get_post_meta( $post_id, 'ds_venue', true ),
+			(string) get_post_meta( $post_id, 'ds_time', true ),
+		)
+	);
+	return implode( ' · ', $parts );
+}
+
+/** Kind of an entry, or null. */
+function ds_event_kind( int $post_id ): ?array {
+	return ds_has_core() ? ds_core_event_kind( $post_id ) : null;
+}
+
+/**
+ * The main action of an entry: label and URL, or null when there is none
+ * or the entry is cancelled.
+ *
+ * @return array{label:string,url:string}|null
+ */
+function ds_event_action( int $post_id ): ?array {
+	$action = (string) get_post_meta( $post_id, 'ds_action', true );
+	$status = (string) get_post_meta( $post_id, 'ds_status', true );
+	if ( 'none' === $action || in_array( $status, array( 'cancelled', 'soldout' ), true ) ) {
+		return null;
+	}
+	$labels = array(
+		'book'     => __( 'Book', 'dora-stratou' ),
+		'register' => __( 'Register', 'dora-stratou' ),
+		'info'     => __( 'More info', 'dora-stratou' ),
+	);
+	$action = $action ? $action : 'book';
+	$url    = 'info' === $action ? get_permalink( $post_id ) : ( function_exists( 'ds_core_booking_url' ) ? ds_core_booking_url( $post_id ) : get_permalink( $post_id ) );
+	return array(
+		'label' => $labels[ $action ] ?? $labels['book'],
+		'url'   => (string) $url,
+	);
+}
+
+/** Status badge text, or '' when scheduled. */
+function ds_event_status( int $post_id ): string {
+	$status = (string) get_post_meta( $post_id, 'ds_status', true );
+	$labels = array(
+		'changed'   => __( 'Changed', 'dora-stratou' ),
+		'cancelled' => __( 'Cancelled', 'dora-stratou' ),
+		'soldout'   => __( 'Full', 'dora-stratou' ),
+	);
+	if ( ! isset( $labels[ $status ] ) ) {
+		return '';
+	}
+	$note = (string) get_post_meta( $post_id, 'ds_status_note', true );
+	return $labels[ $status ] . ( $note ? ': ' . $note : '' );
+}
+
+/** The programme filter tabs: key => label. */
+function ds_kind_tabs(): array {
+	return array(
+		'all'      => __( 'All', 'dora-stratou' ),
+		'show'     => __( 'Performances', 'dora-stratou' ),
+		'class'    => __( 'Classes', 'dora-stratou' ),
+		'workshop' => __( 'Workshops', 'dora-stratou' ),
+	);
+}
+
+/** Archive URL of the programme, or '#'. */
+function ds_programme_url(): string {
+	$url = get_post_type_archive_link( 'ds_event' );
+	return $url ? $url : '#';
+}
+
+/** Archive URL of news (the posts page), or home. */
+function ds_news_url(): string {
+	$id = (int) get_option( 'page_for_posts' );
+	if ( $id && function_exists( 'pll_get_post' ) ) {
+		$id = (int) pll_get_post( $id ) ?: $id;
+	}
+	return $id ? (string) get_permalink( $id ) : ds_home_url();
+}
+
+/**
+ * Hero data for the current season.
+ *
+ * @return array{kicker:string,title:string,meta:string,cta:string,url:string,link:string,link_url:string,caption:string,image_id:int}
+ */
+function ds_hero(): array {
+	$s   = ds_season();
+	$p   = 'ds_hero_' . $s . '_';
+	$url = ds_mod( $p . 'url' );
+	return array(
+		'kicker'   => ds_mod( $p . 'kicker' ),
+		'title'    => ds_mod( $p . 'title' ),
+		'meta'     => ds_mod( $p . 'meta' ),
+		'cta'      => ds_mod( $p . 'cta' ),
+		'url'      => $url ? $url : ds_programme_url(),
+		'link'     => ds_mod( $p . 'link' ),
+		'link_url' => ds_mod( $p . 'link_url' ),
+		'caption'  => ds_mod( 'ds_hero_caption' ),
+		'image_id' => (int) get_theme_mod( $p . 'image', 0 ),
+	);
+}
+
+/** Hero <img>: the chosen photo or the bundled archive photo. */
+function ds_hero_image( int $image_id ): void {
+	$sizes = '(orientation: portrait) 200vh, 100vw';
+	if ( $image_id ) {
+		echo wp_get_attachment_image(
+			$image_id,
+			'ds-hero',
+			false,
+			array(
+				'class'         => 'hero__img',
+				'alt'           => '',
+				'sizes'         => $sizes,
+				'fetchpriority' => 'high',
+				'loading'       => 'eager',
+			)
+		);
+		return;
+	}
+	$base = DS_THEME_URI . '/assets/img/';
+	printf(
+		'<img class="hero__img" src="%1$s" srcset="%2$s" sizes="%3$s" width="2400" height="1481" alt="" fetchpriority="high" decoding="async">',
+		esc_url( $base . 'hero-1600.jpg' ),
+		esc_attr( $base . 'hero-900.jpg 900w, ' . $base . 'hero-1600.jpg 1600w, ' . $base . 'hero-2400.jpg 2400w' ),
+		esc_attr( $sizes )
+	);
+}
+
+/** Newsletter form action. Placeholder until a provider is chosen. */
+function ds_newsletter_action(): string {
+	return (string) apply_filters( 'ds_newsletter_action', '' );
+}
+
+/** Plain address text with line breaks. */
+function ds_lines( string $text ): string {
+	return nl2br( esc_html( $text ) );
+}
+
+/**
+ * Menu used until the theatre builds one in Appearance > Menus.
+ * Mirrors the mock-up: Programme, School, Workshops, Visit, The theatre.
+ */
+function ds_menu_fallback( array $args ): void {
+	$items = array();
+	if ( ds_has_core() ) {
+		$items[] = array( __( 'Programme', 'dora-stratou' ), ds_programme_url() );
+	}
+	$pages = get_pages(
+		array(
+			'parent'      => 0,
+			'sort_column' => 'menu_order,post_title',
+			'number'      => 6,
+		)
+	);
+	foreach ( $pages as $page ) {
+		if ( in_array( $page->ID, array( (int) get_option( 'page_on_front' ), (int) get_option( 'page_for_posts' ) ), true ) ) {
+			continue;
+		}
+		$items[] = array( get_the_title( $page ), get_permalink( $page ) );
+	}
+	$items[] = array( __( 'News', 'dora-stratou' ), ds_news_url() );
+
+	$class = $args['menu_class'] ?? '';
+	echo '<ul class="' . esc_attr( $class ) . '">';
+	foreach ( $items as [ $label, $url ] ) {
+		printf( '<li><a class="lbl" href="%s">%s</a></li>', esc_url( $url ), esc_html( $label ) );
+	}
+	echo '</ul>';
+}
