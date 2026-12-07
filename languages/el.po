@@ -388,8 +388,8 @@ msgstr "Προσεχώς"
 msgid "Venue"
 msgstr "Χώρος"
 
-msgid "Visitors can still switch; their choice is remembered on their device."
-msgstr "Οι επισκέπτες μπορούν να το αλλάξουν· η επιλογή τους μένει στη συσκευή τους."
+msgid "Following the device falls back to dark when the device has no preference. On mobile, visitors can switch from the menu."
+msgstr "Αν η συσκευή δεν δηλώνει προτίμηση, εμφανίζεται το σκούρο. Στο κινητό οι επισκέπτες μπορούν να το αλλάξουν από το μενού."
 
 msgid "When"
 msgstr "Πότε"

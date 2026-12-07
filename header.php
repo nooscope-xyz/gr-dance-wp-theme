@@ -22,6 +22,7 @@ $ds_name  = trim( ds_mod( 'ds_name_line1' ) . ' ' . ds_mod( 'ds_name_line2' ) );
 <a class="skip" href="#main"><?php esc_html_e( 'Skip to content', 'dora-stratou' ); ?></a>
 
 <header class="site-header" id="top">
+	<?php if ( has_nav_menu( 'utility' ) || count( $ds_langs ) > 1 ) : ?>
 	<div class="wrap utility only-desk">
 		<?php
 		if ( has_nav_menu( 'utility' ) ) {
@@ -36,8 +37,8 @@ $ds_name  = trim( ds_mod( 'ds_name_line1' ) . ' ' . ds_mod( 'ds_name_line2' ) );
 		}
 		?>
 		<?php get_template_part( 'template-parts/lang-switcher', null, array( 'langs' => $ds_langs ) ); ?>
-		<?php get_template_part( 'template-parts/theme-toggle' ); ?>
 	</div>
+	<?php endif; ?>
 
 	<div class="wrap bar">
 		<a class="brand" href="<?php echo esc_url( ds_home_url() ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: theatre name */ __( '%s, home', 'dora-stratou' ), $ds_name ) ); ?>" <?php echo is_front_page() ? 'aria-current="page"' : ''; ?>>
@@ -60,6 +61,7 @@ $ds_name  = trim( ds_mod( 'ds_name_line1' ) . ' ' . ds_mod( 'ds_name_line2' ) );
 		</nav>
 
 		<div class="bar__end">
+			<span class="only-mob bar__langs"><?php get_template_part( 'template-parts/lang-switcher', null, array( 'langs' => $ds_langs ) ); ?></span>
 			<a class="btn only-desk" href="<?php echo esc_url( ds_programme_url() ); ?>"><?php esc_html_e( 'Book', 'dora-stratou' ); ?></a>
 			<button class="iconbtn only-mob" type="button" data-drawer-open aria-controls="drawer" aria-expanded="false">
 				<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'dora-stratou' ); ?></span>

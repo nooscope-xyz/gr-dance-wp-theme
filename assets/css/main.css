@@ -248,7 +248,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 	margin-top: calc(-1 * var(--bar-h) - 1px);
 	background: #0b0806; color: #f2ebdf;
 }
-@media (min-width: 1000px) { .hero { min-height: 760px; margin-top: calc(-1 * var(--bar-h) - 38px); } }
+@media (min-width: 1000px) {
+	.hero { min-height: 760px; }
+	body:has(.site-header .utility) .hero { margin-top: calc(-1 * var(--bar-h) - 38px); }
+}
 .hero__img {
 	position: absolute; inset: 0; width: 100%; height: 100%;
 	object-fit: cover; object-position: center 28%;
@@ -419,3 +422,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .prose h2.lbl { font-family: var(--sans); font-size: 11px; line-height: 16px; font-weight: 600; margin-top: 0; }
 .page-head + .entry-facts { margin-top: -1px; }
+
+/* Mobile: language codes sit next to the menu button. */
+.bar__langs { font-size: 12px; line-height: 16px; margin-right: 8px; }
+.bar__langs .langs a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 2px; }
