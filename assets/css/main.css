@@ -432,7 +432,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .bar__langs { font-size: 12px; line-height: 16px; margin-right: 8px; }
 .bar__langs .langs a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 2px; }
 
-/* ---------- Chapters: the Theatre and the Institution ---------- */
+/* ---------- Chapters: the Theatre and the Association ---------- */
 .chapters { padding-block: 16px 0; }
 .chapters__grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
 .chapter {

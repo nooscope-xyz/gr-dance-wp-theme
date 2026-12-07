@@ -91,7 +91,7 @@ set_theme_mod( 'ds_groups_url', get_permalink( $ids['Γραφεία ταξιδι
 
 // The two chapters.
 $theatre = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Το Θέατρο', 'post_content' => '<p>Παραστάσεις και σχολή.</p>', 'meta_input' => array( '_ds_demo' => 1 ) ) );
-$inst    = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Το Ίδρυμα', 'post_content' => '<p>Διοίκηση, ιστορία, έγγραφα.</p>', 'meta_input' => array( '_ds_demo' => 1 ) ) );
+$inst    = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Το Σωματείο', 'post_content' => '<p>Διοίκηση, ιστορία, έγγραφα.</p>', 'meta_input' => array( '_ds_demo' => 1 ) ) );
 set_theme_mod( 'ds_ch_theatre_page', $theatre );
 set_theme_mod( 'ds_ch_inst_page', $inst );
 

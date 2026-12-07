@@ -1,7 +1,7 @@
 <?php
 /**
  * The two chapters of the site: the Theatre (artistic: performances, school)
- * and the Institution (the foundation: governance, history, documents).
+ * and the Association (σωματείο, the non-profit body: governance, history, documents).
  * Two large photo cards; pages and photos are set in the Customizer.
  *
  * @package DoraStratou
@@ -31,7 +31,7 @@ foreach ( array( 'theatre', 'inst' ) as $ds_ch ) {
 	);
 }
 ?>
-<section class="chapters" aria-label="<?php esc_attr_e( 'Theatre and Institution', 'dora-stratou' ); ?>">
+<section class="chapters" aria-label="<?php esc_attr_e( 'Theatre and Association', 'dora-stratou' ); ?>">
 	<div class="wrap chapters__grid">
 		<?php foreach ( $ds_chapters as $ds_c ) : ?>
 			<?php $ds_tag = $ds_c['url'] ? 'a' : 'div'; ?>
