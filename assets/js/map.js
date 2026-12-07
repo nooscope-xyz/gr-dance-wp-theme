@@ -25,11 +25,37 @@
 	if (!key) el.classList.add('findus__map--osm');
 	var tiles = L.tileLayer(tileUrl(), { attribution: attribution, maxZoom: 19 }).addTo(map);
 
+	// Popup: place name plus the same Google Maps directions link as the list beside the map.
+	function popup(p) {
+		var box = document.createElement('div');
+		box.className = 'findus__pop';
+		var t = document.createElement('span');
+		t.className = 'findus__pop-title';
+		t.textContent = p.title;
+		box.appendChild(t);
+		if (p.dir) {
+			var a = document.createElement('a');
+			a.className = 'lnk';
+			a.href = p.dir;
+			a.target = '_blank';
+			a.rel = 'noopener';
+			a.textContent = el.dataset.dirLabel || 'Directions';
+			if (el.dataset.dirHint) {
+				var sr = document.createElement('span');
+				sr.className = 'screen-reader-text';
+				sr.textContent = ' (' + el.dataset.dirHint + ')';
+				a.appendChild(sr);
+			}
+			box.appendChild(a);
+		}
+		return box;
+	}
+
 	var bounds = [];
 	pins.forEach(function (p) {
 		var icon = L.divIcon({ className: 'pin', html: '<span>' + (p.icon || p.n) + '</span>', iconSize: [40, 40], iconAnchor: [20, 46], popupAnchor: [0, -46] });
 		var m = L.marker([p.lat, p.lng], { icon: icon, title: p.title, alt: p.title }).addTo(map);
-		m.bindPopup(document.createTextNode(p.title));
+		m.bindPopup(popup(p));
 		bounds.push([p.lat, p.lng]);
 		var item = document.querySelector('.findus__item[data-pin="' + p.n + '"]');
 		if (item) {

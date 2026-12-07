@@ -44,7 +44,7 @@ foreach ( array(
 	<div class="wrap stack">
 		<h2 class="h2 rv" id="map-title"><?php echo esc_html( ds_mod( 'ds_map_title' ) ); ?></h2>
 		<div class="findus">
-			<div class="findus__map rv" id="ds-map" data-carto-key="<?php echo esc_attr( (string) get_theme_mod( 'ds_map_carto_key', '' ) ); ?>" data-pins="<?php echo esc_attr( wp_json_encode( array_map( static fn( $p ) => array( 'n' => $p['n'], 'icon' => $p['icon'], 'title' => $p['title'], 'lat' => $p['lat'], 'lng' => $p['lng'] ), $ds_pins ) ) ); ?>" role="region" aria-label="<?php esc_attr_e( 'Map', 'dora-stratou' ); ?>"></div>
+			<div class="findus__map rv" id="ds-map" data-dir-label="<?php echo esc_attr( ds_mod( 'ds_map_directions' ) ); ?>" data-dir-hint="<?php esc_attr_e( 'opens Google Maps', 'dora-stratou' ); ?>" data-carto-key="<?php echo esc_attr( (string) get_theme_mod( 'ds_map_carto_key', '' ) ); ?>" data-pins="<?php echo esc_attr( wp_json_encode( array_map( static fn( $p ) => array( 'n' => $p['n'], 'icon' => $p['icon'], 'title' => $p['title'], 'lat' => $p['lat'], 'lng' => $p['lng'], 'dir' => $p['dir'] ), $ds_pins ) ) ); ?>" role="region" aria-label="<?php esc_attr_e( 'Map', 'dora-stratou' ); ?>"></div>
 			<ol class="findus__list">
 				<?php foreach ( $ds_pins as $ds_p ) : ?>
 					<li class="findus__item rv" data-pin="<?php echo esc_attr( (string) $ds_p['n'] ); ?>">
