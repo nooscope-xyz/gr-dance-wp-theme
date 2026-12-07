@@ -36,8 +36,13 @@ WordPress 6.4+, PHP 8.1+. Polylang (free) for languages: Greek default, English 
 - **Stories** (`ds_story`): "Life at the theatre". Fields: label (e.g. "Βίντεο · 6′"), lead story flag.
 - **Pages** for the rest.
 
+## Home page order
+Hero → announcement (sticky news) → **Theatre / Institution** chapter cards → **seasonal calls to action** (lessons and performances) → now at the theatre → don't miss → life at the theatre → groups → news → newsletter.
+
+The chapter cards link to the pages chosen in Customize → Dora Stratou → *Home: Theatre and Institution cards* (photo = chosen image, else the page's featured image). Add the same two pages to the main menu.
+
 ## Seasons
-`ds_season()` returns `winter` (Oct–Apr, school leads) or `summer` (May–Sep, performances lead). It picks the hero texts/photo and the kinds that lead the "Don't miss" cards. Editors can preview with `?ds_season=summer`.
+`ds_season()` returns `winter` (Oct–Apr, school leads) or `summer` (May–Sep, performances lead). It picks the hero texts/photo, the order of the lessons/performances calls to action, and the kinds that lead the "Don't miss" cards. Editors can preview with `?ds_season=summer`.
 
 ## Booking (placeholder only in v1)
 - Every Book/Register button calls `ds_core_booking_url( $post_id )`: the entry's own action link, else the `ds_core_booking_url` filter, else the entry page `#booking` block ("coming soon, contact the office").

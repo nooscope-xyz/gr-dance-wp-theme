@@ -402,3 +402,57 @@ msgstr "Εργαστήριο"
 
 msgid "Workshops"
 msgstr "Εργαστήρια"
+
+msgid "Home: Theatre and Institution cards"
+msgstr "Αρχική: κάρτες Θέατρο και Ίδρυμα"
+
+msgid "Two large cards under the hero, leading to the two main chapters of the site."
+msgstr "Δύο μεγάλες κάρτες κάτω από την κεντρική εικόνα, προς τις δύο βασικές ενότητες του ιστότοπου."
+
+msgid "Theatre"
+msgstr "Θέατρο"
+
+msgid "Institution"
+msgstr "Ίδρυμα"
+
+msgid "%s: page"
+msgstr "%s: σελίδα"
+
+msgid "%s: photo (empty = the page's featured image)"
+msgstr "%s: φωτογραφία (κενό = η επιλεγμένη εικόνα της σελίδας)"
+
+msgid "small label"
+msgstr "μικρή ετικέτα"
+
+msgid "title"
+msgstr "τίτλος"
+
+msgid "text"
+msgstr "κείμενο"
+
+msgid "link text"
+msgstr "κείμενο συνδέσμου"
+
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+msgid "Theatre and Institution"
+msgstr "Θέατρο και Ίδρυμα"
+
+msgid "Home: lessons and performances"
+msgstr "Αρχική: μαθήματα και παραστάσεις"
+
+msgid "Two calls to action. The season decides the order: lessons first from October to April, performances first from May to September. Empty links go to the programme filtered by kind."
+msgstr "Δύο προσκλήσεις. Η εποχή ορίζει τη σειρά: πρώτα τα μαθήματα Οκτώβριο – Απρίλιο, πρώτα οι παραστάσεις Μάιο – Σεπτέμβριο. Κενός σύνδεσμος: το πρόγραμμα φιλτραρισμένο ανά είδος."
+
+msgid "Lessons"
+msgstr "Μαθήματα"
+
+msgid "button text"
+msgstr "κείμενο κουμπιού"
+
+msgid "button link"
+msgstr "σύνδεσμος κουμπιού"
+
+msgid "Lessons and performances"
+msgstr "Μαθήματα και παραστάσεις"
