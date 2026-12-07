@@ -406,8 +406,6 @@ msgstr "Εργαστήρια"
 msgid "Home: Theatre and Association cards"
 msgstr "Αρχική: κάρτες Θέατρο και Σωματείο"
 
-msgid "Two large cards under the hero, leading to the two main chapters of the site."
-msgstr "Δύο μεγάλες κάρτες κάτω από την κεντρική εικόνα, προς τις δύο βασικές ενότητες του ιστότοπου."
 
 msgid "Theatre"
 msgstr "Θέατρο"
@@ -525,3 +523,12 @@ msgstr "Κλειδί χάρτη CARTO (προαιρετικό)"
 
 msgid "Free key from carto.com/basemaps/apikey (non-commercial: free up to 5 million tiles a month). With a key the map uses CARTO's dark and light styles; without one it uses OpenStreetMap's own tiles, tinted to match."
 msgstr "Δωρεάν κλειδί από το carto.com/basemaps/apikey (μη εμπορική χρήση: δωρεάν έως 5 εκατ. πλακίδια τον μήνα). Με κλειδί ο χάρτης έχει τα σκούρα και ανοιχτά στυλ της CARTO· χωρίς, χρησιμοποιεί τα πλακίδια του OpenStreetMap, χρωματισμένα ανάλογα."
+
+msgid "%s: or a link (used when no page is chosen)"
+msgstr "%s: ή σύνδεσμος (όταν δεν έχει επιλεγεί σελίδα)"
+
+msgid "Two large cards under the hero, leading to the two main chapters of the site. Each card links to the chosen page; without one, to the link below; without either, to a published page with the same title as the card."
+msgstr "Δύο μεγάλες κάρτες κάτω από την κεντρική εικόνα, προς τις δύο κύριες ενότητες του ιστότοπου. Κάθε κάρτα οδηγεί στη σελίδα που επιλέγετε· αλλιώς στον σύνδεσμο παρακάτω· αλλιώς σε δημοσιευμένη σελίδα με τον ίδιο τίτλο με την κάρτα."
+
+msgid "Choose the page for this card"
+msgstr "Επιλέξτε σελίδα για αυτή την κάρτα"

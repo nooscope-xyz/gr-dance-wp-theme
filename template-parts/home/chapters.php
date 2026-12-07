@@ -11,18 +11,17 @@ defined( 'ABSPATH' ) || exit;
 
 $ds_chapters = array();
 foreach ( array( 'theatre', 'inst' ) as $ds_ch ) {
-	$ds_k    = 'ds_ch_' . $ds_ch . '_';
-	$ds_page = (int) get_theme_mod( $ds_k . 'page', 0 );
-	if ( $ds_page && function_exists( 'pll_get_post' ) ) {
-		$ds_page = (int) pll_get_post( $ds_page ) ?: $ds_page;
-	}
-	$ds_img = (int) get_theme_mod( $ds_k . 'image', 0 );
+	$ds_k      = 'ds_ch_' . $ds_ch . '_';
+	$ds_target = ds_chapter_target( $ds_ch );
+	$ds_page   = $ds_target['page'];
+	$ds_img    = (int) get_theme_mod( $ds_k . 'image', 0 );
 	if ( ! $ds_img && $ds_page ) {
 		$ds_img = (int) get_post_thumbnail_id( $ds_page );
 	}
 	$ds_chapters[] = array(
 		'key'    => $ds_ch,
-		'url'    => $ds_page ? (string) get_permalink( $ds_page ) : '',
+		'url'    => $ds_target['url'],
+		'setup'  => $ds_target['setup'],
 		'img'    => $ds_img,
 		'kicker' => ds_mod( $ds_k . 'kicker' ),
 		'title'  => ds_mod( $ds_k . 'title' ),
@@ -52,7 +51,9 @@ foreach ( array( 'theatre', 'inst' ) as $ds_ch ) {
 					<?php if ( $ds_c['text'] ) : ?>
 						<span class="chapter__text"><?php echo esc_html( $ds_c['text'] ); ?></span>
 					<?php endif; ?>
-					<?php if ( $ds_c['url'] && $ds_c['cta'] ) : ?>
+					<?php if ( $ds_c['setup'] ) : ?>
+						<span class="lnk"><?php esc_html_e( 'Choose the page for this card', 'dora-stratou' ); ?></span>
+					<?php elseif ( $ds_c['url'] && $ds_c['cta'] ) : ?>
 						<span class="lnk"><?php echo esc_html( $ds_c['cta'] ); ?></span>
 					<?php endif; ?>
 				</span>

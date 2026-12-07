@@ -256,3 +256,48 @@ function ds_season_ctas(): array {
 	}
 	return $out;
 }
+
+/**
+ * Where a home chapter card leads ('theatre' or 'inst').
+ * 1. The page chosen in the Customizer (its translation with Polylang).
+ * 2. The link typed in the Customizer.
+ * 3. A published page titled like the card ("Το Θέατρο", "Το Σωματείο"), in the current language.
+ * 4. For editors only: the Customizer section, so the card shows it still needs a page.
+ *
+ * @param string $ch Chapter key.
+ * @return array{url:string,page:int,setup:bool}
+ */
+function ds_chapter_target( string $ch ): array {
+	$k    = 'ds_ch_' . $ch . '_';
+	$page = (int) get_theme_mod( $k . 'page', 0 );
+	if ( $page && function_exists( 'pll_get_post' ) ) {
+		$page = (int) pll_get_post( $page ) ?: $page;
+	}
+	if ( $page && 'publish' === get_post_status( $page ) ) {
+		return array( 'url' => (string) get_permalink( $page ), 'page' => $page, 'setup' => false );
+	}
+	$url = (string) get_theme_mod( $k . 'url', '' );
+	if ( '' !== $url ) {
+		return array( 'url' => $url, 'page' => 0, 'setup' => false );
+	}
+	$title = trim( ds_mod( $k . 'title' ) );
+	if ( '' !== $title ) {
+		$found = get_posts(
+			array(
+				'post_type'      => 'page',
+				'post_status'    => 'publish',
+				'title'          => $title,
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+			)
+		);
+		if ( $found ) {
+			return array( 'url' => (string) get_permalink( $found[0] ), 'page' => (int) $found[0], 'setup' => false );
+		}
+	}
+	if ( current_user_can( 'edit_theme_options' ) ) {
+		return array( 'url' => admin_url( 'customize.php?autofocus[section]=ds_chapters' ), 'page' => 0, 'setup' => true );
+	}
+	return array( 'url' => '', 'page' => 0, 'setup' => false );
+}
