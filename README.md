@@ -1,21 +1,24 @@
-# Dora Stratou: WordPress theme and content plugin
+# Dora Stratou: WordPress theme
 
 Custom theme for the Dora Stratou Greek Dances Theatre, built by Nooscope LP.
 The design follows mock-up page "Σκούρο (v4)" (dark and light themes, seasonal landing).
 
-| Folder | What | Install to |
-|---|---|---|
-| `dora-stratou/` | Classic PHP theme (theme.json only for editor settings) | `wp-content/themes/dora-stratou` |
-| `dora-stratou-core/` | Content types, fields, booking placeholder endpoint | `wp-content/plugins/dora-stratou-core` |
-| `tools/` | `demo-content.php` (local review only), `make-mo.py` (compile .po → .mo) | not deployed |
+**One package.** The repository root is the theme: clone it straight into `wp-content/themes/` and activate.
 
-Content lives in the plugin so it survives a theme change.
+```
+cd wp-content/themes
+git clone git@github.com:nooscope-xyz/gr-dance-wp-theme.git
+```
+
+The theme also registers the content types (`inc/content/`). If the theme is ever replaced, move `inc/content/` into a small plugin so the entries stay editable.
+
+`tools/` holds `demo-content.php` (local review only) and `make-mo.py` (compile .po → .mo). It is left out of `git archive` exports.
 
 ## Requirements
 WordPress 6.4+, PHP 8.1+. Polylang (free) for languages: Greek default, English second; French and CJK ready.
 
 ## Setup
-1. Copy both folders, activate the plugin, then the theme.
+1. Clone or copy the repository into `wp-content/themes/` and activate **Dora Stratou**. Activation creates the default kinds and refreshes permalinks.
 2. Settings → General: timezone **Europe/Athens** (the season switch reads the month in the site timezone).
 3. Settings → Permalinks: "Post name".
 4. Settings → Reading: a static front page, and a "News" page as the posts page.
@@ -49,7 +52,7 @@ WordPress 6.4+, PHP 8.1+. Polylang (free) for languages: Greek default, English 
 - The seal is a CSS mask, so it takes the theme colour (seal brown on linen, warm white on dark).
 
 ## Translations
-Interface strings are English in code, Greek in `dora-stratou/languages/el.po` and `dora-stratou-core/languages/dora-stratou-core-el.po`.
+Interface strings are English in code, Greek in `languages/el.po` (text domain `dora-stratou`).
 After editing a .po: `python3 tools/make-mo.py <file.po>`.
 
 ## Not in this scaffold

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Dora Stratou 0.1.0\n"
+"Project-Id-Version: Dora Stratou 0.2.0\n"
 "Language: el\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -10,8 +10,23 @@ msgstr ""
 msgid "%s, home"
 msgstr "%s, αρχική"
 
+msgid "Action link"
+msgstr "Σύνδεσμος ενέργειας"
+
+msgid "Add kind"
+msgstr "Προσθήκη είδους"
+
+msgid "Add programme entry"
+msgstr "Νέα καταχώριση προγράμματος"
+
+msgid "Add story"
+msgstr "Νέα ιστορία"
+
 msgid "All"
 msgstr "Όλα"
+
+msgid "All entries"
+msgstr "Όλες οι καταχωρίσεις"
 
 msgid "All news"
 msgstr "Όλα τα νέα"
@@ -55,6 +70,9 @@ msgstr "Ακυρώθηκε"
 msgid "Changed"
 msgstr "Αλλαγή"
 
+msgid "Class"
+msgstr "Μάθημα"
+
 msgid "Classes"
 msgstr "Μαθήματα"
 
@@ -67,6 +85,9 @@ msgstr "Σκούρο"
 msgid "Dark theme"
 msgstr "Σκούρο θέμα"
 
+msgid "Date"
+msgstr "Ημερομηνία"
+
 msgid "Default colour theme"
 msgstr "Προεπιλεγμένο χρωματικό θέμα"
 
@@ -76,11 +97,26 @@ msgstr "Μην χάσετε"
 msgid "Dora Stratou"
 msgstr "Δώρα Στράτου"
 
+msgid "Edit programme entry"
+msgstr "Επεξεργασία καταχώρισης"
+
+msgid "Edit story"
+msgstr "Επεξεργασία ιστορίας"
+
 msgid "Email"
 msgstr "Email"
 
+msgid "End date"
+msgstr "Ημερομηνία λήξης"
+
+msgid "Feature on the home page (\"Don't miss\")"
+msgstr "Προβολή στην αρχική («Μην χάσετε»)"
+
 msgid "Filter"
 msgstr "Φίλτρο"
+
+msgid "First (or only) date. Entries are listed by this date."
+msgstr "Πρώτη (ή μόνη) ημερομηνία. Οι καταχωρίσεις ταξινομούνται με αυτήν."
 
 msgid "Follow the visitor's device"
 msgstr "Όπως η συσκευή του επισκέπτη"
@@ -102,6 +138,9 @@ msgstr "Υποσέλιδο: διεύθυνση θεάτρου"
 
 msgid "Footer: venue heading"
 msgstr "Υποσέλιδο: τίτλος θεάτρου"
+
+msgid "Free text, e.g. 21:30 or Tue & Thu 18:00."
+msgstr "Ελεύθερο κείμενο, π.χ. 21:30 ή Τρίτη και Πέμπτη 18:00."
 
 msgid "Full"
 msgstr "Πλήρες"
@@ -151,8 +190,20 @@ msgstr "Εποχή αρχικής σελίδας"
 msgid "I'm interested in"
 msgstr "Με ενδιαφέρουν"
 
+msgid "Kind"
+msgstr "Είδος"
+
+msgid "Kinds"
+msgstr "Είδη"
+
+msgid "Label"
+msgstr "Ετικέτα"
+
 msgid "Language"
 msgstr "Γλώσσα"
+
+msgid "Lead story on the home page"
+msgstr "Κύρια ιστορία στην αρχική"
 
 msgid "Life at the theatre"
 msgstr "Η ζωή στο θέατρο"
@@ -165,6 +216,9 @@ msgstr "Ανοιχτό θέμα"
 
 msgid "Line under the title"
 msgstr "Γραμμή κάτω από τον τίτλο"
+
+msgid "Main action"
+msgstr "Κύρια ενέργεια"
 
 msgid "Main menu"
 msgstr "Κύριο μενού"
@@ -187,6 +241,15 @@ msgstr "Ενημερωτικό δελτίο"
 msgid "Newsletter text"
 msgstr "Κείμενο ενημερωτικού δελτίου"
 
+msgid "No entries found."
+msgstr "Δεν βρέθηκαν καταχωρίσεις."
+
+msgid "No stories found."
+msgstr "Δεν βρέθηκαν ιστορίες."
+
+msgid "None"
+msgstr "Καμία"
+
 msgid "Nothing here yet."
 msgstr "Δεν υπάρχει τίποτα ακόμη."
 
@@ -199,11 +262,23 @@ msgstr "Τώρα στο θέατρο"
 msgid "Online booking is coming soon. Until then, please contact the box office or the school office."
 msgstr "Οι ηλεκτρονικές κρατήσεις έρχονται σύντομα. Μέχρι τότε, επικοινωνήστε με το ταμείο ή τη γραμματεία της σχολής."
 
+msgid "Online booking is not available yet."
+msgstr "Οι ηλεκτρονικές κρατήσεις δεν είναι ακόμη διαθέσιμες."
+
+msgid "Optional external link (ticketing, form). Empty uses the site booking placeholder."
+msgstr "Προαιρετικός εξωτερικός σύνδεσμος (εισιτήρια, φόρμα). Κενό: η προσωρινή σελίδα κρατήσεων."
+
+msgid "Optional. For runs, courses and multi-day workshops."
+msgstr "Προαιρετικό. Για σειρές παραστάσεων, τμήματα και πολυήμερα εργαστήρια."
+
 msgid "Past"
 msgstr "Παρελθόν"
 
 msgid "Past programme"
 msgstr "Προηγούμενο πρόγραμμα"
+
+msgid "Performance"
+msgstr "Παράσταση"
 
 msgid "Performances"
 msgstr "Παραστάσεις"
@@ -211,8 +286,20 @@ msgstr "Παραστάσεις"
 msgid "Programme"
 msgstr "Πρόγραμμα"
 
+msgid "Programme details"
+msgstr "Στοιχεία προγράμματος"
+
+msgid "Programme entry"
+msgstr "Καταχώριση προγράμματος"
+
+msgid "Programme entry not found."
+msgstr "Η καταχώριση δεν βρέθηκε."
+
 msgid "Register"
 msgstr "Εγγραφή"
+
+msgid "Scheduled"
+msgstr "Προγραμματισμένο"
 
 msgid "School season"
 msgstr "Περίοδος σχολής"
@@ -223,6 +310,9 @@ msgstr "Αναζήτηση"
 msgid "Search for"
 msgstr "Αναζήτηση για"
 
+msgid "Search programme"
+msgstr "Αναζήτηση στο πρόγραμμα"
+
 msgid "Search: %s"
 msgstr "Αναζήτηση: %s"
 
@@ -232,6 +322,12 @@ msgstr "Δευτερεύων σύνδεσμος"
 msgid "Secondary link text"
 msgstr "Κείμενο δευτερεύοντος συνδέσμου"
 
+msgid "Short tag shown above the title, e.g. \"Video · 6′\" or \"Audio\"."
+msgstr "Σύντομη ετικέτα πάνω από τον τίτλο, π.χ. «Βίντεο · 6′» ή «Ήχος»."
+
+msgid "Shown next to the entry, e.g. \"Moved to 22:00\"."
+msgstr "Εμφανίζεται δίπλα στην καταχώριση, π.χ. «Μεταφέρεται στις 22:00»."
+
 msgid "Sign-up opens soon."
 msgstr "Οι εγγραφές ανοίγουν σύντομα."
 
@@ -240,6 +336,27 @@ msgstr "Μετάβαση στο περιεχόμενο"
 
 msgid "Small label above the title"
 msgstr "Μικρή ετικέτα πάνω από τον τίτλο"
+
+msgid "Sold out / full"
+msgstr "Εξαντλήθηκε / πλήρες"
+
+msgid "Start date"
+msgstr "Ημερομηνία έναρξης"
+
+msgid "Status"
+msgstr "Κατάσταση"
+
+msgid "Status note"
+msgstr "Σημείωση κατάστασης"
+
+msgid "Stories"
+msgstr "Ιστορίες"
+
+msgid "Story"
+msgstr "Ιστορία"
+
+msgid "Story details"
+msgstr "Στοιχεία ιστορίας"
 
 msgid "Subscribe"
 msgstr "Εγγραφή"
@@ -268,6 +385,9 @@ msgstr "Πάνω γραμμή"
 msgid "Upcoming"
 msgstr "Προσεχώς"
 
+msgid "Venue"
+msgstr "Χώρος"
+
 msgid "Visitors can still switch; their choice is remembered on their device."
 msgstr "Οι επισκέπτες μπορούν να το αλλάξουν· η επιλογή τους μένει στη συσκευή τους."
 
@@ -276,6 +396,9 @@ msgstr "Πότε"
 
 msgid "Where"
 msgstr "Πού"
+
+msgid "Workshop"
+msgstr "Εργαστήριο"
 
 msgid "Workshops"
 msgstr "Εργαστήρια"

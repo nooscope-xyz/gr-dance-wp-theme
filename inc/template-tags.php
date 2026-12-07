@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** Whether the Dora Stratou Core plugin is active. */
+/** Whether the content layer (inc/content/) is loaded. */
 function ds_has_core(): bool {
 	return function_exists( 'ds_core_upcoming_events' );
 }
