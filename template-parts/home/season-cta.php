@@ -15,7 +15,7 @@ $ds_items = array(
 );
 $ds_order = 'summer' === ds_season() ? array( 'shows', 'lessons' ) : array( 'lessons', 'shows' );
 ?>
-<section class="season-cta rule-top" aria-label="<?php esc_attr_e( 'Lessons and performances', 'dora-stratou' ); ?>">
+<section class="season-cta" aria-label="<?php esc_attr_e( 'Lessons and performances', 'dora-stratou' ); ?>">
 	<div class="wrap season-cta__grid">
 		<?php
 		foreach ( $ds_order as $ds_i => $ds_key ) :
