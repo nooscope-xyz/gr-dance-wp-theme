@@ -59,6 +59,8 @@ function ds_mod_defaults_el(): array {
 		'ds_ch_inst_cta'        => 'Ανακαλύψτε',
 		// Hero buttons (order follows the season).
 		'ds_cta_lessons_title'  => 'Μαθήματα χορού',
+		'ds_ch_theatre_url'     => '',
+		'ds_ch_inst_url'        => '',
 		'ds_cta_lessons_url'    => '',
 		'ds_cta_shows_title'    => 'Παραστάσεις χορού',
 		'ds_cta_shows_url'      => '',
@@ -105,6 +107,8 @@ function ds_mod_defaults_en(): array {
 		'ds_ch_inst_cta'          => 'Discover',
 		// Hero buttons (order follows the season).
 		'ds_cta_lessons_title'    => 'Dance lessons',
+		'ds_ch_theatre_url'       => '',
+		'ds_ch_inst_url'          => '',
 		'ds_cta_lessons_url'      => '',
 		'ds_cta_shows_title'      => 'Dance performances',
 		'ds_cta_shows_url'        => '',
@@ -242,7 +246,7 @@ add_action(
 			'ds_chapters',
 			array(
 				'title'       => __( 'Home: Theatre and Association cards', 'dora-stratou' ),
-				'description' => __( 'Two large cards under the hero, leading to the two main chapters of the site.', 'dora-stratou' ),
+				'description' => __( 'Two large cards under the hero, leading to the two main chapters of the site. Each card links to the chosen page; without one, to the link below; without either, to a published page with the same title as the card.', 'dora-stratou' ),
 				'panel'       => 'ds_panel',
 			)
 		);
@@ -261,6 +265,8 @@ add_action(
 					'type'    => 'dropdown-pages',
 				)
 			);
+			/* translators: %s: Theatre or Association */
+			ds_customizer_text( $c, $k . 'url', sprintf( __( '%s: or a link (used when no page is chosen)', 'dora-stratou' ), $name ), 'ds_chapters', 'url' );
 			$c->add_setting( $k . 'image', array( 'sanitize_callback' => 'absint' ) );
 			$c->add_control(
 				new WP_Customize_Media_Control(
