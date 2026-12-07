@@ -1,5 +1,5 @@
 /**
- * "Find us" map: two numbered square pins in the theme colour, CARTO tiles
+ * "Find us" map: two square icon pins (theatre, offices) in the theme colour, CARTO tiles
  * that follow the dark / light theme. Leaflet is bundled with the theme.
  */
 (function () {
@@ -21,7 +21,7 @@
 
 	var bounds = [];
 	pins.forEach(function (p) {
-		var icon = L.divIcon({ className: 'pin', html: '<span>' + p.n + '</span>', iconSize: [34, 34], iconAnchor: [17, 34], popupAnchor: [0, -34] });
+		var icon = L.divIcon({ className: 'pin', html: '<span>' + (p.icon || p.n) + '</span>', iconSize: [40, 40], iconAnchor: [20, 46], popupAnchor: [0, -46] });
 		var m = L.marker([p.lat, p.lng], { icon: icon, title: p.title, alt: p.title }).addTo(map);
 		m.bindPopup(document.createTextNode(p.title));
 		bounds.push([p.lat, p.lng]);
