@@ -54,15 +54,16 @@ add_action(
 );
 
 /*
- * Set data-theme on <html> before first paint, from the visitor's saved
- * choice or the site default. Kept inline and tiny on purpose.
+ * Set data-theme on <html> before first paint: the visitor's saved choice
+ * (mobile menu switch), else the site default. "system" follows the device
+ * and falls back to dark when the device states no preference.
  */
 add_action(
 	'wp_head',
 	static function () {
-		$default = get_theme_mod( 'ds_theme_default', 'dark' );
+		$default = get_theme_mod( 'ds_theme_default', 'system' );
 		?>
-<script>(function(d){var r=d.documentElement,t;r.classList.add('js');try{t=localStorage.getItem('ds-theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=<?php echo wp_json_encode( $default ); ?>;if(t==='system'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}}r.dataset.theme=t;})(document);</script>
+<script>(function(d){var r=d.documentElement,t;r.classList.add('js');try{t=localStorage.getItem('ds-theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=<?php echo wp_json_encode( $default ); ?>;if(t==='system'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}}r.dataset.theme=t;r.dataset.themeDefault=<?php echo wp_json_encode( $default ); ?>;})(document);</script>
 		<?php
 	},
 	1

@@ -10,8 +10,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** Defaults for every text mod. */
+/** Defaults for every text mod, in the language being shown. */
 function ds_mod_defaults(): array {
+	$locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+	return str_starts_with( $locale, 'el' ) ? ds_mod_defaults_el() : ds_mod_defaults_en();
+}
+
+/** Greek placeholders from the v4 mock-up. */
+function ds_mod_defaults_el(): array {
 	return array(
 		// Summer (May–Sep).
 		'ds_hero_summer_kicker' => 'Θερινές παραστάσεις',
@@ -47,6 +53,40 @@ function ds_mod_defaults(): array {
 	);
 }
 
+/** English placeholders, used for any non-Greek language until translated. */
+function ds_mod_defaults_en(): array {
+	return array(
+		'ds_hero_summer_kicker'   => 'Summer performances',
+		'ds_hero_summer_title'    => 'Dances of Greece under the sky of Philopappou',
+		'ds_hero_summer_meta'     => 'Philopappou open-air theatre · from [DATE] to [DATE]',
+		'ds_hero_summer_cta'      => 'Book',
+		'ds_hero_summer_url'      => '',
+		'ds_hero_summer_link'     => 'Watch the trailer',
+		'ds_hero_summer_link_url' => '',
+		'ds_hero_winter_kicker'   => 'Dance school',
+		'ds_hero_winter_title'    => 'Learn the dances of Greece',
+		'ds_hero_winter_meta'     => 'Classes for adults and children · October – April',
+		'ds_hero_winter_cta'      => 'Register',
+		'ds_hero_winter_url'      => '',
+		'ds_hero_winter_link'     => 'The classes',
+		'ds_hero_winter_link_url' => '',
+		'ds_hero_caption'         => '[Archive photo caption · year]',
+		'ds_name_line1'           => 'Dora Stratou',
+		'ds_name_line2'           => 'Theatre',
+		'ds_name_full'            => 'Dora Stratou Greek Dances Theatre',
+		'ds_groups_kicker'        => 'Groups',
+		'ds_groups_title'         => 'Travel agencies and group visits',
+		'ds_groups_text'          => 'Performance packages for groups, with priority seating.',
+		'ds_groups_cta'           => 'For professionals',
+		'ds_groups_url'           => '',
+		'ds_venue_title'          => 'Open-air theatre',
+		'ds_venue_address'        => "Philopappou Hill, Athens\n[ADDRESS]",
+		'ds_office_title'         => 'School and office',
+		'ds_office_address'       => "[ADDRESS]\n[PHONE] · [EMAIL]",
+		'ds_newsletter_text'      => 'Programme, registrations and news from the theatre, once a month.',
+	);
+}
+
 function ds_mod_default( string $key, string $fallback = '' ): string {
 	return ds_mod_defaults()[ $key ] ?? $fallback;
 }
@@ -55,7 +95,7 @@ function ds_mod_default( string $key, string $fallback = '' ): string {
 function ds_translatable_mods(): array {
 	return array_values(
 		array_filter(
-			array_keys( ds_mod_defaults() ),
+			array_keys( ds_mod_defaults_el() ),
 			static fn( $k ) => ! str_ends_with( $k, '_url' )
 		)
 	);
@@ -83,21 +123,21 @@ add_action(
 		$c->add_setting(
 			'ds_theme_default',
 			array(
-				'default'           => 'dark',
-				'sanitize_callback' => static fn( $v ) => in_array( $v, array( 'dark', 'light', 'system' ), true ) ? $v : 'dark',
+				'default'           => 'system',
+				'sanitize_callback' => static fn( $v ) => in_array( $v, array( 'dark', 'light', 'system' ), true ) ? $v : 'system',
 			)
 		);
 		$c->add_control(
 			'ds_theme_default',
 			array(
 				'label'       => __( 'Default colour theme', 'dora-stratou' ),
-				'description' => __( 'Visitors can still switch; their choice is remembered on their device.', 'dora-stratou' ),
+				'description' => __( 'Following the device falls back to dark when the device has no preference. On mobile, visitors can switch from the menu.', 'dora-stratou' ),
 				'section'     => 'ds_look',
 				'type'        => 'radio',
 				'choices'     => array(
+					'system' => __( 'Follow the visitor\'s device', 'dora-stratou' ),
 					'dark'   => __( 'Dark', 'dora-stratou' ),
 					'light'  => __( 'Light', 'dora-stratou' ),
-					'system' => __( 'Follow the visitor\'s device', 'dora-stratou' ),
 				),
 			)
 		);

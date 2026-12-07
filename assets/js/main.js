@@ -25,6 +25,17 @@
 		root.dataset.theme = next;
 		try { localStorage.setItem('ds-theme', next); } catch (err) {}
 		syncToggles();
+
+	// No saved choice: keep following the device if it changes (falls back to dark).
+	var site = root.dataset.themeDefault || 'system';
+	if (site === 'system' && window.matchMedia) {
+		window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function (m) {
+			var saved; try { saved = localStorage.getItem('ds-theme'); } catch (err) {}
+			if (saved === 'dark' || saved === 'light') return;
+			root.dataset.theme = m.matches ? 'light' : 'dark';
+			syncToggles();
+		});
+	}
 	});
 	syncToggles();
 
