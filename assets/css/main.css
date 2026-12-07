@@ -479,6 +479,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 	.findus__map { height: 520px; }
 }
 /* Leaflet, restyled: square pins, slim controls, theme colours. */
+/* OSM standard tiles, tinted: warm greyscale on linen, inverted on dark. */
+.findus__map--osm .leaflet-tile-pane { filter: grayscale(1) sepia(.18) contrast(.92) brightness(1.02); }
+[data-theme="dark"] .findus__map--osm .leaflet-tile-pane, :root:not([data-theme]) .findus__map--osm .leaflet-tile-pane { filter: grayscale(1) invert(1) sepia(.22) brightness(.78) contrast(1.05); }
 .pin { background: transparent; border: 0; }
 .pin span { position: relative; display: grid; place-items: center; width: 40px; height: 40px; background: var(--cta); color: #fbf3ea; font: 400 18px/1 var(--serif); box-shadow: 0 6px 18px rgba(0,0,0,.35); }
 .pin svg { width: 24px; height: 24px; }

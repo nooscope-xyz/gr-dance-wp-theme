@@ -12,12 +12,18 @@
 
 	var map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
 	map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-	var attribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
+	// CARTO needs a key since 25 Sep 2026; without one use OSM's own tiles,
+	// tinted in CSS (.findus__map--osm) to sit in the dark / light theme.
+	var key = el.dataset.cartoKey || '';
+	var osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+	var attribution = key ? osm + ' &copy; <a href="https://carto.com/attributions">CARTO</a>' : osm;
 	function tileUrl() {
+		if (!key) return 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 		var style = document.documentElement.dataset.theme === 'light' ? 'light_all' : 'dark_all';
-		return 'https://{s}.basemaps.cartocdn.com/' + style + '/{z}/{x}/{y}{r}.png';
+		return 'https://basemaps.cartocdn.com/rastertiles/' + style + '/{z}/{x}/{y}{r}.png?key=' + encodeURIComponent(key);
 	}
-	var tiles = L.tileLayer(tileUrl(), { attribution: attribution, subdomains: 'abcd', maxZoom: 19 }).addTo(map);
+	if (!key) el.classList.add('findus__map--osm');
+	var tiles = L.tileLayer(tileUrl(), { attribution: attribution, maxZoom: 19 }).addTo(map);
 
 	var bounds = [];
 	pins.forEach(function (p) {

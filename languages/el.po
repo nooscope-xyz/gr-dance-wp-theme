@@ -519,3 +519,9 @@ msgstr "Χάρτης"
 
 msgid "opens Google Maps"
 msgstr "ανοίγει το Google Maps"
+
+msgid "CARTO basemap key (optional)"
+msgstr "Κλειδί χάρτη CARTO (προαιρετικό)"
+
+msgid "Free key from carto.com/basemaps/apikey (non-commercial: free up to 5 million tiles a month). With a key the map uses CARTO's dark and light styles; without one it uses OpenStreetMap's own tiles, tinted to match."
+msgstr "Δωρεάν κλειδί από το carto.com/basemaps/apikey (μη εμπορική χρήση: δωρεάν έως 5 εκατ. πλακίδια τον μήνα). Με κλειδί ο χάρτης έχει τα σκούρα και ανοιχτά στυλ της CARTO· χωρίς, χρησιμοποιεί τα πλακίδια του OpenStreetMap, χρωματισμένα ανάλογα."

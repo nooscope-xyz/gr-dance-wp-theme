@@ -328,6 +328,22 @@ add_action(
 				'type'    => 'checkbox',
 			)
 		);
+		$c->add_setting(
+			'ds_map_carto_key',
+			array(
+				'default'           => '',
+				'sanitize_callback' => static fn( $v ) => preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) $v ),
+			)
+		);
+		$c->add_control(
+			'ds_map_carto_key',
+			array(
+				'label'       => __( 'CARTO basemap key (optional)', 'dora-stratou' ),
+				'description' => __( 'Free key from carto.com/basemaps/apikey (non-commercial: free up to 5 million tiles a month). With a key the map uses CARTO\'s dark and light styles; without one it uses OpenStreetMap\'s own tiles, tinted to match.', 'dora-stratou' ),
+				'section'     => 'ds_map',
+				'type'        => 'text',
+			)
+		);
 		foreach ( ds_map_coord_defaults() as $key => $default ) {
 			$c->add_setting(
 				$key,
