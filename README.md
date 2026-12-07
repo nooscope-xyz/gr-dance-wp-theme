@@ -1,2 +1,56 @@
-# gr-dance-wp-theme
-gr dance wp theme 
+# Dora Stratou: WordPress theme and content plugin
+
+Custom theme for the Dora Stratou Greek Dances Theatre, built by Nooscope LP.
+The design follows mock-up page "Σκούρο (v4)" (dark and light themes, seasonal landing).
+
+| Folder | What | Install to |
+|---|---|---|
+| `dora-stratou/` | Classic PHP theme (theme.json only for editor settings) | `wp-content/themes/dora-stratou` |
+| `dora-stratou-core/` | Content types, fields, booking placeholder endpoint | `wp-content/plugins/dora-stratou-core` |
+| `tools/` | `demo-content.php` (local review only), `make-mo.py` (compile .po → .mo) | not deployed |
+
+Content lives in the plugin so it survives a theme change.
+
+## Requirements
+WordPress 6.4+, PHP 8.1+. Polylang (free) for languages: Greek default, English second; French and CJK ready.
+
+## Setup
+1. Copy both folders, activate the plugin, then the theme.
+2. Settings → General: timezone **Europe/Athens** (the season switch reads the month in the site timezone).
+3. Settings → Permalinks: "Post name".
+4. Settings → Reading: a static front page, and a "News" page as the posts page.
+5. Appearance → Menus: assign *Main menu*, *Top bar*, *Footer: the theatre*, *Footer: social links*.
+6. Appearance → Customize → **Dora Stratou**: default colour theme, season (automatic or forced), hero texts and photo per season, contact details.
+7. Polylang → Languages → Translations: translate the Customizer texts (registered under "Dora Stratou theme").
+
+## Content model (first draft, to be confirmed)
+- **News**: built-in posts. Mark a post *sticky* to show it in the home announcement bar for 14 days.
+- **Programme** (`ds_event`): performances, classes, workshops, told apart by the **Kind** taxonomy (`show`, `class`, `workshop`).
+  Fields: start/end date, time, venue, main action (book/register/info/none), action link, status (scheduled/changed/cancelled/full) + note, featured.
+  All fields are in the REST API (`show_in_rest`) for the secretariat assistant.
+- **Stories** (`ds_story`): "Life at the theatre". Fields: label (e.g. "Βίντεο · 6′"), lead story flag.
+- **Pages** for the rest.
+
+## Seasons
+`ds_season()` returns `winter` (Oct–Apr, school leads) or `summer` (May–Sep, performances lead). It picks the hero texts/photo and the kinds that lead the "Don't miss" cards. Editors can preview with `?ds_season=summer`.
+
+## Booking (placeholder only in v1)
+- Every Book/Register button calls `ds_core_booking_url( $post_id )`: the entry's own action link, else the `ds_core_booking_url` filter, else the entry page `#booking` block ("coming soon, contact the office").
+- `GET|POST /wp-json/ds/v1/booking/<id>` answers **501** `ds_booking_not_available` with the entry summary. A ticketing integration replaces it via the `ds_core_booking_handler` filter and turns on `ds_core_booking_enabled`.
+
+## Front end
+- Mobile first; desktop layout from 1000px.
+- Self-hosted fonts (no Google requests): Noto Serif Display 300/400/300i and Commissioner variable, Latin, Latin Ext, Greek subsets.
+- Dark/light: default from the Customizer, visitor choice in `localStorage`, set before first paint.
+- Scroll reveal with IntersectionObserver; content stays visible without JS and with reduced motion.
+- Slim square controls: 1px outline buttons, text links with a hairline dash, underlined text tabs.
+- Greek caps: `text-transform: uppercase` with `lang="el"` drops the tonos.
+- CJK: `:lang(zh|ja|ko)` switch font stacks and remove tracking.
+- The seal is a CSS mask, so it takes the theme colour (seal brown on linen, warm white on dark).
+
+## Translations
+Interface strings are English in code, Greek in `dora-stratou/languages/el.po` and `dora-stratou-core/languages/dora-stratou-core-el.po`.
+After editing a .po: `python3 tools/make-mo.py <file.po>`.
+
+## Not in this scaffold
+Stratou display font, archive section, ticketing, newsletter provider (form posts nowhere until `ds_newsletter_action` is set), the secretariat assistant module.

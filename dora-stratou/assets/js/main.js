@@ -1,0 +1,111 @@
+/**
+ * Dora Stratou theme: colour theme switch, mobile drawer, scroll reveal,
+ * programme filter tabs. No dependencies.
+ */
+(function () {
+	'use strict';
+
+	var root = document.documentElement;
+
+	/* ---------- Dark / light ---------- */
+	function syncToggles() {
+		var t = root.dataset.theme === 'light' ? 'light' : 'dark';
+		document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+			btn.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+			var label = btn.querySelector('.theme-toggle__label');
+			if (label) {
+				label.textContent = label.dataset[t === 'light' ? 'labelLight' : 'labelDark'];
+			}
+		});
+	}
+	document.addEventListener('click', function (e) {
+		var btn = e.target.closest('[data-theme-toggle]');
+		if (!btn) return;
+		var next = root.dataset.theme === 'light' ? 'dark' : 'light';
+		root.dataset.theme = next;
+		try { localStorage.setItem('ds-theme', next); } catch (err) {}
+		syncToggles();
+	});
+	syncToggles();
+
+	/* ---------- Mobile drawer ---------- */
+	var drawer = document.getElementById('drawer');
+	var opener = document.querySelector('[data-drawer-open]');
+	function openDrawer() {
+		if (!drawer) return;
+		drawer.hidden = false;
+		root.classList.add('drawer-open');
+		opener && opener.setAttribute('aria-expanded', 'true');
+		var first = drawer.querySelector('[data-drawer-close]');
+		first && first.focus();
+	}
+	function closeDrawer() {
+		if (!drawer || drawer.hidden) return;
+		drawer.hidden = true;
+		root.classList.remove('drawer-open');
+		opener && opener.setAttribute('aria-expanded', 'false');
+		opener && opener.focus();
+	}
+	opener && opener.addEventListener('click', openDrawer);
+	drawer && drawer.addEventListener('click', function (e) {
+		if (e.target.closest('[data-drawer-close]')) closeDrawer();
+		else if (e.target.closest('a[href^="#"]')) closeDrawer();
+	});
+	document.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape') closeDrawer();
+		// Keep Tab inside the open drawer.
+		if (e.key === 'Tab' && drawer && !drawer.hidden) {
+			var f = drawer.querySelectorAll('a[href], button:not([disabled]), input, select, textarea');
+			if (!f.length) return;
+			var a = f[0], z = f[f.length - 1];
+			if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+			else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+		}
+	});
+	window.matchMedia('(min-width: 1000px)').addEventListener('change', function (m) {
+		if (m.matches) closeDrawer();
+	});
+
+	/* ---------- Scroll reveal ---------- */
+	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var items = document.querySelectorAll('.rv');
+	if (reduce || !('IntersectionObserver' in window)) {
+		items.forEach(function (el) { el.classList.add('is-in'); });
+	} else {
+		var io = new IntersectionObserver(function (entries) {
+			var batch = 0;
+			entries.forEach(function (entry) {
+				if (!entry.isIntersecting) return;
+				// Stagger siblings that enter together.
+				entry.target.style.setProperty('--rv-delay', (batch++ * 0.08) + 's');
+				entry.target.classList.add('is-in');
+				io.unobserve(entry.target);
+			});
+		}, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+		items.forEach(function (el) { io.observe(el); });
+	}
+
+	/* ---------- Programme filter tabs (home) ----------
+	   Tabs are links to the filtered archive; with JS they filter in place. */
+	document.querySelectorAll('[data-filter-group]').forEach(function (group) {
+		var list = document.getElementById(group.getAttribute('aria-controls'));
+		if (!list) return;
+		var empty = list.parentNode.querySelector('[data-filter-empty]');
+		group.addEventListener('click', function (e) {
+			var tab = e.target.closest('[data-filter]');
+			if (!tab) return;
+			e.preventDefault();
+			var key = tab.dataset.filter;
+			group.querySelectorAll('[data-filter]').forEach(function (t) {
+				t.setAttribute('aria-pressed', t === tab ? 'true' : 'false');
+			});
+			var shown = 0;
+			list.querySelectorAll('[data-kind]').forEach(function (row) {
+				var on = key === 'all' || row.dataset.kind === key;
+				row.hidden = !on;
+				if (on) { shown++; row.classList.add('is-in'); }
+			});
+			if (empty) empty.hidden = shown > 0;
+		});
+	});
+})();
