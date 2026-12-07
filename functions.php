@@ -1,0 +1,41 @@
+<?php
+/**
+ * Dora Stratou theme bootstrap.
+ *
+ * One package: the theme also registers its content types (inc/content/),
+ * so the repository can be cloned straight into wp-content/themes/.
+ *
+ * @package DoraStratou
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'DS_THEME_VERSION', '0.2.0' );
+define( 'DS_THEME_DIR', get_template_directory() );
+define( 'DS_THEME_URI', get_template_directory_uri() );
+
+// Content: programme, stories, fields, booking placeholder, Polylang.
+require DS_THEME_DIR . '/inc/content/content-types.php';
+require DS_THEME_DIR . '/inc/content/meta.php';
+require DS_THEME_DIR . '/inc/content/queries.php';
+require DS_THEME_DIR . '/inc/content/booking.php';
+require DS_THEME_DIR . '/inc/content/polylang.php';
+
+// Presentation.
+require DS_THEME_DIR . '/inc/setup.php';
+require DS_THEME_DIR . '/inc/i18n.php';
+require DS_THEME_DIR . '/inc/season.php';
+require DS_THEME_DIR . '/inc/customizer.php';
+require DS_THEME_DIR . '/inc/assets.php';
+require DS_THEME_DIR . '/inc/template-tags.php';
+
+/* On activation: create the default kinds and refresh permalinks. */
+add_action(
+	'after_switch_theme',
+	static function () {
+		ds_core_register_content_types();
+		ds_core_seed_kinds();
+		flush_rewrite_rules();
+	}
+);
+add_action( 'switch_theme', 'flush_rewrite_rules' );

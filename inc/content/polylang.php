@@ -5,7 +5,7 @@
  * change made in Greek is not stale in English. Text fields (venue, time,
  * status note, label) stay per language.
  *
- * @package DoraStratouCore
+ * @package DoraStratou
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -5,7 +5,7 @@
  * Every field is registered with show_in_rest so the secretariat assistant
  * (planned as a separate Nooscope module) can read and write it over REST.
  *
- * @package DoraStratouCore
+ * @package DoraStratou
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -16,58 +16,58 @@ defined( 'ABSPATH' ) || exit;
 function ds_core_event_fields(): array {
 	return array(
 		'ds_start'       => array(
-			'label' => __( 'Start date', 'dora-stratou-core' ),
+			'label' => __( 'Start date', 'dora-stratou' ),
 			'type'  => 'date',
-			'help'  => __( 'First (or only) date. Entries are listed by this date.', 'dora-stratou-core' ),
+			'help'  => __( 'First (or only) date. Entries are listed by this date.', 'dora-stratou' ),
 		),
 		'ds_end'         => array(
-			'label' => __( 'End date', 'dora-stratou-core' ),
+			'label' => __( 'End date', 'dora-stratou' ),
 			'type'  => 'date',
-			'help'  => __( 'Optional. For runs, courses and multi-day workshops.', 'dora-stratou-core' ),
+			'help'  => __( 'Optional. For runs, courses and multi-day workshops.', 'dora-stratou' ),
 		),
 		'ds_time'        => array(
-			'label' => __( 'Time', 'dora-stratou-core' ),
+			'label' => __( 'Time', 'dora-stratou' ),
 			'type'  => 'text',
-			'help'  => __( 'Free text, e.g. 21:30 or Tue & Thu 18:00.', 'dora-stratou-core' ),
+			'help'  => __( 'Free text, e.g. 21:30 or Tue & Thu 18:00.', 'dora-stratou' ),
 		),
 		'ds_venue'       => array(
-			'label' => __( 'Venue', 'dora-stratou-core' ),
+			'label' => __( 'Venue', 'dora-stratou' ),
 			'type'  => 'text',
 		),
 		'ds_action'      => array(
-			'label'   => __( 'Main action', 'dora-stratou-core' ),
+			'label'   => __( 'Main action', 'dora-stratou' ),
 			'type'    => 'select',
 			'choices' => array(
-				'book'     => __( 'Book', 'dora-stratou-core' ),
-				'register' => __( 'Register', 'dora-stratou-core' ),
-				'info'     => __( 'More info', 'dora-stratou-core' ),
-				'none'     => __( 'None', 'dora-stratou-core' ),
+				'book'     => __( 'Book', 'dora-stratou' ),
+				'register' => __( 'Register', 'dora-stratou' ),
+				'info'     => __( 'More info', 'dora-stratou' ),
+				'none'     => __( 'None', 'dora-stratou' ),
 			),
 			'default' => 'book',
 		),
 		'ds_action_url'  => array(
-			'label' => __( 'Action link', 'dora-stratou-core' ),
+			'label' => __( 'Action link', 'dora-stratou' ),
 			'type'  => 'url',
-			'help'  => __( 'Optional external link (ticketing, form). Empty uses the site booking placeholder.', 'dora-stratou-core' ),
+			'help'  => __( 'Optional external link (ticketing, form). Empty uses the site booking placeholder.', 'dora-stratou' ),
 		),
 		'ds_status'      => array(
-			'label'   => __( 'Status', 'dora-stratou-core' ),
+			'label'   => __( 'Status', 'dora-stratou' ),
 			'type'    => 'select',
 			'choices' => array(
-				'scheduled' => __( 'Scheduled', 'dora-stratou-core' ),
-				'changed'   => __( 'Changed', 'dora-stratou-core' ),
-				'cancelled' => __( 'Cancelled', 'dora-stratou-core' ),
-				'soldout'   => __( 'Sold out / full', 'dora-stratou-core' ),
+				'scheduled' => __( 'Scheduled', 'dora-stratou' ),
+				'changed'   => __( 'Changed', 'dora-stratou' ),
+				'cancelled' => __( 'Cancelled', 'dora-stratou' ),
+				'soldout'   => __( 'Sold out / full', 'dora-stratou' ),
 			),
 			'default' => 'scheduled',
 		),
 		'ds_status_note' => array(
-			'label' => __( 'Status note', 'dora-stratou-core' ),
+			'label' => __( 'Status note', 'dora-stratou' ),
 			'type'  => 'text',
-			'help'  => __( 'Shown next to the entry, e.g. "Moved to 22:00".', 'dora-stratou-core' ),
+			'help'  => __( 'Shown next to the entry, e.g. "Moved to 22:00".', 'dora-stratou' ),
 		),
 		'ds_featured'    => array(
-			'label' => __( 'Feature on the home page ("Don\'t miss")', 'dora-stratou-core' ),
+			'label' => __( 'Feature on the home page ("Don\'t miss")', 'dora-stratou' ),
 			'type'  => 'bool',
 		),
 	);
@@ -76,12 +76,12 @@ function ds_core_event_fields(): array {
 function ds_core_story_fields(): array {
 	return array(
 		'ds_label'    => array(
-			'label' => __( 'Label', 'dora-stratou-core' ),
+			'label' => __( 'Label', 'dora-stratou' ),
 			'type'  => 'text',
-			'help'  => __( 'Short tag shown above the title, e.g. "Video · 6′" or "Audio".', 'dora-stratou-core' ),
+			'help'  => __( 'Short tag shown above the title, e.g. "Video · 6′" or "Audio".', 'dora-stratou' ),
 		),
 		'ds_featured' => array(
-			'label' => __( 'Lead story on the home page', 'dora-stratou-core' ),
+			'label' => __( 'Lead story on the home page', 'dora-stratou' ),
 			'type'  => 'bool',
 		),
 	);
@@ -134,8 +134,8 @@ add_action( 'init', 'ds_core_register_meta' );
 add_action(
 	'add_meta_boxes',
 	static function () {
-		add_meta_box( 'ds_event_details', __( 'Programme details', 'dora-stratou-core' ), 'ds_core_render_box', 'ds_event', 'normal', 'high', array( 'fields' => ds_core_event_fields() ) );
-		add_meta_box( 'ds_story_details', __( 'Story details', 'dora-stratou-core' ), 'ds_core_render_box', 'ds_story', 'side', 'default', array( 'fields' => ds_core_story_fields() ) );
+		add_meta_box( 'ds_event_details', __( 'Programme details', 'dora-stratou' ), 'ds_core_render_box', 'ds_event', 'normal', 'high', array( 'fields' => ds_core_event_fields() ) );
+		add_meta_box( 'ds_story_details', __( 'Story details', 'dora-stratou' ), 'ds_core_render_box', 'ds_story', 'side', 'default', array( 'fields' => ds_core_story_fields() ) );
 	}
 );
 
@@ -203,8 +203,8 @@ add_action(
 add_filter(
 	'manage_ds_event_posts_columns',
 	static function ( array $cols ): array {
-		$cols['ds_start']  = __( 'Date', 'dora-stratou-core' );
-		$cols['ds_status'] = __( 'Status', 'dora-stratou-core' );
+		$cols['ds_start']  = __( 'Date', 'dora-stratou' );
+		$cols['ds_status'] = __( 'Status', 'dora-stratou' );
 		return $cols;
 	}
 );

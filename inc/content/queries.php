@@ -1,9 +1,8 @@
 <?php
 /**
- * Query helpers the theme calls. Theme code checks function_exists() so it
- * degrades if the plugin is off.
+ * Query helpers for programme entries.
  *
- * @package DoraStratouCore
+ * @package DoraStratou
  */
 
 defined( 'ABSPATH' ) || exit;

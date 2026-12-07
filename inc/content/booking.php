@@ -12,7 +12,7 @@
  *    with a stable JSON shape. A provider replaces it via the
  *    `ds_core_booking_handler` filter.
  *
- * @package DoraStratouCore
+ * @package DoraStratou
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -49,7 +49,7 @@ add_action(
 					$id   = (int) $req['id'];
 					$post = get_post( $id );
 					if ( ! $post || 'ds_event' !== $post->post_type || 'publish' !== $post->post_status ) {
-						return new WP_Error( 'ds_booking_not_found', __( 'Programme entry not found.', 'dora-stratou-core' ), array( 'status' => 404 ) );
+						return new WP_Error( 'ds_booking_not_found', __( 'Programme entry not found.', 'dora-stratou' ), array( 'status' => 404 ) );
 					}
 					$handler = apply_filters( 'ds_core_booking_handler', null, $req, $post );
 					if ( null !== $handler ) {
@@ -58,7 +58,7 @@ add_action(
 					return new WP_REST_Response(
 						array(
 							'code'    => 'ds_booking_not_available',
-							'message' => __( 'Online booking is not available yet.', 'dora-stratou-core' ),
+							'message' => __( 'Online booking is not available yet.', 'dora-stratou' ),
 							'entry'   => array(
 								'id'     => $id,
 								'title'  => get_the_title( $post ),

@@ -7,7 +7,11 @@
  * ds_story  Editorial "Life at the theatre" pieces: articles, video, audio, photo essays.
  * News uses the built-in posts.
  *
- * @package DoraStratouCore
+ * Registered by the theme so the site is one plug-and-play package. If the
+ * theme is ever replaced, move inc/content/ into a small plugin to keep
+ * these entries editable.
+ *
+ * @package DoraStratou
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -15,9 +19,9 @@ defined( 'ABSPATH' ) || exit;
 /** Kinds created on activation. Slugs are stable keys used by the theme. */
 function ds_core_default_kinds(): array {
 	return array(
-		'show'     => __( 'Performance', 'dora-stratou-core' ),
-		'class'    => __( 'Class', 'dora-stratou-core' ),
-		'workshop' => __( 'Workshop', 'dora-stratou-core' ),
+		'show'     => __( 'Performance', 'dora-stratou' ),
+		'class'    => __( 'Class', 'dora-stratou' ),
+		'workshop' => __( 'Workshop', 'dora-stratou' ),
 	);
 }
 
@@ -26,14 +30,14 @@ function ds_core_register_content_types(): void {
 		'ds_event',
 		array(
 			'labels'        => array(
-				'name'               => __( 'Programme', 'dora-stratou-core' ),
-				'singular_name'      => __( 'Programme entry', 'dora-stratou-core' ),
-				'add_new_item'       => __( 'Add programme entry', 'dora-stratou-core' ),
-				'edit_item'          => __( 'Edit programme entry', 'dora-stratou-core' ),
-				'all_items'          => __( 'All entries', 'dora-stratou-core' ),
-				'search_items'       => __( 'Search programme', 'dora-stratou-core' ),
-				'not_found'          => __( 'No entries found.', 'dora-stratou-core' ),
-				'menu_name'          => __( 'Programme', 'dora-stratou-core' ),
+				'name'               => __( 'Programme', 'dora-stratou' ),
+				'singular_name'      => __( 'Programme entry', 'dora-stratou' ),
+				'add_new_item'       => __( 'Add programme entry', 'dora-stratou' ),
+				'edit_item'          => __( 'Edit programme entry', 'dora-stratou' ),
+				'all_items'          => __( 'All entries', 'dora-stratou' ),
+				'search_items'       => __( 'Search programme', 'dora-stratou' ),
+				'not_found'          => __( 'No entries found.', 'dora-stratou' ),
+				'menu_name'          => __( 'Programme', 'dora-stratou' ),
 			),
 			'public'        => true,
 			'has_archive'   => true,
@@ -53,9 +57,9 @@ function ds_core_register_content_types(): void {
 		array( 'ds_event' ),
 		array(
 			'labels'            => array(
-				'name'          => __( 'Kinds', 'dora-stratou-core' ),
-				'singular_name' => __( 'Kind', 'dora-stratou-core' ),
-				'add_new_item'  => __( 'Add kind', 'dora-stratou-core' ),
+				'name'          => __( 'Kinds', 'dora-stratou' ),
+				'singular_name' => __( 'Kind', 'dora-stratou' ),
+				'add_new_item'  => __( 'Add kind', 'dora-stratou' ),
 			),
 			'public'            => true,
 			'hierarchical'      => true,
@@ -72,12 +76,12 @@ function ds_core_register_content_types(): void {
 		'ds_story',
 		array(
 			'labels'        => array(
-				'name'          => __( 'Stories', 'dora-stratou-core' ),
-				'singular_name' => __( 'Story', 'dora-stratou-core' ),
-				'add_new_item'  => __( 'Add story', 'dora-stratou-core' ),
-				'edit_item'     => __( 'Edit story', 'dora-stratou-core' ),
-				'all_items'     => __( 'All stories', 'dora-stratou-core' ),
-				'not_found'     => __( 'No stories found.', 'dora-stratou-core' ),
+				'name'          => __( 'Stories', 'dora-stratou' ),
+				'singular_name' => __( 'Story', 'dora-stratou' ),
+				'add_new_item'  => __( 'Add story', 'dora-stratou' ),
+				'edit_item'     => __( 'Edit story', 'dora-stratou' ),
+				'all_items'     => __( 'All stories', 'dora-stratou' ),
+				'not_found'     => __( 'No stories found.', 'dora-stratou' ),
 			),
 			'public'        => true,
 			'has_archive'   => true,
