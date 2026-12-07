@@ -1,0 +1,68 @@
+# Features
+
+Status of the Dora Stratou website (theme + content types). Updated 2026-12-07.
+See [roadmap.md](roadmap.md) for order and phases.
+
+## Done (PRs #1–#10, theme v0.4.x)
+
+### Package
+- One plug-and-play theme: repository root is the theme, cloned into `wp-content/themes/`. Content types live in `inc/content/`, no separate plugin.
+- Classic PHP theme, `theme.json` for editor settings only.
+- Single text domain `dora-stratou`; interface in English, Greek in `languages/el.po` (`tools/make-mo.py`).
+
+### Design and front end
+- Design system around the seal: seal brown / linen, indigo (lessons), ochre (summer), olive (archive).
+- Dark and light themes: follow the device, fall back to dark; switch in the mobile menu, choice kept in `localStorage`, applied before first paint.
+- Self-hosted fonts (Noto Serif Display, Commissioner; Latin, Latin Ext, Greek). No Google requests.
+- Seal as CSS mask, takes the theme colour.
+- Mobile first, desktop layout from 1000px. Scroll reveal that degrades without JS and with reduced motion.
+- Greek caps without tonos; CJK font stacks ready (`:lang(zh|ja|ko)`).
+
+### Home page
+- Seasonal hero: winter (Oct–Apr, school leads) and summer (May–Sep, performances lead); texts and photo per season.
+- Hero CTAs: Dance lessons / Dance performances, ordered by season, lead button in dark red.
+- Announcement bar from sticky news (14 days).
+- Chapter cards: **Theatre** and **Σωματείο / Association**.
+- Now at the theatre, Don't miss (kinds ordered by season), Life at the theatre, groups, news, newsletter form (no provider yet).
+- "Find us" map: Leaflet 1.9.4, custom theatre and office pins, themed popups, Google directions links; CARTO tiles with a key, tinted OSM tiles without.
+
+### Content and admin
+- **Programme** (`ds_event`) with **Kind** taxonomy (show, class, workshop): dates, time, venue, main action (book/register/info/none), action link, status (scheduled/changed/cancelled/full) + note, featured. All fields in the REST API.
+- **Stories** (`ds_story`): label, lead story flag.
+- News on built-in posts.
+- Customizer section "Dora Stratou": colour theme, season (auto/forced), hero texts and photos, contact details, chapter card pages, map coordinates and CARTO key.
+- Admin-bar **Season** switch (Automatic / School season / Summer season), `?ds_season=` preview.
+
+### Languages
+- Polylang wiring: Greek default, English second; ΕΛ / EN switcher on desktop and mobile.
+- Customizer placeholders in Greek and English that follow the language until edited, so pages never mix languages.
+
+### Booking
+- Placeholder only: every Book/Register button goes through `ds_core_booking_url()`; `/wp-json/ds/v1/booking/<id>` answers 501 until a ticketing integration replaces it.
+
+### Brand
+- Stratou display font, Regular and Bold (TTF, WOFF2), Greek/Latin caps and numerals. Built, not yet used in the theme.
+
+## Planned (v1)
+
+- **Class fields** on Programme entries of kind `class`: level, age group, weekday(s) and time slots, teacher, term dates, fee note.
+- **Documents** CPT: statute, annual reports, transparency and minutes; file, year, category; list page in the Association chapter.
+- **People** CPT: board, teachers, dancers, staff; role, photo, short bio; used by classes (teacher) and the Association pages.
+- **Seasonal backoffice calendar**: one admin view of the season's lessons, workshops and performances (scope in progress).
+- **AI secretariat assistant**: staff post news, changes and cancellations in plain language, in Greek and English (later French); one admin plus moderators, roles and approvals to confirm. Built as a reusable Nooscope WordPress module over the REST fields above.
+- **Stratou font in the theme**: headings or wordmark, once the user picks where.
+- **Content entry and launch**: pages and first programme from the current site, QA on devices, deploy to the existing hosting.
+
+## Later (not in v1)
+
+- **Archive**: photos, video, song and dance excerpts, with filters (region, dance, year).
+- **More languages**: French, then Chinese and other non-Latin layouts via Polylang.
+- **Tourism** section for agencies and individuals.
+- **Booking / ticketing** integration replacing the 501 placeholder.
+- **Automated calling machine** (separate project phase).
+- **Pandektis of Greek dances** (separate project phase).
+
+## Open questions
+- Classes: kind of Programme (current draft) or their own course type.
+- Tourism packages: content type or plain pages.
+- Assistant: roles, approval flow, who pays the AI usage.
