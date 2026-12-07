@@ -37,9 +37,12 @@ WordPress 6.4+, PHP 8.1+. Polylang (free) for languages: Greek default, English 
 - **Pages** for the rest.
 
 ## Home page order
-Hero (with **Dance lessons / Dance performances** buttons in season order) → announcement (sticky news) → **Theatre / Institution** chapter cards → now at the theatre → don't miss → life at the theatre → groups → news → newsletter.
+Hero (with **Dance lessons / Dance performances** buttons in season order) → announcement (sticky news) → **Theatre / Institution** chapter cards → now at the theatre → don't miss → life at the theatre → groups → news → **find us** (map) → newsletter.
 
 The chapter cards link to the pages chosen in Customize → Dora Stratou → *Home: Theatre and Institution cards* (photo = chosen image, else the page's featured image). Add the same two pages to the main menu.
+
+## Map ("Find us")
+Leaflet 1.9.4 (bundled in `assets/vendor/leaflet`, BSD-2) with CARTO basemap tiles over OpenStreetMap data, dark or light to match the theme. No API key, no Google cookies; each place has a Google Maps directions link. Pins use `assets/img/icons/theatre.svg` and `office.svg`. Names and addresses come from the footer fields; coordinates are in Customize → Dora Stratou → *Home: map*.
 
 ## Seasons
 `ds_season()` returns `winter` (Oct–Apr, school leads) or `summer` (May–Sep, performances lead). It picks the hero texts/photo, the order of the hero buttons (lessons / performances), and the kinds that lead the "Don't miss" cards. Editors can preview with `?ds_season=summer`. To force a season: Customize → Dora Stratou → *Appearance and season*, or the **Season** menu in the admin bar (Automatic / School season / Summer season).

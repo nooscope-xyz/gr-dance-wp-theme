@@ -27,6 +27,13 @@ add_action(
 				'in_footer' => true,
 			)
 		);
+		// Map (home page only): bundled Leaflet + theme script.
+		if ( is_front_page() && get_theme_mod( 'ds_map_show', true ) ) {
+			wp_enqueue_style( 'leaflet', DS_THEME_URI . '/assets/vendor/leaflet/leaflet.css', array(), '1.9.4' );
+			wp_enqueue_script( 'leaflet', DS_THEME_URI . '/assets/vendor/leaflet/leaflet.js', array(), '1.9.4', array( 'strategy' => 'defer', 'in_footer' => true ) );
+			wp_enqueue_script( 'ds-map', DS_THEME_URI . '/assets/js/map.js', array( 'leaflet' ), ds_asset_version( 'assets/js/map.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+		}
+
 		// The seal is drawn with a CSS mask so it takes the theme colour.
 		wp_add_inline_style( 'ds-main', ':root{--seal-url:url("' . esc_url( DS_THEME_URI . '/assets/img/seal.svg' ) . '")}' );
 

@@ -474,3 +474,48 @@ msgstr "Αρχική: κουμπιά κεντρικής εικόνας"
 
 msgid "Two buttons in the hero: dance lessons and dance performances. The season decides the order: lessons first from October to April, performances first from May to September; the first is the solid one. Empty links go to the programme filtered by kind."
 msgstr "Δύο κουμπιά στην κεντρική εικόνα: μαθήματα και παραστάσεις χορού. Η εποχή ορίζει τη σειρά: πρώτα τα μαθήματα Οκτώβριο – Απρίλιο, πρώτα οι παραστάσεις Μάιο – Σεπτέμβριο· το πρώτο είναι το γεμάτο. Κενός σύνδεσμος: το πρόγραμμα φιλτραρισμένο ανά είδος."
+
+msgid "Home: map"
+msgstr "Αρχική: χάρτης"
+
+msgid "Two pins: the theatre and school, and the offices. Names and addresses come from the footer fields. Coordinates: right-click the spot in Google Maps and copy the numbers. The defaults are approximate."
+msgstr "Δύο σημεία: το θέατρο και η σχολή, και τα γραφεία. Ονόματα και διευθύνσεις από τα πεδία του υποσέλιδου. Συντεταγμένες: δεξί κλικ στο σημείο στο Google Maps και αντιγραφή των αριθμών. Οι προεπιλογές είναι κατά προσέγγιση."
+
+msgid "Show the map on the home page"
+msgstr "Εμφάνιση χάρτη στην αρχική"
+
+msgid "Theatre: latitude"
+msgstr "Θέατρο: γεωγρ. πλάτος"
+
+msgid "Theatre: longitude"
+msgstr "Θέατρο: γεωγρ. μήκος"
+
+msgid "Offices: latitude"
+msgstr "Γραφεία: γεωγρ. πλάτος"
+
+msgid "Offices: longitude"
+msgstr "Γραφεία: γεωγρ. μήκος"
+
+msgid "Theatre and school: name (footer and map)"
+msgstr "Θέατρο και σχολή: όνομα (υποσέλιδο και χάρτης)"
+
+msgid "Theatre and school: address (footer and map)"
+msgstr "Θέατρο και σχολή: διεύθυνση (υποσέλιδο και χάρτης)"
+
+msgid "Offices: name (footer and map)"
+msgstr "Γραφεία: όνομα (υποσέλιδο και χάρτης)"
+
+msgid "Offices: address and contact (footer and map)"
+msgstr "Γραφεία: διεύθυνση και επικοινωνία (υποσέλιδο και χάρτης)"
+
+msgid "Map: heading"
+msgstr "Χάρτης: τίτλος"
+
+msgid "Map: directions link text"
+msgstr "Χάρτης: κείμενο συνδέσμου οδηγιών"
+
+msgid "Map"
+msgstr "Χάρτης"
+
+msgid "opens Google Maps"
+msgstr "ανοίγει το Google Maps"

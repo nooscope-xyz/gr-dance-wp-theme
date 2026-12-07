@@ -1,0 +1,39 @@
+/**
+ * "Find us" map: two square icon pins (theatre, offices) in the theme colour, CARTO tiles
+ * that follow the dark / light theme. Leaflet is bundled with the theme.
+ */
+(function () {
+	'use strict';
+	var el = document.getElementById('ds-map');
+	if (!el || !window.L) return;
+	var pins = [];
+	try { pins = JSON.parse(el.dataset.pins || '[]'); } catch (e) { return; }
+	if (!pins.length) return;
+
+	var map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+	map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+	var attribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
+	function tileUrl() {
+		var style = document.documentElement.dataset.theme === 'light' ? 'light_all' : 'dark_all';
+		return 'https://{s}.basemaps.cartocdn.com/' + style + '/{z}/{x}/{y}{r}.png';
+	}
+	var tiles = L.tileLayer(tileUrl(), { attribution: attribution, subdomains: 'abcd', maxZoom: 19 }).addTo(map);
+
+	var bounds = [];
+	pins.forEach(function (p) {
+		var icon = L.divIcon({ className: 'pin', html: '<span>' + (p.icon || p.n) + '</span>', iconSize: [40, 40], iconAnchor: [20, 46], popupAnchor: [0, -46] });
+		var m = L.marker([p.lat, p.lng], { icon: icon, title: p.title, alt: p.title }).addTo(map);
+		m.bindPopup(document.createTextNode(p.title));
+		bounds.push([p.lat, p.lng]);
+		var item = document.querySelector('.findus__item[data-pin="' + p.n + '"]');
+		if (item) {
+			item.addEventListener('mouseenter', function () { m.openPopup(); });
+			item.addEventListener('focusin', function () { m.openPopup(); });
+		}
+	});
+	map.fitBounds(bounds, { padding: [56, 56], maxZoom: 16 });
+
+	// Swap tiles when the colour theme changes.
+	new MutationObserver(function () { tiles.setUrl(tileUrl()); })
+		.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();

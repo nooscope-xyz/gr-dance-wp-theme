@@ -22,6 +22,7 @@ get_header();
 	}
 	get_template_part( 'template-parts/home/groups' );
 	get_template_part( 'template-parts/home/news' );
+	get_template_part( 'template-parts/home/map' );
 	get_template_part( 'template-parts/home/newsletter' );
 	?>
 </main>

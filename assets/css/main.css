@@ -464,3 +464,30 @@ ul { margin: 0; padding: 0; list-style: none; }
 	.chapter__title { font-size: 64px; line-height: 68px; }
 }
 
+
+/* ---------- Find us (map) ---------- */
+.findus { display: grid; grid-template-columns: 1fr; gap: 24px; }
+.findus__map { height: 360px; background: var(--tile-a); border: 1px solid var(--line); z-index: 0; }
+.findus__list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.findus__item { display: flex; gap: 20px; padding: 22px 0; border-top: 1px solid var(--line); }
+.findus__n { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: var(--cta); color: #fbf3ea; }
+.findus__n svg { width: 24px; height: 24px; }
+.findus__body { display: flex; flex-direction: column; gap: 6px; }
+.findus__title { font-family: var(--serif); font-size: 22px; line-height: 28px; }
+@media (min-width: 1000px) {
+	.findus { grid-template-columns: 2fr 1fr; gap: 48px; align-items: start; }
+	.findus__map { height: 520px; }
+}
+/* Leaflet, restyled: square pins, slim controls, theme colours. */
+.pin { background: transparent; border: 0; }
+.pin span { position: relative; display: grid; place-items: center; width: 40px; height: 40px; background: var(--cta); color: #fbf3ea; font: 400 18px/1 var(--serif); box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.pin svg { width: 24px; height: 24px; }
+.pin span::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 1px; height: 6px; background: var(--cta); }
+.findus__map.leaflet-container { font-family: var(--sans); background: var(--tile-a); }
+.leaflet-bar { border: 1px solid var(--line2) !important; border-radius: 0 !important; box-shadow: none !important; }
+.leaflet-bar a { background: var(--bg) !important; color: var(--fg) !important; border-radius: 0 !important; border-bottom-color: var(--line) !important; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--bg); color: var(--fg); border-radius: 0; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.leaflet-popup-content { margin: 10px 14px; font-family: var(--serif); font-size: 16px; line-height: 22px; }
+.leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
+.leaflet-control-attribution { background: color-mix(in srgb, var(--bg) 80%, transparent) !important; color: var(--faint) !important; font-size: 10px; }
+.leaflet-control-attribution a { color: var(--muted) !important; }

@@ -41,10 +41,12 @@ function ds_mod_defaults_el(): array {
 		'ds_groups_text'        => 'Πακέτα παραστάσεων για γκρουπ, με προτεραιότητα θέσεων.',
 		'ds_groups_cta'         => 'Για επαγγελματίες',
 		'ds_groups_url'         => '',
-		'ds_venue_title'        => 'Υπαίθριο θέατρο',
-		'ds_venue_address'      => "Λόφος Φιλοπάππου, Αθήνα\n[ΔΙΕΥΘΥΝΣΗ]",
-		'ds_office_title'       => 'Σχολή και γραμματεία',
-		'ds_office_address'     => "[ΔΙΕΥΘΥΝΣΗ]\n[ΤΗΛΕΦΩΝΟ] · [EMAIL]",
+		'ds_venue_title'        => 'Θέατρο και σχολή',
+		'ds_venue_address'      => "Αρακύνθου [ΑΡ.], Λόφος Φιλοπάππου\n117 41 Αθήνα",
+		'ds_office_title'       => 'Γραφεία · Ίδρυμα',
+		'ds_office_address'     => "Σχολείου 8, Πλάκα\n105 58 Αθήνα\n[ΤΗΛΕΦΩΝΟ] · [EMAIL]",
+		'ds_map_title'          => 'Πού θα μας βρείτε',
+		'ds_map_directions'     => 'Οδηγίες',
 		'ds_newsletter_text'    => 'Πρόγραμμα, εγγραφές και νέα από το θέατρο, μία φορά τον μήνα.',
 		// Chapters (home cards).
 		'ds_ch_theatre_kicker'  => 'Παραστάσεις · Σχολή',
@@ -85,10 +87,12 @@ function ds_mod_defaults_en(): array {
 		'ds_groups_text'          => 'Performance packages for groups, with priority seating.',
 		'ds_groups_cta'           => 'For professionals',
 		'ds_groups_url'           => '',
-		'ds_venue_title'          => 'Open-air theatre',
-		'ds_venue_address'        => "Philopappou Hill, Athens\n[ADDRESS]",
-		'ds_office_title'         => 'School and office',
-		'ds_office_address'       => "[ADDRESS]\n[PHONE] · [EMAIL]",
+		'ds_venue_title'          => 'Theatre and school',
+		'ds_venue_address'        => "Arakynthou [NO.], Philopappou Hill\n117 41 Athens",
+		'ds_office_title'         => 'Offices · Institution',
+		'ds_office_address'       => "Scholiou 8, Plaka\n105 58 Athens\n[PHONE] · [EMAIL]",
+		'ds_map_title'            => 'Find us',
+		'ds_map_directions'       => 'Directions',
 		'ds_newsletter_text'      => 'Programme, registrations and news from the theatre, once a month.',
 		// Chapters (home cards).
 		'ds_ch_theatre_kicker'    => 'Performances · School',
@@ -111,12 +115,25 @@ function ds_mod_default( string $key, string $fallback = '' ): string {
 	return ds_mod_defaults()[ $key ] ?? $fallback;
 }
 
+/**
+ * Approximate pin coordinates, to be checked against Google Maps:
+ * the open-air theatre on Philopappou Hill and the offices in Plaka.
+ */
+function ds_map_coord_defaults(): array {
+	return array(
+		'ds_map_venue_lat'  => '37.9669',
+		'ds_map_venue_lng'  => '23.7173',
+		'ds_map_office_lat' => '37.9726',
+		'ds_map_office_lng' => '23.7303',
+	);
+}
+
 /** Mods whose value is language text (registered with Polylang). */
 function ds_translatable_mods(): array {
 	return array_values(
 		array_filter(
 			array_keys( ds_mod_defaults_el() ),
-			static fn( $k ) => ! str_ends_with( $k, '_url' )
+			static fn( $k ) => ! str_ends_with( $k, '_url' ) && ! str_ends_with( $k, '_lat' ) && ! str_ends_with( $k, '_lng' )
 		)
 	);
 }
@@ -287,6 +304,53 @@ add_action(
 			ds_customizer_text( $c, 'ds_cta_' . $cta . '_url', sprintf( __( '%1$s: %2$s', 'dora-stratou' ), $name, __( 'button link', 'dora-stratou' ) ), 'ds_ctas', 'url' );
 		}
 
+		/* Home: map with the two locations. */
+		$c->add_section(
+			'ds_map',
+			array(
+				'title'       => __( 'Home: map', 'dora-stratou' ),
+				'description' => __( 'Two pins: the theatre and school, and the offices. Names and addresses come from the footer fields. Coordinates: right-click the spot in Google Maps and copy the numbers. The defaults are approximate.', 'dora-stratou' ),
+				'panel'       => 'ds_panel',
+			)
+		);
+		$c->add_setting(
+			'ds_map_show',
+			array(
+				'default'           => true,
+				'sanitize_callback' => 'rest_sanitize_boolean',
+			)
+		);
+		$c->add_control(
+			'ds_map_show',
+			array(
+				'label'   => __( 'Show the map on the home page', 'dora-stratou' ),
+				'section' => 'ds_map',
+				'type'    => 'checkbox',
+			)
+		);
+		foreach ( ds_map_coord_defaults() as $key => $default ) {
+			$c->add_setting(
+				$key,
+				array(
+					'default'           => $default,
+					'sanitize_callback' => static fn( $v ) => is_numeric( $v ) ? (string) (float) $v : $default,
+				)
+			);
+			$c->add_control(
+				$key,
+				array(
+					'label'   => array(
+						'ds_map_venue_lat'  => __( 'Theatre: latitude', 'dora-stratou' ),
+						'ds_map_venue_lng'  => __( 'Theatre: longitude', 'dora-stratou' ),
+						'ds_map_office_lat' => __( 'Offices: latitude', 'dora-stratou' ),
+						'ds_map_office_lng' => __( 'Offices: longitude', 'dora-stratou' ),
+					)[ $key ],
+					'section' => 'ds_map',
+					'type'    => 'text',
+				)
+			);
+		}
+
 		/* Shared texts. */
 		$c->add_section(
 			'ds_texts',
@@ -305,10 +369,12 @@ add_action(
 			'ds_groups_text'     => __( 'Groups band: text', 'dora-stratou' ),
 			'ds_groups_cta'      => __( 'Groups band: button', 'dora-stratou' ),
 			'ds_groups_url'      => __( 'Groups band: link', 'dora-stratou' ),
-			'ds_venue_title'     => __( 'Footer: venue heading', 'dora-stratou' ),
-			'ds_venue_address'   => __( 'Footer: venue address', 'dora-stratou' ),
-			'ds_office_title'    => __( 'Footer: office heading', 'dora-stratou' ),
-			'ds_office_address'  => __( 'Footer: office address and contact', 'dora-stratou' ),
+			'ds_venue_title'     => __( 'Theatre and school: name (footer and map)', 'dora-stratou' ),
+			'ds_venue_address'   => __( 'Theatre and school: address (footer and map)', 'dora-stratou' ),
+			'ds_office_title'    => __( 'Offices: name (footer and map)', 'dora-stratou' ),
+			'ds_office_address'  => __( 'Offices: address and contact (footer and map)', 'dora-stratou' ),
+			'ds_map_title'       => __( 'Map: heading', 'dora-stratou' ),
+			'ds_map_directions'  => __( 'Map: directions link text', 'dora-stratou' ),
 			'ds_newsletter_text' => __( 'Newsletter text', 'dora-stratou' ),
 		);
 		foreach ( $shared as $key => $label ) {

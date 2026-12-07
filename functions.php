@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DS_THEME_VERSION', '0.3.1' );
+define( 'DS_THEME_VERSION', '0.4.0' );
 define( 'DS_THEME_DIR', get_template_directory() );
 define( 'DS_THEME_URI', get_template_directory_uri() );
 
