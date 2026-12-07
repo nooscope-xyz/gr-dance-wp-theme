@@ -144,18 +144,15 @@ function ds_news_url(): string {
 /**
  * Hero data for the current season.
  *
- * @return array{kicker:string,title:string,meta:string,cta:string,url:string,link:string,link_url:string,caption:string,image_id:int}
+ * @return array{kicker:string,title:string,meta:string,link:string,link_url:string,caption:string,image_id:int}
  */
 function ds_hero(): array {
-	$s   = ds_season();
-	$p   = 'ds_hero_' . $s . '_';
-	$url = ds_mod( $p . 'url' );
+	$s = ds_season();
+	$p = 'ds_hero_' . $s . '_';
 	return array(
 		'kicker'   => ds_mod( $p . 'kicker' ),
 		'title'    => ds_mod( $p . 'title' ),
 		'meta'     => ds_mod( $p . 'meta' ),
-		'cta'      => ds_mod( $p . 'cta' ),
-		'url'      => $url ? $url : ds_programme_url(),
 		'link'     => ds_mod( $p . 'link' ),
 		'link_url' => ds_mod( $p . 'link_url' ),
 		'caption'  => ds_mod( 'ds_hero_caption' ),
@@ -230,4 +227,32 @@ function ds_menu_fallback( array $args ): void {
 		printf( '<li><a class="lbl" href="%s">%s</a></li>', esc_url( $url ), esc_html( $label ) );
 	}
 	echo '</ul>';
+}
+
+/**
+ * Hero buttons: dance lessons and dance performances, in season order
+ * (lessons lead Oct–Apr, performances May–Sep). The first one leads.
+ *
+ * @return array<int,array{key:string,label:string,url:string,lead:bool}>
+ */
+function ds_season_ctas(): array {
+	$kinds = array(
+		'lessons' => 'class',
+		'shows'   => 'show',
+	);
+	$order = 'summer' === ds_season() ? array( 'shows', 'lessons' ) : array( 'lessons', 'shows' );
+	$out   = array();
+	foreach ( $order as $i => $key ) {
+		$url = ds_mod( 'ds_cta_' . $key . '_url' );
+		if ( ! $url ) {
+			$url = function_exists( 'ds_core_kind_link' ) ? ds_core_kind_link( $kinds[ $key ] ) : ds_programme_url();
+		}
+		$out[] = array(
+			'key'   => $key,
+			'label' => ds_mod( 'ds_cta_' . $key . '_title' ),
+			'url'   => $url,
+			'lead'  => 0 === $i,
+		);
+	}
+	return $out;
 }

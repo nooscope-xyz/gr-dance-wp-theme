@@ -468,3 +468,9 @@ msgstr "Εποχή: %s"
 
 msgid "Sorry, you are not allowed to do that."
 msgstr "Δεν έχετε δικαίωμα γι' αυτή την ενέργεια."
+
+msgid "Home: hero buttons"
+msgstr "Αρχική: κουμπιά κεντρικής εικόνας"
+
+msgid "Two buttons in the hero: dance lessons and dance performances. The season decides the order: lessons first from October to April, performances first from May to September; the first is the solid one. Empty links go to the programme filtered by kind."
+msgstr "Δύο κουμπιά στην κεντρική εικόνα: μαθήματα και παραστάσεις χορού. Η εποχή ορίζει τη σειρά: πρώτα τα μαθήματα Οκτώβριο – Απρίλιο, πρώτα οι παραστάσεις Μάιο – Σεπτέμβριο· το πρώτο είναι το γεμάτο. Κενός σύνδεσμος: το πρόγραμμα φιλτραρισμένο ανά είδος."
