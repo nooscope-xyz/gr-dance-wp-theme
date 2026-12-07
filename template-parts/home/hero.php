@@ -1,6 +1,7 @@
 <?php
 /**
- * Seasonal hero: full-bleed archive photo, text floating over it.
+ * Seasonal hero: full-bleed archive photo, text floating over it, and the
+ * lessons / performances buttons in season order.
  *
  * @package DoraStratou
  */
@@ -22,9 +23,9 @@ $ds_hero = ds_hero();
 				<p class="hero__meta"><?php echo esc_html( $ds_hero['meta'] ); ?></p>
 			<?php endif; ?>
 			<div class="hero__actions">
-				<?php if ( $ds_hero['cta'] ) : ?>
-					<a class="btn" href="<?php echo esc_url( $ds_hero['url'] ); ?>"><?php echo esc_html( $ds_hero['cta'] ); ?></a>
-				<?php endif; ?>
+				<?php foreach ( ds_season_ctas() as $ds_cta ) : ?>
+					<a class="btn<?php echo $ds_cta['lead'] ? '' : ' btn--ghost'; ?>" href="<?php echo esc_url( $ds_cta['url'] ); ?>"><?php echo esc_html( $ds_cta['label'] ); ?></a>
+				<?php endforeach; ?>
 				<?php if ( $ds_hero['link'] && $ds_hero['link_url'] ) : ?>
 					<a class="lnk" href="<?php echo esc_url( $ds_hero['link_url'] ); ?>"><?php echo esc_html( $ds_hero['link'] ); ?></a>
 				<?php endif; ?>

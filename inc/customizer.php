@@ -23,16 +23,12 @@ function ds_mod_defaults_el(): array {
 		'ds_hero_summer_kicker' => 'Θερινές παραστάσεις',
 		'ds_hero_summer_title'  => 'Χοροί της Ελλάδας κάτω από τον ουρανό του Φιλοπάππου',
 		'ds_hero_summer_meta'   => 'Υπαίθριο θέατρο Φιλοπάππου · από [ΗΜΕΡΟΜΗΝΙΑ] έως [ΗΜΕΡΟΜΗΝΙΑ]',
-		'ds_hero_summer_cta'    => 'Κράτηση',
-		'ds_hero_summer_url'    => '',
 		'ds_hero_summer_link'   => 'Δείτε το τρέιλερ',
 		'ds_hero_summer_link_url' => '',
 		// Winter (Oct–Apr).
 		'ds_hero_winter_kicker' => 'Σχολή χορού',
 		'ds_hero_winter_title'  => 'Μάθετε τους χορούς της Ελλάδας',
 		'ds_hero_winter_meta'   => 'Τμήματα ενηλίκων και παιδιών · Οκτώβριος – Απρίλιος',
-		'ds_hero_winter_cta'    => 'Εγγραφή',
-		'ds_hero_winter_url'    => '',
 		'ds_hero_winter_link'   => 'Τα τμήματα',
 		'ds_hero_winter_link_url' => '',
 		// Shared.
@@ -59,16 +55,10 @@ function ds_mod_defaults_el(): array {
 		'ds_ch_inst_title'      => 'Το Ίδρυμα',
 		'ds_ch_inst_text'       => 'Η διοίκηση, η ιστορία, οι συλλογές και τα έγγραφα του φορέα.',
 		'ds_ch_inst_cta'        => 'Ανακαλύψτε',
-		// Seasonal calls to action.
-		'ds_cta_lessons_kicker' => 'Οκτώβριος – Απρίλιος',
+		// Hero buttons (order follows the season).
 		'ds_cta_lessons_title'  => 'Μαθήματα χορού',
-		'ds_cta_lessons_text'   => 'Τμήματα για αρχάριους, προχωρημένους και παιδιά.',
-		'ds_cta_lessons_cta'    => 'Εγγραφή',
 		'ds_cta_lessons_url'    => '',
-		'ds_cta_shows_kicker'   => 'Μάιος – Σεπτέμβριος',
 		'ds_cta_shows_title'    => 'Παραστάσεις χορού',
-		'ds_cta_shows_text'     => 'Κάθε βράδυ στο υπαίθριο θέατρο του Φιλοπάππου.',
-		'ds_cta_shows_cta'      => 'Κράτηση',
 		'ds_cta_shows_url'      => '',
 	);
 }
@@ -79,15 +69,11 @@ function ds_mod_defaults_en(): array {
 		'ds_hero_summer_kicker'   => 'Summer performances',
 		'ds_hero_summer_title'    => 'Dances of Greece under the sky of Philopappou',
 		'ds_hero_summer_meta'     => 'Philopappou open-air theatre · from [DATE] to [DATE]',
-		'ds_hero_summer_cta'      => 'Book',
-		'ds_hero_summer_url'      => '',
 		'ds_hero_summer_link'     => 'Watch the trailer',
 		'ds_hero_summer_link_url' => '',
 		'ds_hero_winter_kicker'   => 'Dance school',
 		'ds_hero_winter_title'    => 'Learn the dances of Greece',
 		'ds_hero_winter_meta'     => 'Classes for adults and children · October – April',
-		'ds_hero_winter_cta'      => 'Register',
-		'ds_hero_winter_url'      => '',
 		'ds_hero_winter_link'     => 'The classes',
 		'ds_hero_winter_link_url' => '',
 		'ds_hero_caption'         => '[Archive photo caption · year]',
@@ -113,16 +99,10 @@ function ds_mod_defaults_en(): array {
 		'ds_ch_inst_title'        => 'The Institution',
 		'ds_ch_inst_text'         => 'Governance, history, collections and the foundation\'s documents.',
 		'ds_ch_inst_cta'          => 'Discover',
-		// Seasonal calls to action.
-		'ds_cta_lessons_kicker'   => 'October – April',
+		// Hero buttons (order follows the season).
 		'ds_cta_lessons_title'    => 'Dance lessons',
-		'ds_cta_lessons_text'     => 'Classes for beginners, advanced dancers and children.',
-		'ds_cta_lessons_cta'      => 'Register',
 		'ds_cta_lessons_url'      => '',
-		'ds_cta_shows_kicker'     => 'May – September',
 		'ds_cta_shows_title'      => 'Dance performances',
-		'ds_cta_shows_text'       => 'Every evening at the Philopappou open-air theatre.',
-		'ds_cta_shows_cta'        => 'Book',
 		'ds_cta_shows_url'        => '',
 	);
 }
@@ -232,8 +212,6 @@ add_action(
 				'kicker'   => __( 'Small label above the title', 'dora-stratou' ),
 				'title'    => __( 'Title', 'dora-stratou' ),
 				'meta'     => __( 'Line under the title', 'dora-stratou' ),
-				'cta'      => __( 'Button text', 'dora-stratou' ),
-				'url'      => __( 'Button link', 'dora-stratou' ),
 				'link'     => __( 'Secondary link text', 'dora-stratou' ),
 				'link_url' => __( 'Secondary link', 'dora-stratou' ),
 			);
@@ -290,12 +268,12 @@ add_action(
 			}
 		}
 
-		/* Home: seasonal calls to action. */
+		/* Hero buttons: dance lessons and dance performances. */
 		$c->add_section(
 			'ds_ctas',
 			array(
-				'title'       => __( 'Home: lessons and performances', 'dora-stratou' ),
-				'description' => __( 'Two calls to action. The season decides the order: lessons first from October to April, performances first from May to September. Empty links go to the programme filtered by kind.', 'dora-stratou' ),
+				'title'       => __( 'Home: hero buttons', 'dora-stratou' ),
+				'description' => __( 'Two buttons in the hero: dance lessons and dance performances. The season decides the order: lessons first from October to April, performances first from May to September; the first is the solid one. Empty links go to the programme filtered by kind.', 'dora-stratou' ),
 				'panel'       => 'ds_panel',
 			)
 		);
@@ -303,17 +281,10 @@ add_action(
 			'lessons' => __( 'Lessons', 'dora-stratou' ),
 			'shows'   => __( 'Performances', 'dora-stratou' ),
 		) as $cta => $name ) {
-			foreach ( array(
-				'kicker' => __( 'small label', 'dora-stratou' ),
-				'title'  => __( 'title', 'dora-stratou' ),
-				'text'   => __( 'text', 'dora-stratou' ),
-				'cta'    => __( 'button text', 'dora-stratou' ),
-				'url'    => __( 'button link', 'dora-stratou' ),
-			) as $f => $label ) {
-				$type = 'url' === $f ? 'url' : ( 'text' === $f ? 'textarea' : 'text' );
-				/* translators: 1: Lessons or Performances, 2: field */
-				ds_customizer_text( $c, 'ds_cta_' . $cta . '_' . $f, sprintf( __( '%1$s: %2$s', 'dora-stratou' ), $name, $label ), 'ds_ctas', $type );
-			}
+			/* translators: 1: Lessons or Performances, 2: field */
+			ds_customizer_text( $c, 'ds_cta_' . $cta . '_title', sprintf( __( '%1$s: %2$s', 'dora-stratou' ), $name, __( 'button text', 'dora-stratou' ) ), 'ds_ctas', 'text' );
+			/* translators: 1: Lessons or Performances, 2: field */
+			ds_customizer_text( $c, 'ds_cta_' . $cta . '_url', sprintf( __( '%1$s: %2$s', 'dora-stratou' ), $name, __( 'button link', 'dora-stratou' ) ), 'ds_ctas', 'url' );
 		}
 
 		/* Shared texts. */

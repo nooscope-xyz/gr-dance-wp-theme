@@ -14,7 +14,6 @@ get_header();
 	<?php
 	get_template_part( 'template-parts/home/hero' );
 	get_template_part( 'template-parts/home/notice' );
-	get_template_part( 'template-parts/home/season-cta' );
 	get_template_part( 'template-parts/home/chapters' );
 	if ( ds_has_core() ) {
 		get_template_part( 'template-parts/home/now' );
