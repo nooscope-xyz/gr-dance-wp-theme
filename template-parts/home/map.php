@@ -3,8 +3,9 @@
  * "Find us": map with two pins (theatre and school, offices) and the two
  * addresses beside it, each with a Google Maps directions link.
  * Pins: simplified ancient theatre and office building icons (assets/img/icons).
- * Map: Leaflet (bundled) with CARTO tiles over OpenStreetMap data, no API
- * key and no Google cookies. Without JS the address list still works.
+ * Map: Leaflet (bundled). Tiles: CARTO dark/light when a CARTO key is set in
+ * the Customizer (required by CARTO since 25 Sep 2026), otherwise the
+ * OpenStreetMap standard tiles, tinted by CSS. No Google cookies. Without JS the address list still works.
  *
  * @package DoraStratou
  */
@@ -43,7 +44,7 @@ foreach ( array(
 	<div class="wrap stack">
 		<h2 class="h2 rv" id="map-title"><?php echo esc_html( ds_mod( 'ds_map_title' ) ); ?></h2>
 		<div class="findus">
-			<div class="findus__map rv" id="ds-map" data-pins="<?php echo esc_attr( wp_json_encode( array_map( static fn( $p ) => array( 'n' => $p['n'], 'icon' => $p['icon'], 'title' => $p['title'], 'lat' => $p['lat'], 'lng' => $p['lng'] ), $ds_pins ) ) ); ?>" role="region" aria-label="<?php esc_attr_e( 'Map', 'dora-stratou' ); ?>"></div>
+			<div class="findus__map rv" id="ds-map" data-carto-key="<?php echo esc_attr( (string) get_theme_mod( 'ds_map_carto_key', '' ) ); ?>" data-pins="<?php echo esc_attr( wp_json_encode( array_map( static fn( $p ) => array( 'n' => $p['n'], 'icon' => $p['icon'], 'title' => $p['title'], 'lat' => $p['lat'], 'lng' => $p['lng'] ), $ds_pins ) ) ); ?>" role="region" aria-label="<?php esc_attr_e( 'Map', 'dora-stratou' ); ?>"></div>
 			<ol class="findus__list">
 				<?php foreach ( $ds_pins as $ds_p ) : ?>
 					<li class="findus__item rv" data-pin="<?php echo esc_attr( (string) $ds_p['n'] ); ?>">
