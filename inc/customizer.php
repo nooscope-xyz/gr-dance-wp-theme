@@ -43,7 +43,7 @@ function ds_mod_defaults_el(): array {
 		'ds_groups_url'         => '',
 		'ds_venue_title'        => 'Θέατρο και σχολή',
 		'ds_venue_address'      => "Αρακύνθου [ΑΡ.], Λόφος Φιλοπάππου\n117 41 Αθήνα",
-		'ds_office_title'       => 'Γραφεία · Ίδρυμα',
+		'ds_office_title'       => 'Γραφεία · Σωματείο',
 		'ds_office_address'     => "Σχολείου 8, Πλάκα\n105 58 Αθήνα\n[ΤΗΛΕΦΩΝΟ] · [EMAIL]",
 		'ds_map_title'          => 'Πού θα μας βρείτε',
 		'ds_map_directions'     => 'Οδηγίες',
@@ -53,8 +53,8 @@ function ds_mod_defaults_el(): array {
 		'ds_ch_theatre_title'   => 'Το Θέατρο',
 		'ds_ch_theatre_text'    => 'Οι παραστάσεις στον Φιλοπάππου και τα μαθήματα παραδοσιακού χορού.',
 		'ds_ch_theatre_cta'     => 'Ανακαλύψτε',
-		'ds_ch_inst_kicker'     => 'Ίδρυμα · από το 1953',
-		'ds_ch_inst_title'      => 'Το Ίδρυμα',
+		'ds_ch_inst_kicker'     => 'Σωματείο · από το 1953',
+		'ds_ch_inst_title'      => 'Το Σωματείο',
 		'ds_ch_inst_text'       => 'Η διοίκηση, η ιστορία, οι συλλογές και τα έγγραφα του φορέα.',
 		'ds_ch_inst_cta'        => 'Ανακαλύψτε',
 		// Hero buttons (order follows the season).
@@ -89,7 +89,7 @@ function ds_mod_defaults_en(): array {
 		'ds_groups_url'           => '',
 		'ds_venue_title'          => 'Theatre and school',
 		'ds_venue_address'        => "Arakynthou [NO.], Philopappou Hill\n117 41 Athens",
-		'ds_office_title'         => 'Offices · Institution',
+		'ds_office_title'         => 'Offices · Association',
 		'ds_office_address'       => "Scholiou 8, Plaka\n105 58 Athens\n[PHONE] · [EMAIL]",
 		'ds_map_title'            => 'Find us',
 		'ds_map_directions'       => 'Directions',
@@ -99,9 +99,9 @@ function ds_mod_defaults_en(): array {
 		'ds_ch_theatre_title'     => 'The Theatre',
 		'ds_ch_theatre_text'      => 'Performances on Philopappou Hill and classes in traditional dance.',
 		'ds_ch_theatre_cta'       => 'Discover',
-		'ds_ch_inst_kicker'       => 'Foundation · since 1953',
-		'ds_ch_inst_title'        => 'The Institution',
-		'ds_ch_inst_text'         => 'Governance, history, collections and the foundation\'s documents.',
+		'ds_ch_inst_kicker'       => 'Association · since 1953',
+		'ds_ch_inst_title'        => 'The Association',
+		'ds_ch_inst_text'         => 'Governance, history, collections and the association\'s documents.',
 		'ds_ch_inst_cta'          => 'Discover',
 		// Hero buttons (order follows the season).
 		'ds_cta_lessons_title'    => 'Dance lessons',
@@ -237,25 +237,25 @@ add_action(
 			}
 		}
 
-		/* Home: the two chapters, Theatre and Institution. */
+		/* Home: the two chapters, Theatre and Association. */
 		$c->add_section(
 			'ds_chapters',
 			array(
-				'title'       => __( 'Home: Theatre and Institution cards', 'dora-stratou' ),
+				'title'       => __( 'Home: Theatre and Association cards', 'dora-stratou' ),
 				'description' => __( 'Two large cards under the hero, leading to the two main chapters of the site.', 'dora-stratou' ),
 				'panel'       => 'ds_panel',
 			)
 		);
 		foreach ( array(
 			'theatre' => __( 'Theatre', 'dora-stratou' ),
-			'inst'    => __( 'Institution', 'dora-stratou' ),
+			'inst'    => __( 'Association', 'dora-stratou' ),
 		) as $ch => $name ) {
 			$k = 'ds_ch_' . $ch . '_';
 			$c->add_setting( $k . 'page', array( 'sanitize_callback' => 'absint' ) );
 			$c->add_control(
 				$k . 'page',
 				array(
-					/* translators: %s: Theatre or Institution */
+					/* translators: %s: Theatre or Association */
 					'label'   => sprintf( __( '%s: page', 'dora-stratou' ), $name ),
 					'section' => 'ds_chapters',
 					'type'    => 'dropdown-pages',
@@ -267,7 +267,7 @@ add_action(
 					$c,
 					$k . 'image',
 					array(
-						/* translators: %s: Theatre or Institution */
+						/* translators: %s: Theatre or Association */
 						'label'     => sprintf( __( '%s: photo (empty = the page\'s featured image)', 'dora-stratou' ), $name ),
 						'section'   => 'ds_chapters',
 						'mime_type' => 'image',
@@ -280,7 +280,7 @@ add_action(
 				'text'   => __( 'text', 'dora-stratou' ),
 				'cta'    => __( 'link text', 'dora-stratou' ),
 			) as $f => $label ) {
-				/* translators: 1: Theatre or Institution, 2: field */
+				/* translators: 1: Theatre or Association, 2: field */
 				ds_customizer_text( $c, $k . $f, sprintf( __( '%1$s: %2$s', 'dora-stratou' ), $name, $label ), 'ds_chapters', 'text' === $f ? 'textarea' : 'text' );
 			}
 		}

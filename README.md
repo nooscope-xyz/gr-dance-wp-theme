@@ -37,9 +37,9 @@ WordPress 6.4+, PHP 8.1+. Polylang (free) for languages: Greek default, English 
 - **Pages** for the rest.
 
 ## Home page order
-Hero (with **Dance lessons / Dance performances** buttons in season order) → announcement (sticky news) → **Theatre / Institution** chapter cards → now at the theatre → don't miss → life at the theatre → groups → news → **find us** (map) → newsletter.
+Hero (with **Dance lessons / Dance performances** buttons in season order) → announcement (sticky news) → **Theatre / Association** chapter cards → now at the theatre → don't miss → life at the theatre → groups → news → **find us** (map) → newsletter.
 
-The chapter cards link to the pages chosen in Customize → Dora Stratou → *Home: Theatre and Institution cards* (photo = chosen image, else the page's featured image). Add the same two pages to the main menu.
+The chapter cards link to the pages chosen in Customize → Dora Stratou → *Home: Theatre and Association cards* (photo = chosen image, else the page's featured image). Add the same two pages to the main menu.
 
 ## Map ("Find us")
 Leaflet 1.9.4 (bundled in `assets/vendor/leaflet`, BSD-2). Tiles: with a free CARTO key (Customize → *Home: map*; required by CARTO since 25 Sep 2026, request at carto.com/basemaps/apikey) the CARTO dark/light styles; without one, OpenStreetMap's standard tiles tinted in CSS to match the theme (fine for a low-traffic site under the OSM tile usage policy). No Google cookies; each place has a Google Maps directions link. Pins use `assets/img/icons/theatre.svg` and `office.svg`. Names and addresses come from the footer fields; coordinates are in Customize → Dora Stratou → *Home: map*.

@@ -403,8 +403,8 @@ msgstr "Εργαστήριο"
 msgid "Workshops"
 msgstr "Εργαστήρια"
 
-msgid "Home: Theatre and Institution cards"
-msgstr "Αρχική: κάρτες Θέατρο και Ίδρυμα"
+msgid "Home: Theatre and Association cards"
+msgstr "Αρχική: κάρτες Θέατρο και Σωματείο"
 
 msgid "Two large cards under the hero, leading to the two main chapters of the site."
 msgstr "Δύο μεγάλες κάρτες κάτω από την κεντρική εικόνα, προς τις δύο βασικές ενότητες του ιστότοπου."
@@ -412,8 +412,8 @@ msgstr "Δύο μεγάλες κάρτες κάτω από την κεντρικ
 msgid "Theatre"
 msgstr "Θέατρο"
 
-msgid "Institution"
-msgstr "Ίδρυμα"
+msgid "Association"
+msgstr "Σωματείο"
 
 msgid "%s: page"
 msgstr "%s: σελίδα"
@@ -436,8 +436,8 @@ msgstr "κείμενο συνδέσμου"
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
 
-msgid "Theatre and Institution"
-msgstr "Θέατρο και Ίδρυμα"
+msgid "Theatre and Association"
+msgstr "Θέατρο και Σωματείο"
 
 msgid "Home: lessons and performances"
 msgstr "Αρχική: μαθήματα και παραστάσεις"
