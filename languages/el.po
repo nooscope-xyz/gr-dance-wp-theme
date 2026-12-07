@@ -456,3 +456,15 @@ msgstr "σύνδεσμος κουμπιού"
 
 msgid "Lessons and performances"
 msgstr "Μαθήματα και παραστάσεις"
+
+msgid "summer"
+msgstr "καλοκαίρι"
+
+msgid "school"
+msgstr "σχολή"
+
+msgid "Season: %s"
+msgstr "Εποχή: %s"
+
+msgid "Sorry, you are not allowed to do that."
+msgstr "Δεν έχετε δικαίωμα γι' αυτή την ενέργεια."

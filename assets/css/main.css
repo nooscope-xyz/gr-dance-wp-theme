@@ -429,6 +429,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Chapters: the Theatre and the Institution ---------- */
 .chapters { padding-block: 16px 0; }
+.season-cta + .chapters { padding-top: 40px; }
 .chapters__grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
 .chapter {
 	position: relative; display: flex; align-items: flex-end; overflow: hidden;
@@ -453,6 +454,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 [data-theme="light"] .chapter:not(:has(img)) .chapter__kicker { color: var(--acc); }
 @media (min-width: 1000px) {
 	.chapters { padding-block: 32px 0; }
+	.season-cta + .chapters { padding-top: 64px; }
 	.chapters__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
 	.chapter { min-height: 560px; }
 	.chapter__body { padding: 48px 44px; }
@@ -460,7 +462,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 /* ---------- Seasonal calls to action ---------- */
-.season-cta { margin-top: var(--sec); }
+.season-cta { border-bottom: 1px solid var(--line); }
 .season-cta__grid { display: grid; grid-template-columns: 1fr; }
 .season-cta__item { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-block: 40px; }
 .season-cta__item + .season-cta__item { border-top: 1px solid var(--line); }

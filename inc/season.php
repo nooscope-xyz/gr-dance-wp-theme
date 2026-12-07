@@ -44,3 +44,55 @@ function ds_season_kinds( ?string $season = null ): array {
 	$kinds  = 'summer' === $season ? array( 'show' ) : array( 'class', 'workshop' );
 	return (array) apply_filters( 'ds_season_kinds', $kinds, $season );
 }
+
+/*
+ * Admin bar switch: Season ▸ Automatic / School season / Summer season.
+ * Same setting as the Customizer (ds_season_mode), for quick overrides.
+ */
+add_action(
+	'admin_bar_menu',
+	static function ( WP_Admin_Bar $bar ) {
+		if ( ! current_user_can( 'edit_theme_options' ) ) {
+			return;
+		}
+		$mode   = get_theme_mod( 'ds_season_mode', 'auto' );
+		$labels = array(
+			'auto'   => __( 'Automatic', 'dora-stratou' ),
+			'winter' => __( 'School season', 'dora-stratou' ),
+			'summer' => __( 'Summer season', 'dora-stratou' ),
+		);
+		$now    = 'auto' === $mode ? sprintf( '%s (%s)', $labels['auto'], 'summer' === ds_season() ? __( 'summer', 'dora-stratou' ) : __( 'school', 'dora-stratou' ) ) : $labels[ $mode ];
+		$bar->add_node(
+			array(
+				'id'    => 'ds-season',
+				/* translators: %s: current season mode */
+				'title' => esc_html( sprintf( __( 'Season: %s', 'dora-stratou' ), $now ) ),
+			)
+		);
+		foreach ( $labels as $key => $label ) {
+			$bar->add_node(
+				array(
+					'parent' => 'ds-season',
+					'id'     => 'ds-season-' . $key,
+					'title'  => esc_html( ( $mode === $key ? '✓ ' : '' ) . $label ),
+					'href'   => wp_nonce_url( admin_url( 'admin-post.php?action=ds_season&mode=' . $key ), 'ds_season' ),
+				)
+			);
+		}
+	},
+	90
+);
+
+add_action(
+	'admin_post_ds_season',
+	static function () {
+		if ( ! current_user_can( 'edit_theme_options' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'dora-stratou' ), 403 );
+		}
+		check_admin_referer( 'ds_season' );
+		$mode = isset( $_GET['mode'] ) ? sanitize_key( $_GET['mode'] ) : 'auto';
+		set_theme_mod( 'ds_season_mode', in_array( $mode, array( 'auto', 'winter', 'summer' ), true ) ? $mode : 'auto' );
+		wp_safe_redirect( wp_get_referer() ? wp_get_referer() : home_url( '/' ) );
+		exit;
+	}
+);
