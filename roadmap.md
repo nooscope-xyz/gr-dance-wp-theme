@@ -14,7 +14,7 @@ Design system, dark/light, seasonal landing with CTAs, Theatre / Association car
 5. Open: Documents CPT for the Association (statute, reports, transparency); CID placement; Pandect teaser / Archive hub on the landing; tourism as type or pages.
 
 ## Phase 3: Seasonal backoffice calendar
-Admin view of the season's lessons, workshops and performances, on top of the Phase 2 fields. Scope being written in its own thread.
+Done for v1 (PR for v0.11.0): season dates, summer show nights, programme runs with "to be announced" gaps, one-night changes, public shows table, opening hours, `/ds/v1/shows` feed. Later: month calendar view on the same data, iCal and CSV exports for agencies.
 
 ## Phase 4: AI secretariat assistant
 1. Agree roles (one admin, moderators) and the approval flow.

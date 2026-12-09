@@ -679,3 +679,51 @@ h3.timetable__dayname, .prose h3.timetable__dayname { font-weight: 500; line-hei
 .pub-head__cover { max-width: 260px; }
 @media (min-width: 800px) { .pub-head__cover { max-width: none; } }
 .pub-head__details { list-style: none; margin: 0; padding: 0; color: var(--muted); }
+
+/* Summer shows schedule ([ds_shows]) */
+.shows { margin-block: 32px; display: flex; flex-direction: column; gap: 24px; font-variant-numeric: tabular-nums; }
+.shows__head { background: var(--tile-b); padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.prose .shows__season, .shows__season { margin: 0; color: var(--fg); }
+.shows__facts { display: grid; gap: 20px; }
+@media (min-width: 800px) { .shows__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.shows__facts > div { display: flex; flex-direction: column; gap: 2px; }
+.shows__night { font-weight: 600; }
+.shows__next { background: var(--bg); padding: 16px; }
+.shows__next .lbl { color: var(--season-summer); }
+.shows__next--off .lbl, .shows__off { color: var(--warn); font-weight: 600; }
+.shows__changes { border-left: 0; background: var(--tile-c); padding: 14px 16px; font-size: 15px; line-height: 22px; }
+.shows__changes ul, .prose .shows__changes ul { list-style: none; margin: 4px 0 0; padding: 0; }
+.shows__table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 24px; }
+.shows__table caption { text-align: left; font-family: var(--serif); font-size: 22px; line-height: 30px; padding-bottom: 12px; }
+.shows__table th, .shows__table td { text-align: left; vertical-align: top; padding: 14px 12px; border-top: 1px solid var(--line); }
+.shows__table thead th { border-top: 0; color: var(--muted); font-weight: 500; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.shows__table tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
+.shows__dates { white-space: nowrap; width: 26%; }
+.shows__state { width: 16%; color: var(--muted); font-size: 14px; }
+.shows__row--past td { color: var(--muted); }
+.shows__row--now td { background: var(--tile-b); font-weight: 600; }
+.shows__row--tba .shows__title { color: var(--muted); }
+.shows__now { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--season-summer); }
+.shows__note { display: block; font-weight: 400; font-size: 14px; color: var(--warn); }
+.shows__title a { color: inherit; }
+@media (max-width: 640px) {
+	.shows__table thead { display: none; }
+	.shows__table tr { display: grid; grid-template-columns: 1fr auto; border-top: 1px solid var(--line); padding: 10px 0; }
+	.shows__table td { border: 0; padding: 2px 8px; width: auto; }
+	.shows__title { grid-column: 1 / -1; grid-row: 2; }
+	.shows__table tbody tr:last-child > * { border-bottom: 0; }
+	.shows__table tbody tr:last-child { border-bottom: 1px solid var(--line); }
+}
+
+/* Opening hours */
+.hours { display: grid; gap: 24px; margin-block: 24px; }
+@media (min-width: 700px) { .hours { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hours__place { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+.hours__place p { margin: 0; }
+.site-footer__hours { margin-top: 12px; display: flex; flex-direction: column; gap: 2px; }
+
+@media print {
+	.site-header, .site-footer, .shows__changes { display: none; }
+	.shows__head { background: none; padding: 0; }
+	.shows__row--now td { background: none; }
+}
