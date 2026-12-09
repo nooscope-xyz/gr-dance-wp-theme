@@ -41,7 +41,7 @@ function ds_season(): string {
  */
 function ds_season_kinds( ?string $season = null ): array {
 	$season = $season ?? ds_season();
-	$kinds  = 'summer' === $season ? array( 'show' ) : array( 'class', 'workshop' );
+	$kinds  = 'summer' === $season ? array( 'show', 'summer-lessons' ) : array( 'workshop', 'seminar', 'lecture', 'class' );
 	return (array) apply_filters( 'ds_season_kinds', $kinds, $season );
 }
 

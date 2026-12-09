@@ -351,11 +351,21 @@ function ds_timetable_data( string $date = '' ): array {
 			$used[ $s['day'] ]    = true;
 		}
 		$teacher = (int) get_post_meta( $p->ID, 'ds_teacher', true );
+		// Upcoming cancellations (next 14 days) from Programme special events.
+		$cancel = array();
+		if ( function_exists( 'ds_course_cancellations' ) ) {
+			$until = wp_date( 'Y-m-d', strtotime( $date . ' +14 days' ) );
+			foreach ( ds_course_cancellations( $p->ID, $date, $until ) as $day => $items ) {
+				foreach ( $items as $it ) {
+					$cancel[] = trim( sprintf( /* translators: %s: date */ __( 'Cancelled on %s', 'dora-stratou' ), wp_date( 'D j/n', strtotime( $day ) ) ) . ( '' !== $it['note'] ? ' (' . $it['note'] . ')' : '' ) );
+				}
+			}
+		}
 		$rows[]  = array(
 			'id'      => $p->ID,
 			'title'   => get_the_title( $p ),
 			'level'   => (string) get_post_meta( $p->ID, 'ds_level', true ),
-			'note'    => (string) get_post_meta( $p->ID, 'ds_status_note', true ),
+			'note'    => implode( ' · ', array_filter( array_merge( array( (string) get_post_meta( $p->ID, 'ds_status_note', true ) ), $cancel ) ) ),
 			'avail'   => (string) get_post_meta( $p->ID, 'ds_availability', true ),
 			'teacher' => $teacher ? get_the_title( $teacher ) : '',
 			'excerpt' => has_excerpt( $p ) ? get_the_excerpt( $p ) : '',

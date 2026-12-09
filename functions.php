@@ -19,6 +19,7 @@ require DS_THEME_DIR . '/inc/content/content-types.php';
 require DS_THEME_DIR . '/inc/content/meta.php';
 require DS_THEME_DIR . '/inc/content/people.php';
 require DS_THEME_DIR . '/inc/content/courses.php';
+require DS_THEME_DIR . '/inc/content/programme.php';
 require DS_THEME_DIR . '/inc/content/queries.php';
 require DS_THEME_DIR . '/inc/content/booking.php';
 require DS_THEME_DIR . '/inc/content/polylang.php';

@@ -93,8 +93,14 @@ function ds_event_action( int $post_id ): ?array {
 		'register' => __( 'Register', 'dora-stratou' ),
 		'info'     => __( 'More info', 'dora-stratou' ),
 	);
-	$action = $action ? $action : 'book';
-	$url    = 'info' === $action ? get_permalink( $post_id ) : ( function_exists( 'ds_core_booking_url' ) ? ds_core_booking_url( $post_id ) : get_permalink( $post_id ) );
+	$action = $action ? $action : 'info';
+	// Book / Register only with somewhere to go: an action link, or online booking switched on.
+	$has_url = '' !== (string) get_post_meta( $post_id, 'ds_action_url', true );
+	$booking = function_exists( 'ds_core_booking_enabled' ) && ds_core_booking_enabled();
+	if ( 'info' !== $action && ! $has_url && ! $booking ) {
+		$action = 'info';
+	}
+	$url = 'info' === $action ? get_permalink( $post_id ) : ( function_exists( 'ds_core_booking_url' ) ? ds_core_booking_url( $post_id ) : get_permalink( $post_id ) );
 	return array(
 		'label' => $labels[ $action ] ?? $labels['book'],
 		'url'   => (string) $url,
@@ -121,8 +127,9 @@ function ds_kind_tabs(): array {
 	return array(
 		'all'      => __( 'All', 'dora-stratou' ),
 		'show'     => __( 'Performances', 'dora-stratou' ),
-		'class'    => __( 'Classes', 'dora-stratou' ),
 		'workshop' => __( 'Workshops', 'dora-stratou' ),
+		'seminar'  => __( 'Seminars', 'dora-stratou' ),
+		'lecture'  => __( 'Lectures', 'dora-stratou' ),
 	);
 }
 

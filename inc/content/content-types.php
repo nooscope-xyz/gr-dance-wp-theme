@@ -2,7 +2,10 @@
 /**
  * Post types and taxonomies.
  *
- * ds_event  A dated programme entry: a performance, a class (course) or a workshop.
+ * ds_event  A dated programme entry: a performance run, a workshop, a seminar,
+ *           summer lessons, a lecture, a festival … or a special event such as
+ *           the cancellation of one lesson. Regular weekly lessons are not
+ *           here: they are Lessons (ds_course, inc/content/courses.php).
  *           The kind is the ds_kind taxonomy, so new kinds (seminars, tours) need no code.
  * ds_story  Editorial "Life at the theatre" pieces: articles, video, audio, photo essays.
  * News uses the built-in posts.
@@ -19,9 +22,15 @@ defined( 'ABSPATH' ) || exit;
 /** Kinds created on activation. Slugs are stable keys used by the theme. */
 function ds_core_default_kinds(): array {
 	return array(
-		'show'     => __( 'Performance', 'dora-stratou' ),
-		'class'    => __( 'Class', 'dora-stratou' ),
-		'workshop' => __( 'Workshop', 'dora-stratou' ),
+		'show'           => __( 'Performance', 'dora-stratou' ),
+		'workshop'       => __( 'Workshop', 'dora-stratou' ),
+		'seminar'        => __( 'Seminar', 'dora-stratou' ),
+		'summer-lessons' => __( 'Summer lessons', 'dora-stratou' ),
+		'lecture'        => __( 'Lecture', 'dora-stratou' ),
+		'festival'       => __( 'Festival', 'dora-stratou' ),
+		'congress'       => __( 'Congress', 'dora-stratou' ),
+		'audition'       => __( 'Audition', 'dora-stratou' ),
+		'special'        => __( 'Special event or cancellation', 'dora-stratou' ),
 	);
 }
 
@@ -106,3 +115,14 @@ function ds_core_seed_kinds(): void {
 		}
 	}
 }
+
+/* Add kinds introduced after activation (v0.7: seminar, lecture, special …) once. */
+add_action(
+	'admin_init',
+	static function () {
+		if ( (int) get_option( 'ds_kinds_version', 1 ) < 2 ) {
+			ds_core_seed_kinds();
+			update_option( 'ds_kinds_version', 2 );
+		}
+	}
+);

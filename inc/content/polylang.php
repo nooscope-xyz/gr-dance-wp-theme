@@ -33,6 +33,6 @@ add_filter(
 add_filter(
 	'pll_copy_post_metas',
 	static function ( array $keys ): array {
-		return array_merge( $keys, array( 'ds_start', 'ds_end', 'ds_action', 'ds_action_url', 'ds_status', 'ds_featured', 'ds_slots', 'ds_availability', 'ds_teacher' ) );
+		return array_merge( $keys, array( 'ds_start', 'ds_end', 'ds_action', 'ds_action_url', 'ds_status', 'ds_featured', 'ds_slots', 'ds_availability', 'ds_teacher', 'ds_sessions', 'ds_course_ref', 'ds_slot_index' ) );
 	}
 );

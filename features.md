@@ -43,6 +43,9 @@ See [roadmap.md](roadmap.md) for order and phases.
 ### Lessons and timetable (PR #16, v0.7.0)
 - `ds_course` (Lessons) for the regular weekly lessons only: level, availability (running / on request / past), status note, teacher (People), weekly slots with optional from/until dates so that a moved class switches over on its date. Academic-year label in the Customizer. `[ds_timetable]` gives a static table on desktop and a list per day on mobile. Guide: doc/lessons.md.
 
+### Programme for occasional activities (PR #16, v0.7.0)
+- Kinds: performance, workshop, seminar, summer lessons, lecture, festival, congress, audition, special event or cancellation (the `class` kind is retired). Fields: fee, how to take part, availability, sessions (dates) and a related lesson plus schedule line, for cancelling one meeting. The timetable shows cancellations for the next 14 days. Book and Register only appear with an action link or online booking; the default is More info.
+
 ### Booking
 - Placeholder only: every Book/Register button goes through `ds_core_booking_url()`; `/wp-json/ds/v1/booking/<id>` answers 501 until a ticketing integration replaces it.
 
