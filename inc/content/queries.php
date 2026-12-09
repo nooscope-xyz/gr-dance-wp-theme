@@ -142,7 +142,10 @@ add_action(
 		if ( is_admin() || ! $q->is_main_query() ) {
 			return;
 		}
-		if ( ! $q->is_post_type_archive( 'ds_event' ) && ! $q->is_tax( 'ds_kind' ) ) {
+		if ( $q->is_tax( array( 'ds_location', 'ds_audience' ) ) && ! $q->get( 'post_type' ) ) {
+			$q->set( 'post_type', 'ds_event' ); // ?location= / ?audience= list the programme.
+		}
+		if ( ! $q->is_post_type_archive( 'ds_event' ) && ! $q->is_tax( array( 'ds_kind', 'ds_location', 'ds_audience' ) ) ) {
 			return;
 		}
 		$today = ds_core_today();

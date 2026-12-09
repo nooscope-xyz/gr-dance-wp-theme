@@ -368,6 +368,7 @@ function ds_timetable_data( string $date = '' ): array {
 			'note'    => implode( ' · ', array_filter( array_merge( array( (string) get_post_meta( $p->ID, 'ds_status_note', true ) ), $cancel ) ) ),
 			'avail'   => (string) get_post_meta( $p->ID, 'ds_availability', true ),
 			'teacher' => $teacher ? get_the_title( $teacher ) : '',
+			'place'   => ( function_exists( 'ds_entry_location' ) && ( $loc = ds_entry_location( $p->ID ) ) && 'filopappou' !== $loc->slug ) ? $loc->name : '', // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition
 			'excerpt' => has_excerpt( $p ) ? get_the_excerpt( $p ) : '',
 			'cells'   => $cells,
 		);
@@ -413,6 +414,7 @@ function ds_timetable_html( array $atts = array() ): string {
 					<th scope="row">
 						<span class="timetable__name"><?php echo esc_html( $r['title'] ); ?></span>
 						<?php if ( '' !== $r['level'] ) : ?><span class="timetable__level"><?php echo esc_html( $r['level'] ); ?></span><?php endif; ?>
+						<?php if ( '' !== $r['place'] ) : ?><span class="timetable__place"><?php echo esc_html( $r['place'] ); ?></span><?php endif; ?>
 						<?php if ( '' !== $r['note'] ) : ?><span class="timetable__note"><?php echo esc_html( $r['note'] ); ?></span><?php endif; ?>
 						<?php if ( 'on_request' === $r['avail'] ) : ?><span class="timetable__note"><?php esc_html_e( 'On request', 'dora-stratou' ); ?></span><?php endif; ?>
 					</th>
@@ -443,7 +445,7 @@ function ds_timetable_html( array $atts = array() ): string {
 					<h3 class="timetable__dayname"><?php echo esc_html( $long[ $d ] ); ?></h3>
 					<ul>
 						<?php foreach ( $items as $it ) : ?>
-						<li><span class="timetable__time"><?php echo esc_html( $it[0] ); ?></span> <span class="timetable__name"><?php echo esc_html( $it[1]['title'] ); ?></span><?php echo '' !== $it[1]['level'] ? ' <span class="timetable__level">' . esc_html( $it[1]['level'] ) . '</span>' : ''; ?></li>
+						<li><span class="timetable__time"><?php echo esc_html( $it[0] ); ?></span> <span class="timetable__name"><?php echo esc_html( $it[1]['title'] ); ?></span><?php echo '' !== $it[1]['level'] ? ' <span class="timetable__level">' . esc_html( $it[1]['level'] ) . '</span>' : ''; ?><?php echo '' !== $it[1]['place'] ? ' <span class="timetable__place">' . esc_html( $it[1]['place'] ) . '</span>' : ''; ?></li>
 						<?php endforeach; ?>
 					</ul>
 				</section>

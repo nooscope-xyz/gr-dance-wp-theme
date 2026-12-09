@@ -36,6 +36,14 @@ What counts as upcoming: start date today or later, or end date today or later. 
 
 The category of a Programme entry. The theme creates these, and their slugs are fixed keys it depends on: `show` (Performance), `workshop`, `seminar`, `summer-lessons`, `lecture`, `festival`, `congress`, `audition` and `special` (special event or cancellation). Rename the display names freely, but don't change the slugs. The old `class` kind is no longer created, because regular lessons are now Lessons. Any existing class entries keep working. In summer the home page leads with `show` and `summer-lessons`, and the rest of the year with `workshop`, `seminar`, `lecture` (and `class`). The filter tabs are All, Performances, Workshops, Seminars and Lectures. Give each entry exactly one kind; the theme reads the first one.
 
+## Locations and Audiences (`ds_location`, `ds_audience`)
+
+Tick boxes on Lessons and Programme entries. **Location**: Filopappou Hill, Plaka, Online. **Audience**: Adults, Children, Teens, Schools, Agencies, Researchers. Add more freely; keep the slugs of the ones the theme created. The programme filters by them on the URL: `/programme/?location=plaka`, `/programme/?audience=children`. In the timetable a lesson that is not at Filopappou shows its location under the time.
+
+## Publications (`ds_publication`)
+
+Catalogue of books, CDs, DVDs and journals, no shop. Public URL: `/publications/`, filter with `?pubtype=book`. Title = name, **Cover** = featured image, excerpt = one-line summary, content = description. The **Publication details** box has Author or editor, Year, Language, Details (one per line: pages, ISBN, tracks …), Where to get it, and an optional Link. Types (`ds_pubtype`): Books, CDs, DVDs, Journals, Research. Order with the **Order** field (lowest first), then newest.
+
 ## Stories (`ds_story`)
 
 "Life at the theatre": articles, video, audio, photo essays. Public URL: `/stories/`. The **Story details** box in the sidebar has:

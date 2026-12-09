@@ -969,3 +969,146 @@ msgstr "Περίοδος παραστάσεων: τελευταία ημέρα"
 
 msgid "Performances: weekly nights and times"
 msgstr "Παραστάσεις: ημέρες και ώρες εβδομάδας"
+
+# v0.9: locations, audiences, publications
+
+msgid "Filopappou Hill"
+msgstr "Λόφος Φιλοπάππου"
+
+msgid "Plaka"
+msgstr "Πλάκα"
+
+msgid "Online"
+msgstr "Διαδικτυακά"
+
+msgid "Adults"
+msgstr "Ενήλικες"
+
+msgid "Children"
+msgstr "Παιδιά"
+
+msgid "Teens"
+msgstr "Έφηβοι"
+
+msgid "Schools"
+msgstr "Σχολεία"
+
+msgid "Agencies"
+msgstr "Πρακτορεία"
+
+msgid "Researchers"
+msgstr "Ερευνητές"
+
+msgid "Locations"
+msgstr "Τοποθεσίες"
+
+msgid "Location"
+msgstr "Τοποθεσία"
+
+msgid "Add location"
+msgstr "Προσθήκη τοποθεσίας"
+
+msgid "Audiences"
+msgstr "Κοινό"
+
+msgid "Audience"
+msgstr "Κοινό"
+
+msgid "Add audience"
+msgstr "Προσθήκη κοινού"
+
+msgid "Books"
+msgstr "Βιβλία"
+
+msgid "CDs"
+msgstr "CD"
+
+msgid "DVDs"
+msgstr "DVD"
+
+msgid "Journals"
+msgstr "Περιοδικά"
+
+msgid "Research"
+msgstr "Έρευνα"
+
+msgid "Author or editor"
+msgstr "Συγγραφέας ή επιμελητής"
+
+msgid "Year"
+msgstr "Έτος"
+
+msgid "e.g. \"1979\" or \"1979, 2nd ed. 2004\"."
+msgstr "π.χ. \"1979\" ή \"1979, 2η έκδ. 2004\"."
+
+msgid "e.g. \"Greek, English\"."
+msgstr "π.χ. \"Ελληνικά, Αγγλικά\"."
+
+msgid "Details"
+msgstr "Στοιχεία"
+
+msgid "One per line: pages, format, ISBN, tracks …"
+msgstr "Ένα ανά γραμμή: σελίδες, διάσταση, ISBN, κομμάτια …"
+
+msgid "Where to get it"
+msgstr "Πού διατίθεται"
+
+msgid "e.g. \"At the theatre and the Plaka office\" or \"Out of print\"."
+msgstr "π.χ. \"Στο θέατρο και στο γραφείο της Πλάκας\" ή \"Εξαντλημένο\"."
+
+msgid "Link (optional)"
+msgstr "Σύνδεσμος (προαιρετικό)"
+
+msgid "Publications"
+msgstr "Εκδόσεις"
+
+msgid "Publication"
+msgstr "Έκδοση"
+
+msgid "Add publication"
+msgstr "Προσθήκη έκδοσης"
+
+msgid "Edit publication"
+msgstr "Επεξεργασία έκδοσης"
+
+msgid "All publications"
+msgstr "Όλες οι εκδόσεις"
+
+msgid "Search publications"
+msgstr "Αναζήτηση εκδόσεων"
+
+msgid "No publications found."
+msgstr "Δεν βρέθηκαν εκδόσεις."
+
+msgid "Cover"
+msgstr "Εξώφυλλο"
+
+msgid "Set cover"
+msgstr "Ορισμός εξωφύλλου"
+
+msgid "Publication types"
+msgstr "Είδη έκδοσης"
+
+msgid "Publication type"
+msgstr "Είδος έκδοσης"
+
+msgid "Add publication type"
+msgstr "Προσθήκη είδους έκδοσης"
+
+msgid "Publication details"
+msgstr "Στοιχεία έκδοσης"
+
+msgid "Author"
+msgstr "Συγγραφέας"
+
+msgid "Available"
+msgstr "Διάθεση"
+
+msgid "The Association"
+msgstr "Το Σωματείο"
+
+msgid "The catalogue is being prepared."
+msgstr "Ο κατάλογος ετοιμάζεται."
+
+msgid "More information"
+msgstr "Περισσότερες πληροφορίες"

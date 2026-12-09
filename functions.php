@@ -18,7 +18,9 @@ define( 'DS_THEME_URI', get_template_directory_uri() );
 require DS_THEME_DIR . '/inc/content/content-types.php';
 require DS_THEME_DIR . '/inc/content/meta.php';
 require DS_THEME_DIR . '/inc/content/people.php';
+require DS_THEME_DIR . '/inc/content/taxonomies.php';
 require DS_THEME_DIR . '/inc/content/courses.php';
+require DS_THEME_DIR . '/inc/content/publications.php';
 require DS_THEME_DIR . '/inc/content/programme.php';
 require DS_THEME_DIR . '/inc/content/queries.php';
 require DS_THEME_DIR . '/inc/content/booking.php';
@@ -41,6 +43,7 @@ add_action(
 		ds_core_seed_kinds();
 		ds_people_register();
 		ds_people_seed_groups();
+		ds_publications_register();
 		flush_rewrite_rules();
 	}
 );

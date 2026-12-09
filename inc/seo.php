@@ -23,7 +23,7 @@ function ds_seo_enabled(): bool {
 
 /** Post types that get the "Search and sharing" box. */
 function ds_seo_post_types(): array {
-	return (array) apply_filters( 'ds_seo_post_types', array( 'page', 'post', 'ds_event', 'ds_story', 'ds_person' ) );
+	return (array) apply_filters( 'ds_seo_post_types', array( 'page', 'post', 'ds_event', 'ds_story', 'ds_person', 'ds_publication' ) );
 }
 
 /* ------------------------------------------------------------------ */
@@ -345,6 +345,29 @@ function ds_seo_schema(): array {
 			$person['image'] = (string) get_the_post_thumbnail_url( $id, 'large' );
 		}
 		$graph[] = $person;
+	} elseif ( is_singular( 'ds_publication' ) ) {
+		$id    = (int) get_queried_object_id();
+		$terms = get_the_terms( $id, 'ds_pubtype' );
+		$slug  = is_array( $terms ) && $terms ? $terms[0]->slug : 'book';
+		$types = array( 'book' => 'Book', 'cd' => 'MusicAlbum', 'dvd' => 'Movie', 'journal' => 'Periodical' );
+		$pub   = array(
+			'@type'     => $types[ $slug ] ?? 'CreativeWork',
+			'name'      => get_the_title( $id ),
+			'url'       => get_permalink( $id ),
+			'publisher' => array( '@id' => home_url( '/#organization' ) ),
+		);
+		$author = (string) get_post_meta( $id, 'ds_pub_author', true );
+		$year   = (string) get_post_meta( $id, 'ds_pub_year', true );
+		if ( '' !== $author && 'MusicAlbum' !== $pub['@type'] ) {
+			$pub['author'] = array( '@type' => 'Person', 'name' => $author );
+		}
+		if ( preg_match( '/\b(1[89]|20)\d\d\b/', $year, $m ) ) {
+			$pub['datePublished'] = $m[0];
+		}
+		if ( has_post_thumbnail( $id ) ) {
+			$pub['image'] = (string) get_the_post_thumbnail_url( $id, 'large' );
+		}
+		$graph[] = $pub;
 	} elseif ( is_singular( 'post' ) ) {
 		$id      = (int) get_queried_object_id();
 		$graph[] = array(
