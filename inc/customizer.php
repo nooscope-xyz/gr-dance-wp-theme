@@ -42,6 +42,7 @@ function ds_mod_defaults_el(): array {
 		'ds_groups_cta'         => 'Για επαγγελματίες',
 		'ds_groups_url'         => '',
 		'ds_venue_title'        => 'Θέατρο και σχολή',
+		'ds_academic_year'      => '2026–2027',
 		'ds_venue_address'      => "Αρακύνθου [ΑΡ.], Λόφος Φιλοπάππου\n117 41 Αθήνα",
 		'ds_office_title'       => 'Γραφεία · Σωματείο',
 		'ds_office_address'     => "Σχολείου 8, Πλάκα\n105 58 Αθήνα\n[ΤΗΛΕΦΩΝΟ] · [EMAIL]",
@@ -90,6 +91,7 @@ function ds_mod_defaults_en(): array {
 		'ds_groups_cta'           => 'For professionals',
 		'ds_groups_url'           => '',
 		'ds_venue_title'          => 'Theatre and school',
+		'ds_academic_year'        => '2026–2027',
 		'ds_venue_address'        => "Arakynthou [NO.], Philopappou Hill\n117 41 Athens",
 		'ds_office_title'         => 'Offices · Association',
 		'ds_office_address'       => "Scholiou 8, Plaka\n105 58 Athens\n[PHONE] · [EMAIL]",
@@ -418,6 +420,7 @@ add_action(
 			'ds_map_title'       => __( 'Map: heading', 'dora-stratou' ),
 			'ds_map_directions'  => __( 'Map: directions link text', 'dora-stratou' ),
 			'ds_newsletter_text' => __( 'Newsletter text', 'dora-stratou' ),
+			'ds_academic_year'   => __( 'School: academic year (timetable heading)', 'dora-stratou' ),
 		);
 		foreach ( $shared as $key => $label ) {
 			$type = str_ends_with( $key, '_url' ) ? 'url' : ( str_contains( $key, 'address' ) ? 'textarea' : 'text' );

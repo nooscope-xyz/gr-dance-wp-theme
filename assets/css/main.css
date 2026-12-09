@@ -589,3 +589,31 @@ ul { margin: 0; padding: 0; list-style: none; }
 	.people-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px 40px; }
 	.people-grid--sm { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 48px 32px; }
 }
+
+/* Timetable ([ds_timetable]): a table from 800px, a list per day below. */
+.timetable { margin-block: 32px; }
+.timetable__grid { display: none; width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; font-variant-numeric: tabular-nums; }
+.timetable__grid caption { text-align: left; font-family: var(--serif); font-size: 22px; line-height: 30px; padding-bottom: 16px; }
+.timetable__grid th, .timetable__grid td { padding: 12px 10px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.timetable__grid thead th { border-top: 0; color: var(--muted); font-weight: 500; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.timetable__grid thead abbr { text-decoration: none; }
+.timetable__grid tbody th { font-weight: 600; min-width: 200px; }
+.timetable__grid tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
+.timetable__grid td { color: var(--fg); white-space: nowrap; }
+.timetable__name { display: inline; }
+.timetable__level { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.timetable__note { display: block; font-weight: 400; font-size: 13px; color: var(--warn); }
+.timetable__caption { font-family: var(--serif); font-size: 22px; line-height: 30px; margin: 0 0 8px; }
+.timetable__day { border-top: 1px solid var(--line); padding: 16px 0; }
+h3.timetable__dayname, .prose h3.timetable__dayname { font-weight: 500; line-height: 20px; font-family: var(--sans); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.timetable__day ul, .timetable__notes, .prose .timetable__day ul, .prose ul.timetable__notes { list-style: none; margin: 0; padding: 0; }
+.prose .timetable li { margin: 0; padding-left: 0; }
+.prose .timetable li::before { content: none; }
+.timetable__day li { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 4px 0; }
+.timetable__time { min-width: 104px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.timetable__notes, .prose ul.timetable__notes { border-top: 1px solid var(--line); padding-top: 16px; font-size: 14px; color: var(--warn); }
+@media (min-width: 800px) {
+	.timetable__grid { display: table; }
+	.timetable__days { display: none; }
+}
+@media print { .timetable__grid { display: table; } .timetable__days { display: none; } }

@@ -40,6 +40,9 @@ See [roadmap.md](roadmap.md) for order and phases.
 ### SEO (PR #16, v0.6.0)
 - Theme-handled meta: description field per entry with fallbacks, Open Graph and Twitter cards, og:locale and its alternates, noindex option, JSON-LD (organisation, Event with its status, Person, NewsArticle), core sitemap without hidden entries or user pages. Turns itself off when Yoast, Rank Math, SEOPress or The SEO Framework is active. Guide: doc/seo.md.
 
+### Lessons and timetable (PR #16, v0.7.0)
+- `ds_course` (Lessons) for the regular weekly lessons only: level, availability (running / on request / past), status note, teacher (People), weekly slots with optional from/until dates so that a moved class switches over on its date. Academic-year label in the Customizer. `[ds_timetable]` gives a static table on desktop and a list per day on mobile. Guide: doc/lessons.md.
+
 ### Booking
 - Placeholder only: every Book/Register button goes through `ds_core_booking_url()`; `/wp-json/ds/v1/booking/<id>` answers 501 until a ticketing integration replaces it.
 

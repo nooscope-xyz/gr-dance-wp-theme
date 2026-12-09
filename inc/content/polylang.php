@@ -16,6 +16,7 @@ add_filter(
 		$types['ds_event']  = 'ds_event';
 		$types['ds_story']  = 'ds_story';
 		$types['ds_person'] = 'ds_person';
+		$types['ds_course'] = 'ds_course';
 		return $types;
 	}
 );
@@ -32,6 +33,6 @@ add_filter(
 add_filter(
 	'pll_copy_post_metas',
 	static function ( array $keys ): array {
-		return array_merge( $keys, array( 'ds_start', 'ds_end', 'ds_action', 'ds_action_url', 'ds_status', 'ds_featured' ) );
+		return array_merge( $keys, array( 'ds_start', 'ds_end', 'ds_action', 'ds_action_url', 'ds_status', 'ds_featured', 'ds_slots', 'ds_availability', 'ds_teacher' ) );
 	}
 );

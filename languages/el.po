@@ -655,3 +655,132 @@ msgstr "Εμφανίζεται στις μηχανές αναζήτησης κα
 
 msgid "Hide from search engines"
 msgstr "Απόκρυψη από τις μηχανές αναζήτησης"
+
+msgid "Mon"
+msgstr "Δευ"
+
+msgid "Tue"
+msgstr "Τρι"
+
+msgid "Wed"
+msgstr "Τετ"
+
+msgid "Thu"
+msgstr "Πεμ"
+
+msgid "Fri"
+msgstr "Παρ"
+
+msgid "Sat"
+msgstr "Σαβ"
+
+msgid "Sun"
+msgstr "Κυρ"
+
+msgid "Monday"
+msgstr "Δευτέρα"
+
+msgid "Tuesday"
+msgstr "Τρίτη"
+
+msgid "Wednesday"
+msgstr "Τετάρτη"
+
+msgid "Thursday"
+msgstr "Πέμπτη"
+
+msgid "Friday"
+msgstr "Παρασκευή"
+
+msgid "Saturday"
+msgstr "Σάββατο"
+
+msgid "Sunday"
+msgstr "Κυριακή"
+
+msgid "Level (optional)"
+msgstr "Επίπεδο (προαιρετικό)"
+
+msgid "e.g. \"A\", \"Beginners\", \"Children 8–12\". Shown next to the title."
+msgstr "π.χ. «Α», «Αρχάριοι», «Παιδιά 8–12». Εμφανίζεται δίπλα στον τίτλο."
+
+msgid "Availability"
+msgstr "Διαθεσιμότητα"
+
+msgid "Running"
+msgstr "Σε λειτουργία"
+
+msgid "On request"
+msgstr "Κατόπιν αιτήματος"
+
+msgid "Past activity (not in the timetable)"
+msgstr "Παλαιότερη δραστηριότητα (εκτός προγράμματος)"
+
+msgid "Shown in the timetable instead of or next to the times, e.g. \"Suspended\" or \"Starts 12 October\"."
+msgstr "Εμφανίζεται στο πρόγραμμα αντί ή δίπλα στις ώρες, π.χ. «Αναστέλλεται» ή «Ξεκινά 12 Οκτωβρίου»."
+
+msgid "Lesson"
+msgstr "Μάθημα"
+
+msgid "Add lesson"
+msgstr "Προσθήκη μαθήματος"
+
+msgid "Edit lesson"
+msgstr "Επεξεργασία μαθήματος"
+
+msgid "All lessons"
+msgstr "Όλα τα μαθήματα"
+
+msgid "Search lessons"
+msgstr "Αναζήτηση μαθημάτων"
+
+msgid "No lessons found."
+msgstr "Δεν βρέθηκαν μαθήματα."
+
+msgid "Regular weekly dance lessons of the school, shown in the timetable."
+msgstr "Τα τακτικά εβδομαδιαία μαθήματα χορού της σχολής, όπως εμφανίζονται στο πρόγραμμα."
+
+msgid "Lesson details"
+msgstr "Στοιχεία μαθήματος"
+
+msgid "Weekly schedule"
+msgstr "Εβδομαδιαίο πρόγραμμα"
+
+msgid "One line per weekly meeting. To move a class during the season, set \"Until\" on the old line and add a new line with \"From\", so the timetable changes on that date. An empty line is ignored; clear the day to remove a line."
+msgstr "Μία γραμμή για κάθε εβδομαδιαία συνάντηση. Για να μετακινήσετε ένα τμήμα μέσα στη χρονιά, βάλτε «Έως» στην παλιά γραμμή και προσθέστε νέα γραμμή με «Από», ώστε το πρόγραμμα να αλλάξει εκείνη την ημερομηνία. Οι κενές γραμμές αγνοούνται· σβήστε την ημέρα για να αφαιρέσετε μια γραμμή."
+
+msgid "Day"
+msgstr "Ημέρα"
+
+msgid "Start"
+msgstr "Έναρξη"
+
+msgid "End"
+msgstr "Λήξη"
+
+msgid "From (optional)"
+msgstr "Από (προαιρετικό)"
+
+msgid "Until (optional)"
+msgstr "Έως (προαιρετικό)"
+
+msgid "Add a line"
+msgstr "Προσθήκη γραμμής"
+
+msgid "Teacher (optional)"
+msgstr "Δάσκαλος/α (προαιρετικό)"
+
+msgid "From People."
+msgstr "Από τα Πρόσωπα."
+
+msgid "Schedule"
+msgstr "Πρόγραμμα"
+
+msgid "Weekly timetable %s"
+msgstr "Εβδομαδιαίο πρόγραμμα %s"
+
+msgid "Weekly timetable"
+msgstr "Εβδομαδιαίο πρόγραμμα"
+
+msgid "School: academic year (timetable heading)"
+msgstr "Σχολή: σχολική χρονιά (τίτλος προγράμματος)"

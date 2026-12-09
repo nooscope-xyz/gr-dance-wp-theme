@@ -111,6 +111,7 @@ function ds_core_field_sets(): array {
 		'ds_event'  => ds_core_event_fields(),
 		'ds_story'  => ds_core_story_fields(),
 		'ds_person' => ds_core_person_fields(),
+		'ds_course' => ds_core_course_fields(),
 	);
 }
 
