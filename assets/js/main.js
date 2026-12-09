@@ -12,10 +12,10 @@
 		var t = root.dataset.theme === 'light' ? 'light' : 'dark';
 		document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
 			btn.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+			var key = t === 'light' ? 'labelLight' : 'labelDark';
 			var label = btn.querySelector('.theme-toggle__label');
-			if (label) {
-				label.textContent = label.dataset[t === 'light' ? 'labelLight' : 'labelDark'];
-			}
+			if (label) label.textContent = label.dataset[key];
+			if (btn.dataset[key]) btn.setAttribute('aria-label', btn.dataset[key]);
 		});
 	}
 	document.addEventListener('click', function (e) {
@@ -25,6 +25,7 @@
 		root.dataset.theme = next;
 		try { localStorage.setItem('ds-theme', next); } catch (err) {}
 		syncToggles();
+	});
 
 	// No saved choice: keep following the device if it changes (falls back to dark).
 	var site = root.dataset.themeDefault || 'system';
@@ -36,7 +37,6 @@
 			syncToggles();
 		});
 	}
-	});
 	syncToggles();
 
 	/* ---------- Mobile drawer ---------- */

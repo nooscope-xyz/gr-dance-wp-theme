@@ -48,6 +48,7 @@ Leaflet 1.9.4 (bundled in `assets/vendor/leaflet`, BSD-2). Tiles: with a free CA
 `ds_season()` returns `winter` (Oct–Apr, school leads) or `summer` (May–Sep, performances lead). It picks the hero texts/photo, the order of the hero buttons (lessons / performances), and the kinds that lead the "Don't miss" cards. Editors can preview with `?ds_season=summer`. To force a season: Customize → Dora Stratou → *Appearance and season*, or the **Season** menu in the admin bar (Automatic / School season / Summer season).
 
 ## Booking (placeholder only in v1)
+- The header's Book button is hidden until booking is turned on (`add_filter( 'ds_core_booking_enabled', '__return_true' )`). The header shows ΕΛ / EN (Polylang) and a sun / moon dark-light icon instead.
 - Every Book/Register button calls `ds_core_booking_url( $post_id )`: the entry's own action link, else the `ds_core_booking_url` filter, else the entry page `#booking` block ("coming soon, contact the office").
 - `GET|POST /wp-json/ds/v1/booking/<id>` answers **501** `ds_booking_not_available` with the entry summary. A ticketing integration replaces it via the `ds_core_booking_handler` filter and turns on `ds_core_booking_enabled`.
 

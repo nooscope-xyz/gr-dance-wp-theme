@@ -1,7 +1,8 @@
 <?php
 /**
- * Header: glass bar with utility row (desktop), brand, main menu, Book, and
- * the mobile drawer.
+ * Header: glass bar with utility row (desktop, only with a utility menu), brand,
+ * main menu, language switch (ΕΛ / EN), dark / light icon, and the mobile drawer.
+ * The Book button appears only once booking is enabled (ds_core_booking_enabled).
  *
  * @package DoraStratou
  */
@@ -9,6 +10,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $ds_langs = ds_languages();
+$ds_book  = function_exists( 'ds_core_booking_enabled' ) && ds_core_booking_enabled();
 $ds_name  = trim( ds_mod( 'ds_name_line1' ) . ' ' . ds_mod( 'ds_name_line2' ) );
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
@@ -22,21 +24,18 @@ $ds_name  = trim( ds_mod( 'ds_name_line1' ) . ' ' . ds_mod( 'ds_name_line2' ) );
 <a class="skip" href="#main"><?php esc_html_e( 'Skip to content', 'dora-stratou' ); ?></a>
 
 <header class="site-header" id="top">
-	<?php if ( has_nav_menu( 'utility' ) || count( $ds_langs ) > 1 ) : ?>
+	<?php if ( has_nav_menu( 'utility' ) ) : ?>
 	<div class="wrap utility only-desk">
 		<?php
-		if ( has_nav_menu( 'utility' ) ) {
-			wp_nav_menu(
-				array(
-					'theme_location' => 'utility',
-					'container'      => false,
-					'menu_class'     => 'utility__menu',
-					'depth'          => 1,
-				)
-			);
-		}
+		wp_nav_menu(
+			array(
+				'theme_location' => 'utility',
+				'container'      => false,
+				'menu_class'     => 'utility__menu',
+				'depth'          => 1,
+			)
+		);
 		?>
-		<?php get_template_part( 'template-parts/lang-switcher', null, array( 'langs' => $ds_langs ) ); ?>
 	</div>
 	<?php endif; ?>
 
@@ -61,8 +60,11 @@ $ds_name  = trim( ds_mod( 'ds_name_line1' ) . ' ' . ds_mod( 'ds_name_line2' ) );
 		</nav>
 
 		<div class="bar__end">
-			<span class="only-mob bar__langs"><?php get_template_part( 'template-parts/lang-switcher', null, array( 'langs' => $ds_langs ) ); ?></span>
-			<a class="btn only-desk" href="<?php echo esc_url( ds_programme_url() ); ?>"><?php esc_html_e( 'Book', 'dora-stratou' ); ?></a>
+			<span class="bar__langs"><?php get_template_part( 'template-parts/lang-switcher', null, array( 'langs' => $ds_langs ) ); ?></span>
+			<?php get_template_part( 'template-parts/theme-toggle', null, array( 'icon' => true ) ); ?>
+			<?php if ( $ds_book ) : ?>
+				<a class="btn only-desk" href="<?php echo esc_url( ds_programme_url() ); ?>"><?php esc_html_e( 'Book', 'dora-stratou' ); ?></a>
+			<?php endif; ?>
 			<button class="iconbtn only-mob" type="button" data-drawer-open aria-controls="drawer" aria-expanded="false">
 				<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'dora-stratou' ); ?></span>
 				<svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 1h20M0 11h20" stroke="currentColor" stroke-width="1.2"/></svg>
@@ -109,7 +111,9 @@ $ds_name  = trim( ds_mod( 'ds_name_line1' ) . ' ' . ds_mod( 'ds_name_line2' ) );
 				<?php get_template_part( 'template-parts/lang-switcher', null, array( 'langs' => $ds_langs ) ); ?>
 				<?php get_template_part( 'template-parts/theme-toggle' ); ?>
 			</div>
-			<a class="btn btn--solid" href="<?php echo esc_url( ds_programme_url() ); ?>"><?php esc_html_e( 'Book', 'dora-stratou' ); ?></a>
+			<?php if ( $ds_book ) : ?>
+				<a class="btn btn--solid" href="<?php echo esc_url( ds_programme_url() ); ?>"><?php esc_html_e( 'Book', 'dora-stratou' ); ?></a>
+			<?php endif; ?>
 		</nav>
 	</div>
 </div>
