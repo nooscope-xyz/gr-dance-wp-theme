@@ -1,16 +1,17 @@
 # Roadmap
 
-Rough order of work for the Dora Stratou website. Updated 2026-12-07.
+Rough order of work for the Dora Stratou website. Updated 2026-12-09.
 Details per feature in [features.md](features.md). No dates yet: timeline is still open with the client.
 
 ## Phase 1: Design and theme foundation (done)
 Design system, dark/light, seasonal landing with CTAs, Theatre / Association cards, map, Polylang EL/EN, Programme and Stories, admin season switch, booking placeholder, Stratou font.
 
-## Phase 2: Content model (next)
-1. Class fields on Programme (level, age, weekly slots, teacher, term, fee note).
-2. People CPT (done for the Association: founder, president, groups); still to link teachers to classes.
-3. Documents CPT for the Association (statute, reports, transparency).
-4. Confirm with the client: classes as Programme kind or own type; tourism as type or pages.
+## Phase 2: Content model (mostly done, PR #15 and #16)
+1. Done: SEO meta handling, theme-side (plugin only if needed).
+2. Done: Lessons type for regular weekly lessons, static timetable, cancellations as special Programme entries.
+3. Done: Programme kinds for occasional activities (summer lessons, workshops, seminars, lectures …), sessions, fee and registration fields.
+4. Done: People (Association), season dates with overlap, block patterns, Location and Audience, Publications catalogue.
+5. Open: Documents CPT for the Association (statute, reports, transparency); CID placement; Pandect teaser / Archive hub on the landing; tourism as type or pages.
 
 ## Phase 3: Seasonal backoffice calendar
 Admin view of the season's lessons, workshops and performances, on top of the Phase 2 fields. Scope being written in its own thread.

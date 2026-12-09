@@ -43,7 +43,8 @@ function ds_core_event_fields(): array {
 				'info'     => __( 'More info', 'dora-stratou' ),
 				'none'     => __( 'None', 'dora-stratou' ),
 			),
-			'default' => 'book',
+			'default' => 'info',
+			'help'    => __( 'Book and Register show only when an action link is set (or online booking is on); otherwise the entry shows More info.', 'dora-stratou' ),
 		),
 		'ds_action_url'  => array(
 			'label' => __( 'Action link', 'dora-stratou' ),
@@ -65,6 +66,26 @@ function ds_core_event_fields(): array {
 			'label' => __( 'Status note', 'dora-stratou' ),
 			'type'  => 'text',
 			'help'  => __( 'Shown next to the entry, e.g. "Moved to 22:00".', 'dora-stratou' ),
+		),
+		'ds_fee'          => array(
+			'label' => __( 'Fee (optional)', 'dora-stratou' ),
+			'type'  => 'text',
+			'help'  => __( 'Free text, e.g. "€200 (€160 for CID members)" or "Free".', 'dora-stratou' ),
+		),
+		'ds_registration' => array(
+			'label' => __( 'How to take part (optional)', 'dora-stratou' ),
+			'type'  => 'text',
+			'help'  => __( 'e.g. "Registration at the office, 210 324 4395" or "No booking needed".', 'dora-stratou' ),
+		),
+		'ds_availability' => array(
+			'label'   => __( 'Availability', 'dora-stratou' ),
+			'type'    => 'select',
+			'choices' => array(
+				'active'     => __( 'Running', 'dora-stratou' ),
+				'on_request' => __( 'On request', 'dora-stratou' ),
+				'past'       => __( 'Past activity (shown without dates)', 'dora-stratou' ),
+			),
+			'default' => 'active',
 		),
 		'ds_featured'    => array(
 			'label' => __( 'Feature on the home page ("Don\'t miss")', 'dora-stratou' ),
@@ -111,6 +132,8 @@ function ds_core_field_sets(): array {
 		'ds_event'  => ds_core_event_fields(),
 		'ds_story'  => ds_core_story_fields(),
 		'ds_person' => ds_core_person_fields(),
+		'ds_course' => ds_core_course_fields(),
+		'ds_publication' => ds_core_publication_fields(),
 	);
 }
 

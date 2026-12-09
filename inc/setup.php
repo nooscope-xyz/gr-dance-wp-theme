@@ -61,6 +61,9 @@ add_filter(
 	'body_class',
 	static function ( array $classes ): array {
 		$classes[] = 'season-' . ds_season();
+		if ( ds_season_both() ) {
+			$classes[] = 'season-both';
+		}
 		return $classes;
 	}
 );
@@ -68,3 +71,11 @@ add_filter(
 /* Excerpts: short, no "[…]". */
 add_filter( 'excerpt_length', static fn() => 28 );
 add_filter( 'excerpt_more', static fn() => '…' );
+
+/* Block patterns: files in patterns/ register themselves; this adds their category. */
+add_action(
+	'init',
+	static function () {
+		register_block_pattern_category( 'dora-stratou', array( 'label' => __( 'Dora Stratou', 'dora-stratou' ) ) );
+	}
+);

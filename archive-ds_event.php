@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 
-$ds_current = is_tax( 'ds_kind' ) ? ( ds_has_core() ? ( ds_core_event_kind_from_term( get_queried_object() ) ) : '' ) : 'all';
+$ds_current = is_tax( 'ds_kind' ) ? ( ds_has_core() ? ( ds_core_event_kind_from_term( get_queried_object() ) ) : '' ) : ( is_tax() ? '' : 'all' );
 $ds_past    = ! empty( $_GET['past'] ); // phpcs:ignore WordPress.Security.NonceVerification
 ?>
 <main id="main">

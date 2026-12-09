@@ -643,3 +643,472 @@ msgstr "Στρογγυλό"
 
 msgid "Square"
 msgstr "Τετράγωνο"
+
+msgid "Search and sharing"
+msgstr "Αναζήτηση και κοινοποίηση"
+
+msgid "Description"
+msgstr "Περιγραφή"
+
+msgid "Shown by search engines and when the page is shared. About 150 characters. Empty uses the excerpt."
+msgstr "Εμφανίζεται στις μηχανές αναζήτησης και όταν η σελίδα κοινοποιείται. Περίπου 150 χαρακτήρες. Αν μείνει κενό, χρησιμοποιείται το απόσπασμα."
+
+msgid "Hide from search engines"
+msgstr "Απόκρυψη από τις μηχανές αναζήτησης"
+
+msgid "Mon"
+msgstr "Δευ"
+
+msgid "Tue"
+msgstr "Τρι"
+
+msgid "Wed"
+msgstr "Τετ"
+
+msgid "Thu"
+msgstr "Πεμ"
+
+msgid "Fri"
+msgstr "Παρ"
+
+msgid "Sat"
+msgstr "Σαβ"
+
+msgid "Sun"
+msgstr "Κυρ"
+
+msgid "Monday"
+msgstr "Δευτέρα"
+
+msgid "Tuesday"
+msgstr "Τρίτη"
+
+msgid "Wednesday"
+msgstr "Τετάρτη"
+
+msgid "Thursday"
+msgstr "Πέμπτη"
+
+msgid "Friday"
+msgstr "Παρασκευή"
+
+msgid "Saturday"
+msgstr "Σάββατο"
+
+msgid "Sunday"
+msgstr "Κυριακή"
+
+msgid "Level (optional)"
+msgstr "Επίπεδο (προαιρετικό)"
+
+msgid "e.g. \"A\", \"Beginners\", \"Children 8–12\". Shown next to the title."
+msgstr "π.χ. «Α», «Αρχάριοι», «Παιδιά 8–12». Εμφανίζεται δίπλα στον τίτλο."
+
+msgid "Availability"
+msgstr "Διαθεσιμότητα"
+
+msgid "Running"
+msgstr "Σε λειτουργία"
+
+msgid "On request"
+msgstr "Κατόπιν αιτήματος"
+
+msgid "Past activity (not in the timetable)"
+msgstr "Παλαιότερη δραστηριότητα (εκτός προγράμματος)"
+
+msgid "Shown in the timetable instead of or next to the times, e.g. \"Suspended\" or \"Starts 12 October\"."
+msgstr "Εμφανίζεται στο πρόγραμμα αντί ή δίπλα στις ώρες, π.χ. «Αναστέλλεται» ή «Ξεκινά 12 Οκτωβρίου»."
+
+msgid "Lesson"
+msgstr "Μάθημα"
+
+msgid "Add lesson"
+msgstr "Προσθήκη μαθήματος"
+
+msgid "Edit lesson"
+msgstr "Επεξεργασία μαθήματος"
+
+msgid "All lessons"
+msgstr "Όλα τα μαθήματα"
+
+msgid "Search lessons"
+msgstr "Αναζήτηση μαθημάτων"
+
+msgid "No lessons found."
+msgstr "Δεν βρέθηκαν μαθήματα."
+
+msgid "Regular weekly dance lessons of the school, shown in the timetable."
+msgstr "Τα τακτικά εβδομαδιαία μαθήματα χορού της σχολής, όπως εμφανίζονται στο πρόγραμμα."
+
+msgid "Lesson details"
+msgstr "Στοιχεία μαθήματος"
+
+msgid "Weekly schedule"
+msgstr "Εβδομαδιαίο πρόγραμμα"
+
+msgid "One line per weekly meeting. To move a class during the season, set \"Until\" on the old line and add a new line with \"From\", so the timetable changes on that date. An empty line is ignored; clear the day to remove a line."
+msgstr "Μία γραμμή για κάθε εβδομαδιαία συνάντηση. Για να μετακινήσετε ένα τμήμα μέσα στη χρονιά, βάλτε «Έως» στην παλιά γραμμή και προσθέστε νέα γραμμή με «Από», ώστε το πρόγραμμα να αλλάξει εκείνη την ημερομηνία. Οι κενές γραμμές αγνοούνται· σβήστε την ημέρα για να αφαιρέσετε μια γραμμή."
+
+msgid "Day"
+msgstr "Ημέρα"
+
+msgid "Start"
+msgstr "Έναρξη"
+
+msgid "End"
+msgstr "Λήξη"
+
+msgid "From (optional)"
+msgstr "Από (προαιρετικό)"
+
+msgid "Until (optional)"
+msgstr "Έως (προαιρετικό)"
+
+msgid "Add a line"
+msgstr "Προσθήκη γραμμής"
+
+msgid "Teacher (optional)"
+msgstr "Δάσκαλος/α (προαιρετικό)"
+
+msgid "From People."
+msgstr "Από τα Πρόσωπα."
+
+msgid "Schedule"
+msgstr "Πρόγραμμα"
+
+msgid "Weekly timetable %s"
+msgstr "Εβδομαδιαίο πρόγραμμα %s"
+
+msgid "Weekly timetable"
+msgstr "Εβδομαδιαίο πρόγραμμα"
+
+msgid "School: academic year (timetable heading)"
+msgstr "Σχολή: σχολική χρονιά (τίτλος προγράμματος)"
+
+msgid "Seminar"
+msgstr "Σεμινάριο"
+
+msgid "Summer lessons"
+msgstr "Καλοκαιρινά μαθήματα"
+
+msgid "Lecture"
+msgstr "Διάλεξη"
+
+msgid "Festival"
+msgstr "Φεστιβάλ"
+
+msgid "Congress"
+msgstr "Συνέδριο"
+
+msgid "Audition"
+msgstr "Ακρόαση"
+
+msgid "Special event or cancellation"
+msgstr "Έκτακτο ή ακύρωση"
+
+msgid "Fee (optional)"
+msgstr "Κόστος (προαιρετικό)"
+
+msgid "Free text, e.g. \"€200 (€160 for CID members)\" or \"Free\"."
+msgstr "Ελεύθερο κείμενο, π.χ. «200€ (160€ για μέλη CID)» ή «Δωρεάν»."
+
+msgid "How to take part (optional)"
+msgstr "Πώς να συμμετάσχετε (προαιρετικό)"
+
+msgid "e.g. \"Registration at the office, 210 324 4395\" or \"No booking needed\"."
+msgstr "π.χ. «Εγγραφές στη γραμματεία» ή «Δεν χρειάζεται κράτηση»."
+
+msgid "Past activity (shown without dates)"
+msgstr "Παλαιότερη δραστηριότητα (χωρίς ημερομηνίες)"
+
+msgid "Book and Register show only when an action link is set (or online booking is on); otherwise the entry shows More info."
+msgstr "Τα «Κράτηση» και «Εγγραφή» εμφανίζονται μόνο όταν υπάρχει σύνδεσμος ενέργειας (ή είναι ενεργή η online κράτηση)· αλλιώς εμφανίζεται «Περισσότερα»."
+
+msgid "Seminars"
+msgstr "Σεμινάρια"
+
+msgid "Lectures"
+msgstr "Διαλέξεις"
+
+msgid "Sessions and related lesson"
+msgstr "Συναντήσεις και σχετικό μάθημα"
+
+msgid "Optional. For a course or seminar that meets on several dates, one line per meeting. A single performance or a run with the same hours needs only the dates above."
+msgstr "Προαιρετικό. Για σεμινάριο ή κύκλο που γίνεται σε συγκεκριμένες ημερομηνίες, μία γραμμή ανά συνάντηση. Μια παράσταση ή μια σειρά με σταθερές ώρες χρειάζεται μόνο τις ημερομηνίες παραπάνω."
+
+msgid "Related lesson (optional)"
+msgstr "Σχετικό μάθημα (προαιρετικό)"
+
+msgid "Schedule line"
+msgstr "Γραμμή προγράμματος"
+
+msgid "Use with the kind \"Special event or cancellation\" and the status Cancelled to cancel one meeting of a regular lesson: set the date above and pick the lesson. Save once to list its schedule lines."
+msgstr "Για ακύρωση μίας συνάντησης τακτικού μαθήματος: είδος «Έκτακτο ή ακύρωση», κατάσταση «Ακυρώθηκε», ημερομηνία παραπάνω και επιλογή μαθήματος. Αποθηκεύστε μία φορά για να εμφανιστούν οι γραμμές του προγράμματός του."
+
+msgid "Cancelled on %s"
+msgstr "Ακυρώνεται %s"
+
+msgid "Fee"
+msgstr "Κόστος"
+
+msgid "How to take part"
+msgstr "Πώς να συμμετάσχετε"
+
+msgctxt "Pattern title"
+msgid "Section: heading and introduction"
+msgstr "Ενότητα: τίτλος και εισαγωγή"
+
+msgctxt "Pattern title"
+msgid "Fact strip"
+msgstr "Λωρίδα στοιχείων"
+
+msgctxt "Pattern title"
+msgid "Image with text"
+msgstr "Εικόνα με κείμενο"
+
+msgctxt "Pattern title"
+msgid "Downloads"
+msgstr "Αρχεία για λήψη"
+
+msgctxt "Pattern title"
+msgid "Lessons timetable"
+msgstr "Πρόγραμμα μαθημάτων"
+
+msgctxt "Pattern title"
+msgid "How to take part (contact card)"
+msgstr "Πώς να συμμετάσχετε (κάρτα επικοινωνίας)"
+
+msgctxt "Pattern title"
+msgid "Saying or quotation"
+msgstr "Ρητό ή παράθεμα"
+
+msgctxt "Pattern title"
+msgid "In-page menu"
+msgstr "Μενού σελίδας"
+
+msgid "Section heading"
+msgstr "Τίτλος ενότητας"
+
+msgid "One or two sentences that say what this section is about."
+msgstr "Μία ή δύο προτάσεις για το τι περιέχει η ενότητα."
+
+msgid "Season"
+msgstr "Περίοδος"
+
+msgid "28 May – 19 September"
+msgstr "28 Μαΐου – 19 Σεπτεμβρίου"
+
+msgid "Thu–Fri 21:30 · Sat–Sun 20:30"
+msgstr "Πέμ–Παρ 21:30 · Σάβ–Κυρ 20:30"
+
+msgid "Tickets"
+msgstr "Εισιτήρια"
+
+msgid "€20 · children €10"
+msgstr "20€ · παιδιά 10€"
+
+msgid "Heading"
+msgstr "Τίτλος"
+
+msgid "Text next to the photo."
+msgstr "Κείμενο δίπλα στη φωτογραφία."
+
+msgid "Timetable 2026–2027 (PDF)"
+msgstr "Πρόγραμμα 2026–2027 (PDF)"
+
+msgid "School rules (PDF)"
+msgstr "Κανονισμός σχολής (PDF)"
+
+msgid "Contact the secretariat"
+msgstr "Επικοινωνήστε με τη γραμματεία"
+
+msgid "Opening hours, phone and email."
+msgstr "Ώρες λειτουργίας, τηλέφωνο και email."
+
+msgid "Send an email"
+msgstr "Στείλτε email"
+
+msgid "A line of a song or a saying"
+msgstr "Ένας στίχος ή ένα ρητό"
+
+msgid "Source"
+msgstr "Πηγή"
+
+msgid "The performance"
+msgstr "Η παράσταση"
+
+msgid "Repertory"
+msgstr "Ρεπερτόριο"
+
+msgid "The company"
+msgstr "Ο θίασος"
+
+msgid "Visit"
+msgstr "Επίσκεψη"
+
+msgid "Both"
+msgstr "Και τα δύο"
+
+msgid "both"
+msgstr "και τα δύο"
+
+msgid "Automatic follows the season dates below; where they overlap the home page shows both. Without dates: school October to April, performances May to September."
+msgstr "Το «Αυτόματο» ακολουθεί τις ημερομηνίες περιόδων παρακάτω· όπου επικαλύπτονται, η αρχική δείχνει και τα δύο. Χωρίς ημερομηνίες: σχολή Οκτώβριο – Απρίλιο, παραστάσεις Μάιο – Σεπτέμβριο."
+
+msgid "School season: first day"
+msgstr "Περίοδος σχολής: πρώτη ημέρα"
+
+msgid "School season: last day"
+msgstr "Περίοδος σχολής: τελευταία ημέρα"
+
+msgid "Performance season: first day"
+msgstr "Περίοδος παραστάσεων: πρώτη ημέρα"
+
+msgid "Performance season: last day"
+msgstr "Περίοδος παραστάσεων: τελευταία ημέρα"
+
+msgid "Performances: weekly nights and times"
+msgstr "Παραστάσεις: ημέρες και ώρες εβδομάδας"
+
+# v0.9: locations, audiences, publications
+
+msgid "Filopappou Hill"
+msgstr "Λόφος Φιλοπάππου"
+
+msgid "Plaka"
+msgstr "Πλάκα"
+
+msgid "Online"
+msgstr "Διαδικτυακά"
+
+msgid "Adults"
+msgstr "Ενήλικες"
+
+msgid "Children"
+msgstr "Παιδιά"
+
+msgid "Teens"
+msgstr "Έφηβοι"
+
+msgid "Schools"
+msgstr "Σχολεία"
+
+msgid "Agencies"
+msgstr "Πρακτορεία"
+
+msgid "Researchers"
+msgstr "Ερευνητές"
+
+msgid "Locations"
+msgstr "Τοποθεσίες"
+
+msgid "Location"
+msgstr "Τοποθεσία"
+
+msgid "Add location"
+msgstr "Προσθήκη τοποθεσίας"
+
+msgid "Audiences"
+msgstr "Κοινό"
+
+msgid "Audience"
+msgstr "Κοινό"
+
+msgid "Add audience"
+msgstr "Προσθήκη κοινού"
+
+msgid "Books"
+msgstr "Βιβλία"
+
+msgid "CDs"
+msgstr "CD"
+
+msgid "DVDs"
+msgstr "DVD"
+
+msgid "Journals"
+msgstr "Περιοδικά"
+
+msgid "Research"
+msgstr "Έρευνα"
+
+msgid "Author or editor"
+msgstr "Συγγραφέας ή επιμελητής"
+
+msgid "Year"
+msgstr "Έτος"
+
+msgid "e.g. \"1979\" or \"1979, 2nd ed. 2004\"."
+msgstr "π.χ. \"1979\" ή \"1979, 2η έκδ. 2004\"."
+
+msgid "e.g. \"Greek, English\"."
+msgstr "π.χ. \"Ελληνικά, Αγγλικά\"."
+
+msgid "Details"
+msgstr "Στοιχεία"
+
+msgid "One per line: pages, format, ISBN, tracks …"
+msgstr "Ένα ανά γραμμή: σελίδες, διάσταση, ISBN, κομμάτια …"
+
+msgid "Where to get it"
+msgstr "Πού διατίθεται"
+
+msgid "e.g. \"At the theatre and the Plaka office\" or \"Out of print\"."
+msgstr "π.χ. \"Στο θέατρο και στο γραφείο της Πλάκας\" ή \"Εξαντλημένο\"."
+
+msgid "Link (optional)"
+msgstr "Σύνδεσμος (προαιρετικό)"
+
+msgid "Publications"
+msgstr "Εκδόσεις"
+
+msgid "Publication"
+msgstr "Έκδοση"
+
+msgid "Add publication"
+msgstr "Προσθήκη έκδοσης"
+
+msgid "Edit publication"
+msgstr "Επεξεργασία έκδοσης"
+
+msgid "All publications"
+msgstr "Όλες οι εκδόσεις"
+
+msgid "Search publications"
+msgstr "Αναζήτηση εκδόσεων"
+
+msgid "No publications found."
+msgstr "Δεν βρέθηκαν εκδόσεις."
+
+msgid "Cover"
+msgstr "Εξώφυλλο"
+
+msgid "Set cover"
+msgstr "Ορισμός εξωφύλλου"
+
+msgid "Publication types"
+msgstr "Είδη έκδοσης"
+
+msgid "Publication type"
+msgstr "Είδος έκδοσης"
+
+msgid "Add publication type"
+msgstr "Προσθήκη είδους έκδοσης"
+
+msgid "Publication details"
+msgstr "Στοιχεία έκδοσης"
+
+msgid "Author"
+msgstr "Συγγραφέας"
+
+msgid "Available"
+msgstr "Διάθεση"
+
+msgid "The Association"
+msgstr "Το Σωματείο"
+
+msgid "The catalogue is being prepared."
+msgstr "Ο κατάλογος ετοιμάζεται."
+
+msgid "More information"
+msgstr "Περισσότερες πληροφορίες"
