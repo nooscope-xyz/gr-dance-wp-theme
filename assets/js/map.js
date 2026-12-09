@@ -64,6 +64,8 @@
 		}
 	});
 	map.fitBounds(bounds, { padding: [56, 56], maxZoom: 16 });
+	// One step wider than the tight fit, so both pins sit well inside the frame.
+	map.setZoom(map.getZoom() - 1, { animate: false });
 
 	// Swap tiles when the colour theme changes.
 	new MutationObserver(function () { tiles.setUrl(tileUrl()); })
