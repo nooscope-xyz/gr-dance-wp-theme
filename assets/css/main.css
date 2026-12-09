@@ -453,7 +453,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .bar__langs .langs a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 2px; }
 .bar__langs .langs a:hover { color: var(--fg); }
 
-/* ---------- Chapters: the Theatre and the Association ---------- */
+/* ---------- Chapters: the Theatre, the School and the Association ---------- */
 .chapters { padding-block: 16px 0; }
 .chapters__grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
 .chapter {
@@ -462,6 +462,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 	background: var(--tile-c);
 }
 .chapter--inst { background: var(--tile-b); }
+.chapter--school { background: var(--tile-d); }
 .chapter:hover { color: #f2ebdf; }
 .chapter__media { position: absolute; inset: 0; z-index: -2; }
 .chapter__media img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.22) brightness(0.8); transition: transform 1.4s var(--ease); }
@@ -479,10 +480,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 [data-theme="light"] .chapter:not(:has(img)) .chapter__kicker { color: var(--acc); }
 @media (min-width: 1000px) {
 	.chapters { padding-block: 32px 0; }
-	.chapters__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+	.chapters__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 	.chapter { min-height: 560px; }
-	.chapter__body { padding: 48px 44px; }
-	.chapter__title { font-size: 64px; line-height: 68px; }
+	.chapter__body { padding: 40px 32px; }
+	.chapter__title { font-size: 52px; line-height: 56px; }
 }
 
 
@@ -491,7 +492,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 .findus__map { height: 360px; background: var(--tile-a); border: 1px solid var(--line); z-index: 0; }
 .findus__list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
 .findus__item { display: flex; gap: 20px; padding: 22px 0; border-top: 1px solid var(--line); }
-.findus__n { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: var(--cta); color: #fbf3ea; }
+.findus__n { flex: none; align-self: flex-start; display: flex; height: 40px; background: var(--cta); color: #fbf3ea; }
+.findus__n i { display: grid; place-items: center; width: 40px; height: 40px; }
+.findus__n i + i { box-shadow: inset 1px 0 0 rgba(251, 243, 234, .35); }
 .findus__n svg { width: 24px; height: 24px; }
 .findus__body { display: flex; flex-direction: column; gap: 6px; }
 .findus__title { font-family: var(--serif); font-size: 22px; line-height: 28px; }
@@ -504,7 +507,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 .findus__map--osm .leaflet-tile-pane { filter: grayscale(1) sepia(.18) contrast(.92) brightness(1.02); }
 [data-theme="dark"] .findus__map--osm .leaflet-tile-pane, :root:not([data-theme]) .findus__map--osm .leaflet-tile-pane { filter: grayscale(1) invert(1) sepia(.22) brightness(.78) contrast(1.05); }
 .pin { background: transparent; border: 0; }
-.pin span { position: relative; display: grid; place-items: center; width: 40px; height: 40px; background: var(--cta); color: #fbf3ea; font: 400 18px/1 var(--serif); box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.pin span { position: relative; display: flex; height: 40px; background: var(--cta); color: #fbf3ea; font: 400 18px/1 var(--serif); box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.pin i { display: grid; place-items: center; width: 40px; height: 40px; font-style: normal; }
+.pin i + i { box-shadow: inset 1px 0 0 rgba(251, 243, 234, .35); }
 .pin svg { width: 24px; height: 24px; }
 .pin span::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 1px; height: 6px; background: var(--cta); }
 .findus__map.leaflet-container { font-family: var(--sans); background: var(--tile-a); }

@@ -10,9 +10,10 @@
 | Start summer early | Admin bar → Season → Summer season. Set back to Automatic after 1 May |
 | Preview the other season | Add `?ds_season=summer` (or `winter`) to the URL while logged in |
 | Change the hero photo or text | Customize → Dora Stratou → Home hero: summer / school season |
-| Change where the Theatre or Association card goes | Customize → Dora Stratou → Home: Theatre and Association cards → pick the page |
+| Change where the Theatre, School or Association card goes | Customize → Dora Stratou → Home: Theatre, School and Association cards → pick the page |
+| Add a map to a page | Edit the page → sidebar box **Map** → Theatre, School or Association |
 | Translate a changed Customizer text | Languages → Translations → group "Dora Stratou theme" |
-| Hide the map | Customize → Dora Stratou → Home: map → untick "Show the map" |
+| Hide the map | Customize → Dora Stratou → Map → untick "Show the map on the home page" |
 
 ## Known limits
 

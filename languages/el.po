@@ -1112,3 +1112,33 @@ msgstr "Ο κατάλογος ετοιμάζεται."
 
 msgid "More information"
 msgstr "Περισσότερες πληροφορίες"
+
+msgid "School"
+msgstr "Σχολή"
+
+msgid "Theatre, School and Association"
+msgstr "Θέατρο, Σχολή και Σωματείο"
+
+msgid "Home: Theatre, School and Association cards"
+msgstr "Αρχική: κάρτες Θέατρο, Σχολή και Σωματείο"
+
+msgid "Three large cards under the hero, leading to the three main parts of the site. Each card links to the chosen page; without one, to the link below; without either, to a published page with the same title as the card."
+msgstr "Τρεις μεγάλες κάρτες κάτω από την κεντρική εικόνα, προς τα τρία κύρια μέρη του ιστότοπου. Κάθε κάρτα οδηγεί στη σελίδα που επιλέγετε· αν δεν υπάρχει, στον σύνδεσμο παρακάτω· αν λείπουν και τα δύο, σε δημοσιευμένη σελίδα με τον ίδιο τίτλο με την κάρτα."
+
+msgid "The home page shows all places: the Theatre and the School share one pin at the venue, the Association has its own at the offices. A page shows one place when chosen in its Map box. Names and addresses come from the footer fields. Coordinates: right-click the spot in Google Maps and copy the numbers. The defaults are approximate."
+msgstr "Η αρχική δείχνει όλους τους χώρους: το Θέατρο και η Σχολή μοιράζονται μία καρφίτσα στον χώρο του θεάτρου, το Σωματείο έχει δική του στα γραφεία. Μια σελίδα δείχνει έναν χώρο όταν τον επιλέξετε στο πλαίσιο «Χάρτης». Ονόματα και διευθύνσεις έρχονται από τα πεδία του υποσέλιδου. Συντεταγμένες: δεξί κλικ στο σημείο στο Google Maps και αντιγραφή των αριθμών. Οι προεπιλογές είναι κατά προσέγγιση."
+
+msgid "Theatre and school: latitude"
+msgstr "Θέατρο και σχολή: γεωγραφικό πλάτος"
+
+msgid "Theatre and school: longitude"
+msgstr "Θέατρο και σχολή: γεωγραφικό μήκος"
+
+msgid "Map under the page"
+msgstr "Χάρτης κάτω από τη σελίδα"
+
+msgid "No map"
+msgstr "Χωρίς χάρτη"
+
+msgid "Shows a map with this place's pin and directions at the end of the page."
+msgstr "Δείχνει χάρτη με την καρφίτσα του χώρου και οδηγίες στο τέλος της σελίδας."

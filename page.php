@@ -24,6 +24,7 @@ while ( have_posts() ) :
 		<?php endif; ?>
 		<div class="prose sec" style="padding-top:40px"><?php the_content(); ?></div>
 	</article>
+	<?php ds_page_map(); ?>
 </main>
 	<?php
 endwhile;

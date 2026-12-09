@@ -57,6 +57,6 @@ Normal WordPress posts. The home shows the latest three. Mark a post **sticky** 
 
 ## Pages
 
-Normal pages. Two matter to the home: the **Theatre** page and the **Association** (Το Σωματείο) page, which the two chapter cards link to (see [Theme settings](customizer.md)).
+Normal pages. Three matter to the home: the **Theatre**, **School** (Η Σχολή) and **Association** (Το Σωματείο) pages, which the three chapter cards link to. Each page has a **Map** box in the sidebar: pick Theatre, School or Association to end the page with a one-pin map and directions (see [Theme settings](customizer.md)).
 
 All Programme and Story fields are exposed in the REST API, ready for the planned secretariat assistant.
