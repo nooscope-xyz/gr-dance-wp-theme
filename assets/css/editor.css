@@ -3,3 +3,12 @@ body { font-family: Commissioner, "Noto Sans", system-ui, sans-serif; font-size:
 h1, h2, h3, h4, .editor-post-title__input { font-family: "Noto Serif Display", "Noto Serif", Georgia, serif; font-weight: 300; }
 blockquote { border-left: 1px solid #63240f; padding-left: 24px; font-family: "Noto Serif Display", serif; font-style: italic; font-size: 24px; line-height: 34px; }
 a { color: #63240f; }
+
+/* Dora Stratou patterns, approximate. */
+.ds-lead { font-size: 20px; line-height: 30px; color: #5e5446; }
+.ds-kicker, .lbl { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; }
+.ds-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 32px; border-top: 1px solid #d8cdb8; border-bottom: 1px solid #d8cdb8; padding: 8px 0; }
+.ds-fact__value { font-family: "Noto Serif Display", serif; font-size: 22px; line-height: 30px; }
+.ds-downloads, .ds-card { border: 1px solid #d8cdb8; padding: 20px 24px; background: #e3d9c5; }
+.ds-downloads__list { list-style: none; padding: 0; }
+.ds-subnav { gap: 8px 24px; border-top: 1px solid #d8cdb8; border-bottom: 1px solid #d8cdb8; }

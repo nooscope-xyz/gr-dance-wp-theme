@@ -9,6 +9,7 @@ How the Dora Stratou theme looks from the WordPress dashboard: what each content
 5. [Languages](languages.md): Polylang, translations, synced fields
 6. [Quick reference](quick-reference.md): common tasks and known limits
 7. [Lessons and the timetable](lessons.md): regular lessons, weekly schedule, moving a class
-8. [Search and sharing](seo.md): SEO, link previews, sitemap, trying an SEO plugin
+8. [Page building blocks](patterns.md): patterns for writing pages
+9. [Search and sharing](seo.md): SEO, link previews, sitemap, trying an SEO plugin
 
 Developer setup is in the repository [README](../README.md).

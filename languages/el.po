@@ -853,3 +853,95 @@ msgstr "Κόστος"
 
 msgid "How to take part"
 msgstr "Πώς να συμμετάσχετε"
+
+msgctxt "Pattern title"
+msgid "Section: heading and introduction"
+msgstr "Ενότητα: τίτλος και εισαγωγή"
+
+msgctxt "Pattern title"
+msgid "Fact strip"
+msgstr "Λωρίδα στοιχείων"
+
+msgctxt "Pattern title"
+msgid "Image with text"
+msgstr "Εικόνα με κείμενο"
+
+msgctxt "Pattern title"
+msgid "Downloads"
+msgstr "Αρχεία για λήψη"
+
+msgctxt "Pattern title"
+msgid "Lessons timetable"
+msgstr "Πρόγραμμα μαθημάτων"
+
+msgctxt "Pattern title"
+msgid "How to take part (contact card)"
+msgstr "Πώς να συμμετάσχετε (κάρτα επικοινωνίας)"
+
+msgctxt "Pattern title"
+msgid "Saying or quotation"
+msgstr "Ρητό ή παράθεμα"
+
+msgctxt "Pattern title"
+msgid "In-page menu"
+msgstr "Μενού σελίδας"
+
+msgid "Section heading"
+msgstr "Τίτλος ενότητας"
+
+msgid "One or two sentences that say what this section is about."
+msgstr "Μία ή δύο προτάσεις για το τι περιέχει η ενότητα."
+
+msgid "Season"
+msgstr "Περίοδος"
+
+msgid "28 May – 19 September"
+msgstr "28 Μαΐου – 19 Σεπτεμβρίου"
+
+msgid "Thu–Fri 21:30 · Sat–Sun 20:30"
+msgstr "Πέμ–Παρ 21:30 · Σάβ–Κυρ 20:30"
+
+msgid "Tickets"
+msgstr "Εισιτήρια"
+
+msgid "€20 · children €10"
+msgstr "20€ · παιδιά 10€"
+
+msgid "Heading"
+msgstr "Τίτλος"
+
+msgid "Text next to the photo."
+msgstr "Κείμενο δίπλα στη φωτογραφία."
+
+msgid "Timetable 2026–2027 (PDF)"
+msgstr "Πρόγραμμα 2026–2027 (PDF)"
+
+msgid "School rules (PDF)"
+msgstr "Κανονισμός σχολής (PDF)"
+
+msgid "Contact the secretariat"
+msgstr "Επικοινωνήστε με τη γραμματεία"
+
+msgid "Opening hours, phone and email."
+msgstr "Ώρες λειτουργίας, τηλέφωνο και email."
+
+msgid "Send an email"
+msgstr "Στείλτε email"
+
+msgid "A line of a song or a saying"
+msgstr "Ένας στίχος ή ένα ρητό"
+
+msgid "Source"
+msgstr "Πηγή"
+
+msgid "The performance"
+msgstr "Η παράσταση"
+
+msgid "Repertory"
+msgstr "Ρεπερτόριο"
+
+msgid "The company"
+msgstr "Ο θίασος"
+
+msgid "Visit"
+msgstr "Επίσκεψη"

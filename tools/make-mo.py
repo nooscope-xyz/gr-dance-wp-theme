@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
 """Compile a .po file to .mo (no gettext tools needed).
 Usage: python3 tools/make-mo.py path/to/file.po [more.po ...]
-Handles msgctxt-free, singular entries, which is all this theme uses."""
+Handles singular entries, with or without msgctxt."""
 import ast, struct, sys
 
 def parse(path):
     out, cur, key = {}, {}, None
     def flush():
         if 'msgid' in cur and cur.get('msgstr'):
-            out[cur['msgid']] = cur['msgstr']
+            key_ = cur['msgctxt'] + '\x04' + cur['msgid'] if 'msgctxt' in cur else cur['msgid']
+            out[key_] = cur['msgstr']
     for line in open(path, encoding='utf-8'):
         line = line.strip()
         if not line or line.startswith('#'):
             if not line and cur:
                 flush(); cur.clear()
             continue
-        for k in ('msgid', 'msgstr'):
+        for k in ('msgctxt', 'msgid', 'msgstr'):
             if line.startswith(k + ' '):
-                if k == 'msgid' and 'msgid' in cur:
+                if k in ('msgctxt', 'msgid') and 'msgid' in cur:
                     flush(); cur.clear()
                 key = k; cur[k] = ast.literal_eval(line[len(k) + 1:]); break
         else:

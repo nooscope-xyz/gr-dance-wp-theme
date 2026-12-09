@@ -46,6 +46,9 @@ See [roadmap.md](roadmap.md) for order and phases.
 ### Programme for occasional activities (PR #16, v0.7.0)
 - Kinds: performance, workshop, seminar, summer lessons, lecture, festival, congress, audition, special event or cancellation (the `class` kind is retired). Fields: fee, how to take part, availability, sessions (dates) and a related lesson plus schedule line, for cancelling one meeting. The timetable shows cancellations for the next 14 days. Book and Register only appear with an action link or online booking; the default is More info.
 
+### Block patterns (PR #16, v0.8.0)
+- Patterns under Patterns → Dora Stratou: section intro, in-page menu, fact strip, image with text, downloads, lessons timetable, contact card, quotation. Styled for light and dark. Guide: doc/patterns.md.
+
 ### Booking
 - Placeholder only: every Book/Register button goes through `ds_core_booking_url()`; `/wp-json/ds/v1/booking/<id>` answers 501 until a ticketing integration replaces it.
 
