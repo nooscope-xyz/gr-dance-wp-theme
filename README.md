@@ -34,6 +34,8 @@ WordPress 6.4+, PHP 8.1+. Polylang (free) for languages: Greek default, English 
   Fields: start/end date, time, venue, main action (book/register/info/none), action link, status (scheduled/changed/cancelled/full) + note, featured.
   All fields are in the REST API (`show_in_rest`) for the secretariat assistant.
 - **Stories** (`ds_story`): "Life at the theatre". Fields: label (e.g. "Βίντεο · 6′"), lead story flag.
+- **People** (`ds_person`): the Association's people. Title = name, featured image = photo, excerpt = lead, content = bio. Fields: role (optional), featured (own large section), small label, key facts (`number = text` per line), photo caption, "Read more" link. Listed by the **Group** taxonomy (`board` Administration, `associates` Close associates; staff can add more, each with an order number). Order inside a group = the *Order* field.
+  Shown by the page template **People (Association)**: featured people first (alternating sides), then each group as a grid. Photo frame (round / square) in Customize → Dora Stratou → appearance.
 - **Pages** for the rest.
 
 ## Home page order

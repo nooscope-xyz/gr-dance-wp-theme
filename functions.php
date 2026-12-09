@@ -10,13 +10,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DS_THEME_VERSION', '0.4.4' );
+define( 'DS_THEME_VERSION', '0.5.0' );
 define( 'DS_THEME_DIR', get_template_directory() );
 define( 'DS_THEME_URI', get_template_directory_uri() );
 
-// Content: programme, stories, fields, booking placeholder, Polylang.
+// Content: programme, stories, people, fields, booking placeholder, Polylang.
 require DS_THEME_DIR . '/inc/content/content-types.php';
 require DS_THEME_DIR . '/inc/content/meta.php';
+require DS_THEME_DIR . '/inc/content/people.php';
 require DS_THEME_DIR . '/inc/content/queries.php';
 require DS_THEME_DIR . '/inc/content/booking.php';
 require DS_THEME_DIR . '/inc/content/polylang.php';
@@ -35,6 +36,8 @@ add_action(
 	static function () {
 		ds_core_register_content_types();
 		ds_core_seed_kinds();
+		ds_people_register();
+		ds_people_seed_groups();
 		flush_rewrite_rules();
 	}
 );

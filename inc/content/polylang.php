@@ -13,8 +13,9 @@ defined( 'ABSPATH' ) || exit;
 add_filter(
 	'pll_get_post_types',
 	static function ( array $types ): array {
-		$types['ds_event'] = 'ds_event';
-		$types['ds_story'] = 'ds_story';
+		$types['ds_event']  = 'ds_event';
+		$types['ds_story']  = 'ds_story';
+		$types['ds_person'] = 'ds_person';
 		return $types;
 	}
 );
@@ -22,7 +23,8 @@ add_filter(
 add_filter(
 	'pll_get_taxonomies',
 	static function ( array $taxes ): array {
-		$taxes['ds_kind'] = 'ds_kind';
+		$taxes['ds_kind']  = 'ds_kind';
+		$taxes['ds_group'] = 'ds_group';
 		return $taxes;
 	}
 );

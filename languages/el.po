@@ -532,3 +532,114 @@ msgstr "Δύο μεγάλες κάρτες κάτω από την κεντρικ
 
 msgid "Choose the page for this card"
 msgstr "Επιλέξτε σελίδα για αυτή την κάρτα"
+
+msgid "Administration"
+msgstr "Διοίκηση"
+
+msgid "Close associates"
+msgstr "Στενοί συνεργάτες"
+
+msgid "Role (optional)"
+msgstr "Ρόλος (προαιρετικό)"
+
+msgid "Shown under the name, e.g. \"Secretary General\". Leave empty for no role."
+msgstr "Εμφανίζεται κάτω από το όνομα, π.χ. «Γενική Γραμματέας». Αφήστε το κενό αν δεν υπάρχει ρόλος."
+
+msgid "Featured: own large section at the top of the People page"
+msgstr "Προβολή: δική του μεγάλη ενότητα στην κορυφή της σελίδας Πρόσωπα"
+
+msgid "Featured: small label above the name"
+msgstr "Προβολή: μικρή ετικέτα πάνω από το όνομα"
+
+msgid "e.g. \"Founder · 1903 – 1988\" or \"President · since 1987\". The part before \"·\" is also the link in the page menu. Empty = the role."
+msgstr "π.χ. «Η ιδρύτρια · 1903 – 1988» ή «Ο πρόεδρος · από το 1987». Το κομμάτι πριν από το «·» γίνεται και σύνδεσμος στο μενού της σελίδας. Κενό = ο ρόλος."
+
+msgid "Featured: key facts"
+msgstr "Προβολή: βασικά στοιχεία"
+
+msgid "One per line, number = text. e.g. \"1953 = Founding of the company\". Up to four look best."
+msgstr "Ένα ανά γραμμή, αριθμός = κείμενο. π.χ. «1953 = Ίδρυση του συγκροτήματος». Έως τέσσερα δείχνουν καλύτερα."
+
+msgid "Featured: photo caption"
+msgstr "Προβολή: λεζάντα φωτογραφίας"
+
+msgid "Featured: \"Read more\" link"
+msgstr "Προβολή: σύνδεσμος «Περισσότερα»"
+
+msgid "Optional, e.g. a page with the full biography."
+msgstr "Προαιρετικό, π.χ. σελίδα με την πλήρη βιογραφία."
+
+msgid "People"
+msgstr "Πρόσωπα"
+
+msgid "Person"
+msgstr "Πρόσωπο"
+
+msgid "Add person"
+msgstr "Νέο πρόσωπο"
+
+msgid "Edit person"
+msgstr "Επεξεργασία προσώπου"
+
+msgid "All people"
+msgstr "Όλα τα πρόσωπα"
+
+msgid "Search people"
+msgstr "Αναζήτηση προσώπων"
+
+msgid "No people found."
+msgstr "Δεν βρέθηκαν πρόσωπα."
+
+msgid "Photo"
+msgstr "Φωτογραφία"
+
+msgid "Set photo"
+msgstr "Ορισμός φωτογραφίας"
+
+msgid "Groups"
+msgstr "Ομάδες"
+
+msgid "Group"
+msgstr "Ομάδα"
+
+msgid "Add group"
+msgstr "Νέα ομάδα"
+
+msgid "Edit group"
+msgstr "Επεξεργασία ομάδας"
+
+msgid "Order"
+msgstr "Σειρά"
+
+msgid "Groups are shown lowest number first."
+msgstr "Οι ομάδες εμφανίζονται από τον μικρότερο αριθμό."
+
+msgid "Role"
+msgstr "Ρόλος"
+
+msgid "Featured"
+msgstr "Προβολή"
+
+msgid "Person details"
+msgstr "Στοιχεία προσώπου"
+
+msgid "On this page"
+msgstr "Σε αυτή τη σελίδα"
+
+msgid "Read more"
+msgstr "Περισσότερα"
+
+msgid "No people yet. Add them under People in the dashboard."
+msgstr "Δεν υπάρχουν ακόμη πρόσωπα. Προσθέστε τα στο μενού Πρόσωπα του πίνακα ελέγχου."
+
+msgid "People: photo frame"
+msgstr "Πρόσωπα: πλαίσιο φωτογραφίας"
+
+msgid "Shape of the photos on the People page."
+msgstr "Σχήμα των φωτογραφιών στη σελίδα Πρόσωπα."
+
+msgid "Round"
+msgstr "Στρογγυλό"
+
+msgid "Square"
+msgstr "Τετράγωνο"

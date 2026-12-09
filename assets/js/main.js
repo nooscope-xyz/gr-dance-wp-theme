@@ -119,4 +119,33 @@
 			if (empty) empty.hidden = shown > 0;
 		});
 	});
+
+	/* ---------- Page sub-menu (People) ----------
+	   Sticks under the header (its real height) and marks the section in view. */
+	var subnav = document.querySelector('.subnav');
+	var header = document.querySelector('.site-header');
+	if (subnav && header) {
+		var setTop = function () {
+			var top = parseFloat(getComputedStyle(header).top) || 0;
+			document.documentElement.style.setProperty('--head-h', (header.offsetHeight + top) + 'px');
+		};
+		setTop();
+		window.addEventListener('resize', setTop);
+		var links = Array.prototype.slice.call(subnav.querySelectorAll('a[href^="#"]'));
+		var mark = function (id) {
+			links.forEach(function (a) {
+				var on = a.getAttribute('href') === '#' + id;
+				if (on) { a.setAttribute('aria-current', 'location'); } else { a.removeAttribute('aria-current'); }
+			});
+		};
+		if ('IntersectionObserver' in window) {
+			var spy = new IntersectionObserver(function (entries) {
+				entries.forEach(function (en) { if (en.isIntersecting) mark(en.target.id); });
+			}, { rootMargin: '-35% 0px -60% 0px' });
+			links.forEach(function (a) {
+				var sec = document.getElementById(a.getAttribute('href').slice(1));
+				if (sec) spy.observe(sec);
+			});
+		}
+	}
 })();
