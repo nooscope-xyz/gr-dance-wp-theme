@@ -43,6 +43,7 @@ function ds_mod_defaults_el(): array {
 		'ds_groups_url'         => '',
 		'ds_venue_title'        => 'Θέατρο και σχολή',
 		'ds_academic_year'      => '2026–2027',
+		'ds_show_nights'        => 'Πέμπτη – Παρασκευή 21:30 · Σάββατο – Κυριακή 20:30',
 		'ds_venue_address'      => "Αρακύνθου [ΑΡ.], Λόφος Φιλοπάππου\n117 41 Αθήνα",
 		'ds_office_title'       => 'Γραφεία · Σωματείο',
 		'ds_office_address'     => "Σχολείου 8, Πλάκα\n105 58 Αθήνα\n[ΤΗΛΕΦΩΝΟ] · [EMAIL]",
@@ -92,6 +93,7 @@ function ds_mod_defaults_en(): array {
 		'ds_groups_url'           => '',
 		'ds_venue_title'          => 'Theatre and school',
 		'ds_academic_year'        => '2026–2027',
+		'ds_show_nights'          => 'Thursday – Friday 21:30 · Saturday – Sunday 20:30',
 		'ds_venue_address'        => "Arakynthou [NO.], Philopappou Hill\n117 41 Athens",
 		'ds_office_title'         => 'Offices · Association',
 		'ds_office_address'       => "Scholiou 8, Plaka\n105 58 Athens\n[PHONE] · [EMAIL]",
@@ -188,23 +190,47 @@ add_action(
 			'ds_season_mode',
 			array(
 				'default'           => 'auto',
-				'sanitize_callback' => static fn( $v ) => in_array( $v, array( 'auto', 'winter', 'summer' ), true ) ? $v : 'auto',
+				'sanitize_callback' => static fn( $v ) => in_array( $v, array( 'auto', 'winter', 'summer', 'both' ), true ) ? $v : 'auto',
 			)
 		);
 		$c->add_control(
 			'ds_season_mode',
 			array(
 				'label'       => __( 'Home page season', 'dora-stratou' ),
-				'description' => __( 'Automatic: school from October to April, summer performances from May to September.', 'dora-stratou' ),
+				'description' => __( 'Automatic follows the season dates below; where they overlap the home page shows both. Without dates: school October to April, performances May to September.', 'dora-stratou' ),
 				'section'     => 'ds_look',
 				'type'        => 'radio',
 				'choices'     => array(
 					'auto'   => __( 'Automatic', 'dora-stratou' ),
 					'winter' => __( 'School season', 'dora-stratou' ),
 					'summer' => __( 'Summer season', 'dora-stratou' ),
+					'both'   => __( 'Both', 'dora-stratou' ),
 				),
 			)
 		);
+		$ds_dates = array(
+			'ds_school_start' => __( 'School season: first day', 'dora-stratou' ),
+			'ds_school_end'   => __( 'School season: last day', 'dora-stratou' ),
+			'ds_shows_start'  => __( 'Performance season: first day', 'dora-stratou' ),
+			'ds_shows_end'    => __( 'Performance season: last day', 'dora-stratou' ),
+		);
+		foreach ( $ds_dates as $ds_key => $ds_label ) {
+			$c->add_setting(
+				$ds_key,
+				array(
+					'default'           => '',
+					'sanitize_callback' => static fn( $v ) => preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $v ) ? (string) $v : '',
+				)
+			);
+			$c->add_control(
+				$ds_key,
+				array(
+					'label'   => $ds_label,
+					'section' => 'ds_look',
+					'type'    => 'date',
+				)
+			);
+		}
 		$c->add_setting(
 			'ds_people_frame',
 			array(
@@ -421,6 +447,7 @@ add_action(
 			'ds_map_directions'  => __( 'Map: directions link text', 'dora-stratou' ),
 			'ds_newsletter_text' => __( 'Newsletter text', 'dora-stratou' ),
 			'ds_academic_year'   => __( 'School: academic year (timetable heading)', 'dora-stratou' ),
+			'ds_show_nights'     => __( 'Performances: weekly nights and times', 'dora-stratou' ),
 		);
 		foreach ( $shared as $key => $label ) {
 			$type = str_ends_with( $key, '_url' ) ? 'url' : ( str_contains( $key, 'address' ) ? 'textarea' : 'text' );

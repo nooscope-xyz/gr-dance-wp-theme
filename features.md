@@ -49,6 +49,9 @@ See [roadmap.md](roadmap.md) for order and phases.
 ### Block patterns (PR #16, v0.8.0)
 - Patterns under Patterns → Dora Stratou: section intro, in-page menu, fact strip, image with text, downloads, lessons timetable, contact card, quotation. Styled for light and dark. Guide: doc/patterns.md.
 
+### Season dates (PR #16, v0.8.0)
+- The admin sets the school and performance season dates each year (Customizer). They may overlap, and during the overlap the home page shows both (`season-both`, merged kinds, the most recently started season leads). Force modes: Automatic, School, Summer, Both. Weekly performance nights as a text setting. `GET /wp-json/ds/v1/season`. Month rule only as fallback.
+
 ### Booking
 - Placeholder only: every Book/Register button goes through `ds_core_booking_url()`; `/wp-json/ds/v1/booking/<id>` answers 501 until a ticketing integration replaces it.
 

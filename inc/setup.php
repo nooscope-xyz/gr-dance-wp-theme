@@ -61,6 +61,9 @@ add_filter(
 	'body_class',
 	static function ( array $classes ): array {
 		$classes[] = 'season-' . ds_season();
+		if ( ds_season_both() ) {
+			$classes[] = 'season-both';
+		}
 		return $classes;
 	}
 );

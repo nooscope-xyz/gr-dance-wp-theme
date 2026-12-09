@@ -4,7 +4,7 @@ How the Dora Stratou theme looks from the WordPress dashboard: what each content
 
 1. [Overview](overview.md): what the theme adds and where it lives in the dashboard
 2. [Content types](content-types.md): Programme, Kinds, Stories, News, Pages
-3. [Season switch](season.md): school season and summer season
+3. [Seasons](season.md): season dates, overlap, the season switch
 4. [Theme settings](customizer.md): Customizer panel, menus, home page order
 5. [Languages](languages.md): Polylang, translations, synced fields
 6. [Quick reference](quick-reference.md): common tasks and known limits

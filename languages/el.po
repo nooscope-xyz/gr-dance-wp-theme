@@ -945,3 +945,27 @@ msgstr "Ο θίασος"
 
 msgid "Visit"
 msgstr "Επίσκεψη"
+
+msgid "Both"
+msgstr "Και τα δύο"
+
+msgid "both"
+msgstr "και τα δύο"
+
+msgid "Automatic follows the season dates below; where they overlap the home page shows both. Without dates: school October to April, performances May to September."
+msgstr "Το «Αυτόματο» ακολουθεί τις ημερομηνίες περιόδων παρακάτω· όπου επικαλύπτονται, η αρχική δείχνει και τα δύο. Χωρίς ημερομηνίες: σχολή Οκτώβριο – Απρίλιο, παραστάσεις Μάιο – Σεπτέμβριο."
+
+msgid "School season: first day"
+msgstr "Περίοδος σχολής: πρώτη ημέρα"
+
+msgid "School season: last day"
+msgstr "Περίοδος σχολής: τελευταία ημέρα"
+
+msgid "Performance season: first day"
+msgstr "Περίοδος παραστάσεων: πρώτη ημέρα"
+
+msgid "Performance season: last day"
+msgstr "Περίοδος παραστάσεων: τελευταία ημέρα"
+
+msgid "Performances: weekly nights and times"
+msgstr "Παραστάσεις: ημέρες και ώρες εβδομάδας"

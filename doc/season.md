@@ -1,36 +1,46 @@
-# Season switch
+# Seasons
 
-The site has two seasons, and the home page reorders itself around the one that is active. On Automatic, the switch happens by itself on 1 May and 1 October.
+The site has two seasons, and the home page reorders itself around the one that's running. The administrator sets the dates of each season once a year. The two seasons may overlap (late May, September), and during the overlap the home page shows both.
 
-| Season | Months (Automatic) | Leads on the home page |
+| Season | Set in the Customizer | Leads on the home page |
 | --- | --- | --- |
-| School season (`winter`) | October to April | Classes and workshops |
-| Summer season (`summer`) | May to September | Performances (and tourism) |
+| School season (`winter`) | School season: first day / last day | Workshops, seminars, lectures |
+| Performance season (`summer`) | Performance season: first day / last day | Performances, summer lessons |
+
+Without dates, the month decides: school from October to April, performances from May to September.
+
+## Setting the dates each year
+
+**Appearance → Customize → Dora Stratou → Appearance and season**:
+
+1. **School season: first day / last day**, for example 2026-10-02 to 2027-05-31. The day may shift a little each year (24 September or 1 October).
+2. **Performance season: first day / last day**, for example 2027-05-28 to 2027-09-19.
+3. Leave **Home page season** on **Automatic**.
+
+In **Name, groups, contact** set the **Performances: weekly nights and times** line (Thu–Fri 21:30 · Sat–Sun 20:30) and the **School: academic year** (2026–2027).
+
+The rotating performance programme ("10/6–20/6: dances from Crete, Pontos and Epirus") isn't a setting. Each run is a Programme entry of kind Performance with a start and an end date. A change or cancellation of one night is a Programme entry with that single date and the status Changed or Cancelled.
 
 ## What changes with the season
 
-1. **Hero**: texts and background photo come from "Home hero: school season" or "Home hero: summer" in the Customizer.
-2. **Hero buttons**: "Dance lessons" and "Dance performances" swap order. The first one is the solid dark red button, the second is outlined.
-3. **Don't miss** (three cards): filled first with featured entries of the season's kinds, then other featured entries, then the next entries of the season's kinds.
-4. A `season-winter` or `season-summer` class on the page body, for styling.
+1. **Hero**: the texts and photo of the season that leads. During the overlap, the season that started most recently leads.
+2. **Hero buttons**: "Dance lessons" and "Dance performances" in the order of the season. The first is the solid dark red button.
+3. **Don't miss**: filled with the kinds of the running seasons (both during the overlap).
+4. The body gets the classes `season-winter` or `season-summer`, plus `season-both` during the overlap.
 
-"Now at the theatre", News and Stories do not change with the season.
+## Forcing a season
 
-## How to set it
-
-There are two controls for the same setting; changing one changes the other.
-
-- **Admin bar → Season: …** (visible when logged in, on the site and in the dashboard). It shows the current state, e.g. "Season: Automatic (school)". Pick Automatic, School season or Summer season; the page reloads with the new setting, applied to all visitors.
-- **Appearance → Customize → Dora Stratou → Appearance and season → Home page season**: the same three choices, with live preview before Publish.
-
-Forcing a season is for the weeks around a change, e.g. starting summer early when the programme is announced in April. Remember to set it back to Automatic, otherwise it stays forced.
+**Admin bar → Season** or **Home page season** in the Customizer: Automatic, School season, Summer season or Both. Use this only for exceptions, and set it back to Automatic afterwards.
 
 ## Previewing without changing the site
 
-Add `?ds_season=summer` or `?ds_season=winter` to any URL while logged in as an administrator. Only you see it; visitors keep the real season.
+Add `?ds_season=summer`, `?ds_season=winter` or `?ds_season=both` to any address while logged in as an administrator. Only you see the result.
+
+## For the assistant and other tools
+
+`GET /wp-json/ds/v1/season` returns the running seasons, the leading one, the mode, the four dates, the weekly performance nights and the academic year.
 
 ## Rules
 
-- The month is read in the site timezone. Settings → General → Timezone must be **Europe/Athens**.
-- Only users who can edit theme options (administrators) see and use the switch.
-- Priority, highest first: preview link, forced season, month.
+- Dates are read in the site timezone. Settings → General → Timezone must be **Europe/Athens**.
+- Priority, highest first: preview link, forced season, dates, month.
