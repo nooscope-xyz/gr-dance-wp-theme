@@ -44,6 +44,12 @@ function ds_mod_defaults_el(): array {
 		'ds_venue_title'        => 'Θέατρο και σχολή',
 		'ds_academic_year'      => '2026–2027',
 		'ds_show_nights'        => 'Πέμπτη – Παρασκευή 21:30 · Σάββατο – Κυριακή 20:30',
+		'ds_show_prices'        => '20 € · 10 € παιδιά · 15 € πρακτορεία',
+		'ds_show_duration'      => 'Διάρκεια περίπου 90 λεπτά',
+		'ds_hours_theatre_summer' => '',
+		'ds_hours_theatre_winter' => '',
+		'ds_hours_office_summer'  => '',
+		'ds_hours_office_winter'  => '',
 		'ds_venue_address'      => "Αρακύνθου [ΑΡ.], Λόφος Φιλοπάππου\n117 41 Αθήνα",
 		'ds_office_title'       => 'Γραφεία · Σωματείο',
 		'ds_office_address'     => "Σχολείου 8, Πλάκα\n105 58 Αθήνα\n[ΤΗΛΕΦΩΝΟ] · [EMAIL]",
@@ -99,6 +105,12 @@ function ds_mod_defaults_en(): array {
 		'ds_venue_title'          => 'Theatre and school',
 		'ds_academic_year'        => '2026–2027',
 		'ds_show_nights'          => 'Thursday – Friday 21:30 · Saturday – Sunday 20:30',
+		'ds_show_prices'          => '€20 · €10 children · €15 agencies',
+		'ds_show_duration'        => 'About 90 minutes',
+		'ds_hours_theatre_summer' => '',
+		'ds_hours_theatre_winter' => '',
+		'ds_hours_office_summer'  => '',
+		'ds_hours_office_winter'  => '',
 		'ds_venue_address'        => "Arakynthou [NO.], Philopappou Hill\n117 41 Athens",
 		'ds_office_title'         => 'Offices · Association',
 		'ds_office_address'       => "Scholiou 8, Plaka\n105 58 Athens\n[PHONE] · [EMAIL]",
@@ -458,11 +470,59 @@ add_action(
 			'ds_map_directions'  => __( 'Map: directions link text', 'dora-stratou' ),
 			'ds_newsletter_text' => __( 'Newsletter text', 'dora-stratou' ),
 			'ds_academic_year'   => __( 'School: academic year (timetable heading)', 'dora-stratou' ),
-			'ds_show_nights'     => __( 'Performances: weekly nights and times', 'dora-stratou' ),
 		);
 		foreach ( $shared as $key => $label ) {
 			$type = str_ends_with( $key, '_url' ) ? 'url' : ( str_contains( $key, 'address' ) ? 'textarea' : 'text' );
 			ds_customizer_text( $c, $key, $label, 'ds_texts', $type );
+		}
+
+		/* Summer shows: the weekly show nights for the performance season. */
+		$c->add_section(
+			'ds_shows',
+			array(
+				'title'       => __( 'Summer shows', 'dora-stratou' ),
+				'description' => __( 'Start time for each weekday with a show, e.g. 21:30. Leave empty for no show. The nights apply from the first to the last day of the performance season (Appearance and season). Programmes are Programme entries of kind Performance with a start and end date; a change or cancellation for one night is a Programme entry with "Applies to the show night" ticked.', 'dora-stratou' ),
+				'panel'       => 'ds_panel',
+			)
+		);
+		foreach ( ds_weekdays() as $ds_day => $ds_name ) {
+			$c->add_setting(
+				'ds_show_time_' . $ds_day,
+				array(
+					'default'           => ds_show_time_defaults()[ $ds_day ],
+					'sanitize_callback' => static fn( $v ) => preg_match( '/^([01]?\d|2[0-3])[:.][0-5]\d$/', trim( (string) $v ) ) ? str_replace( '.', ':', trim( (string) $v ) ) : '',
+				)
+			);
+			$c->add_control(
+				'ds_show_time_' . $ds_day,
+				array(
+					'label'       => $ds_name,
+					'section'     => 'ds_shows',
+					'type'        => 'text',
+					'input_attrs' => array( 'placeholder' => '—' ),
+				)
+			);
+		}
+		ds_customizer_text( $c, 'ds_show_nights', __( 'Nights and times, as text (home page)', 'dora-stratou' ), 'ds_shows' );
+		ds_customizer_text( $c, 'ds_show_prices', __( 'Ticket prices', 'dora-stratou' ), 'ds_shows' );
+		ds_customizer_text( $c, 'ds_show_duration', __( 'Duration', 'dora-stratou' ), 'ds_shows' );
+
+		/* Opening hours: site info, shown in the footer and with [ds_opening_hours]. */
+		$c->add_section(
+			'ds_hours',
+			array(
+				'title'       => __( 'Opening hours', 'dora-stratou' ),
+				'description' => __( 'One line per row, e.g. "Mon–Fri 10:00–14:00". The site shows the summer hours during the performance season and the other hours the rest of the year. Empty = not shown. One-off closures go in the Programme as special events.', 'dora-stratou' ),
+				'panel'       => 'ds_panel',
+			)
+		);
+		foreach ( array(
+			'ds_hours_theatre_summer' => __( 'Theatre and box office: performance season', 'dora-stratou' ),
+			'ds_hours_theatre_winter' => __( 'Theatre and school: rest of the year', 'dora-stratou' ),
+			'ds_hours_office_summer'  => __( 'Offices: performance season', 'dora-stratou' ),
+			'ds_hours_office_winter'  => __( 'Offices: rest of the year', 'dora-stratou' ),
+		) as $ds_key => $ds_label ) {
+			ds_customizer_text( $c, $ds_key, $ds_label, 'ds_hours', 'textarea' );
 		}
 	}
 );

@@ -87,6 +87,10 @@ function ds_core_event_fields(): array {
 			),
 			'default' => 'active',
 		),
+		'ds_show_night'  => array(
+			'label' => __( 'Applies to the show night on its start date (change or cancellation of that night)', 'dora-stratou' ),
+			'type'  => 'bool',
+		),
 		'ds_featured'    => array(
 			'label' => __( 'Feature on the home page ("Don\'t miss")', 'dora-stratou' ),
 			'type'  => 'bool',

@@ -1142,3 +1142,74 @@ msgstr "Χωρίς χάρτη"
 
 msgid "Shows a map with this place's pin and directions at the end of the page."
 msgstr "Δείχνει χάρτη με την καρφίτσα του χώρου και οδηγίες στο τέλος της σελίδας."
+
+# v0.10: summer shows, opening hours
+
+msgid "From %s"
+msgstr "Από %s"
+
+msgid "Summer performances · %s"
+msgstr "Θερινές παραστάσεις · %s"
+
+msgid "Tonight"
+msgstr "Απόψε"
+
+msgid "No performance tonight"
+msgstr "Δεν υπάρχει παράσταση απόψε"
+
+msgid "Next performance · %s"
+msgstr "Επόμενη παράσταση · %s"
+
+msgid "Programme to be announced"
+msgstr "Το πρόγραμμα θα ανακοινωθεί"
+
+msgid "until %s"
+msgstr "έως %s"
+
+msgid "Changes"
+msgstr "Αλλαγές"
+
+msgid "Dates"
+msgstr "Ημερομηνίες"
+
+msgid "Now"
+msgstr "Τώρα"
+
+msgid "Changes: %d"
+msgstr "Αλλαγές: %d"
+
+msgid "Summer shows"
+msgstr "Θερινές παραστάσεις"
+
+msgid "Start time for each weekday with a show, e.g. 21:30. Leave empty for no show. The nights apply from the first to the last day of the performance season (Appearance and season). Programmes are Programme entries of kind Performance with a start and end date; a change or cancellation for one night is a Programme entry with \"Applies to the show night\" ticked."
+msgstr "Ώρα έναρξης για κάθε ημέρα με παράσταση, π.χ. 21:30. Κενό = χωρίς παράσταση. Οι ημέρες ισχύουν από την πρώτη έως την τελευταία ημέρα της περιόδου παραστάσεων (Εμφάνιση και περίοδος). Τα προγράμματα είναι καταχωρίσεις Προγράμματος είδους Παράσταση με ημερομηνία έναρξης και λήξης· μια αλλαγή ή ακύρωση μίας βραδιάς είναι καταχωρίσεις Προγράμματος με επιλεγμένο το \"Αφορά τη βραδιά παράστασης\"."
+
+msgid "Nights and times, as text (home page)"
+msgstr "Ημέρες και ώρες, ως κείμενο (αρχική σελίδα)"
+
+msgid "Ticket prices"
+msgstr "Τιμές εισιτηρίων"
+
+msgid "Duration"
+msgstr "Διάρκεια"
+
+msgid "Opening hours"
+msgstr "Ωράριο λειτουργίας"
+
+msgid "One line per row, e.g. \"Mon–Fri 10:00–14:00\". The site shows the summer hours during the performance season and the other hours the rest of the year. Empty = not shown. One-off closures go in the Programme as special events."
+msgstr "Μία γραμμή ανά σειρά, π.χ. \"Δευ–Παρ 10:00–14:00\". Ο ιστότοπος δείχνει το θερινό ωράριο κατά την περίοδο παραστάσεων και το άλλο τον υπόλοιπο χρόνο. Κενό = δεν εμφανίζεται. Έκτακτο κλείσιμο καταχωρίζεται στο Πρόγραμμα ως ειδική εκδήλωση."
+
+msgid "Theatre and box office: performance season"
+msgstr "Θέατρο και ταμείο: περίοδος παραστάσεων"
+
+msgid "Theatre and school: rest of the year"
+msgstr "Θέατρο και σχολή: υπόλοιπος χρόνος"
+
+msgid "Offices: performance season"
+msgstr "Γραφεία: περίοδος παραστάσεων"
+
+msgid "Offices: rest of the year"
+msgstr "Γραφεία: υπόλοιπος χρόνος"
+
+msgid "Applies to the show night on its start date (change or cancellation of that night)"
+msgstr "Αφορά τη βραδιά παράστασης της ημερομηνίας έναρξης (αλλαγή ή ακύρωση εκείνης της βραδιάς)"
