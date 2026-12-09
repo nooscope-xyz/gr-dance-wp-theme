@@ -1,0 +1,12 @@
+# Dashboard guide
+
+How the Dora Stratou theme looks from the WordPress dashboard: what each content type is for, how the season switch works, and what the theme adds to the Customizer. Written for theatre staff and editors. State: theme v0.4.x (`main` after PR #13), 2026-12-09.
+
+1. [Overview](overview.md): what the theme adds and where it lives in the dashboard
+2. [Content types](content-types.md): Programme, Kinds, Stories, News, Pages
+3. [Season switch](season.md): school season and summer season
+4. [Theme settings](customizer.md): Customizer panel, menus, home page order
+5. [Languages](languages.md): Polylang, translations, synced fields
+6. [Quick reference](quick-reference.md): common tasks and known limits
+
+Developer setup is in the repository [README](../README.md).

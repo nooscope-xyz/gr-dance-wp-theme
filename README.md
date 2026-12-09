@@ -14,6 +14,8 @@ The theme also registers the content types (`inc/content/`). If the theme is eve
 
 `tools/` holds `demo-content.php` (local review only) and `make-mo.py` (compile .po → .mo). It is left out of `git archive` exports.
 
+Dashboard guide for staff and editors: [doc/](doc/README.md). The `doc/` folder is left out of `git archive` exports.
+
 ## Requirements
 WordPress 6.4+, PHP 8.1+. Polylang (free) for languages: Greek default, English second; French and CJK ready.
 
