@@ -8,7 +8,7 @@ Design system, dark/light, seasonal landing with CTAs, Theatre / Association car
 
 ## Phase 2: Content model (next)
 1. Class fields on Programme (level, age, weekly slots, teacher, term, fee note).
-2. People CPT (board, teachers, dancers, staff), linked from classes.
+2. People CPT (done for the Association: founder, president, groups); still to link teachers to classes.
 3. Documents CPT for the Association (statute, reports, transparency).
 4. Confirm with the client: classes as Programme kind or own type; tourism as type or pages.
 

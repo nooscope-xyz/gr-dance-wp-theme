@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$old = get_posts( array( 'post_type' => array( 'ds_event', 'ds_story', 'post', 'page' ), 'meta_key' => '_ds_demo', 'numberposts' => -1, 'post_status' => 'any' ) );
+$old = get_posts( array( 'post_type' => array( 'ds_event', 'ds_story', 'ds_person', 'post', 'page' ), 'meta_key' => '_ds_demo', 'numberposts' => -1, 'post_status' => 'any' ) );
 foreach ( $old as $p ) {
 	wp_delete_post( $p->ID, true );
 }
@@ -91,9 +91,73 @@ set_theme_mod( 'ds_groups_url', get_permalink( $ids['Γραφεία ταξιδι
 
 // The two chapters.
 $theatre = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Το Θέατρο', 'post_content' => '<p>Παραστάσεις και σχολή.</p>', 'meta_input' => array( '_ds_demo' => 1 ) ) );
-$inst    = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Το Σωματείο', 'post_content' => '<p>Διοίκηση, ιστορία, έγγραφα.</p>', 'meta_input' => array( '_ds_demo' => 1 ) ) );
+$inst    = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Το Σωματείο', 'post_excerpt' => 'Όσοι κράτησαν ζωντανό τον ελληνικό χορό από το 1953: η ιδρύτρια, ο πρόεδρος, η διοίκηση και οι στενοί συνεργάτες.', 'post_content' => '', 'page_template' => 'page-templates/people.php', 'meta_input' => array( '_ds_demo' => 1 ) ) );
 set_theme_mod( 'ds_ch_theatre_page', $theatre );
 set_theme_mod( 'ds_ch_inst_page', $inst );
+
+// People: groups in Greek, two featured people, the two grids (names from grdance.org).
+if ( function_exists( 'ds_people_seed_groups' ) ) {
+	ds_people_seed_groups();
+}
+foreach ( array(
+	'board'      => array( 'Διοίκηση', 'Τα στελέχη που διοικούν το Σωματείο.' ),
+	'associates' => array( 'Στενοί συνεργάτες', 'Δάσκαλοι, ερευνητές και συντονιστές των δράσεων του Σωματείου.' ),
+) as $slug => [ $name, $desc ] ) {
+	$t = get_term_by( 'slug', $slug, 'ds_group' );
+	if ( $t ) {
+		wp_update_term( $t->term_id, 'ds_group', array( 'name' => $name, 'description' => $desc ) );
+	}
+}
+$person = static function ( string $name, int $order, string $group, array $meta = array(), string $lead = '', string $bio = '' ) {
+	$id = wp_insert_post(
+		array(
+			'post_type'    => 'ds_person',
+			'post_status'  => 'publish',
+			'post_title'   => $name,
+			'post_excerpt' => $lead,
+			'post_content' => $bio,
+			'menu_order'   => $order,
+			'meta_input'   => array_merge( array( '_ds_demo' => 1 ), $meta ),
+		)
+	);
+	if ( $group ) {
+		wp_set_object_terms( $id, $group, 'ds_group' );
+	}
+};
+$person(
+	'Δώρα Στράτου',
+	1,
+	'',
+	array(
+		'ds_featured'      => true,
+		'ds_kicker'        => 'Η ιδρύτρια · 1903 – 1988',
+		'ds_facts'         => "1953 = Ίδρυση του συγκροτήματος\n1963 = Το θέατρο στον Φιλοπάππου\n21 = Χώρες περιοδειών\n1983 = Αποσύρεται από τη διεύθυνση",
+		'ds_photo_caption' => '[Φωτογραφία αρχείου · έτος]',
+		'ds_more_url'      => '#',
+	),
+	'Ίδρυσε το 1953 τους «Ελληνικούς Χορούς – Δώρα Στράτου» και τους οδήγησε για τριάντα χρόνια, από τα χωριά της Ελλάδας στις σκηνές 21 χωρών.',
+	'<p>Γεννήθηκε στην Αθήνα. Άφησε τρία βιβλία, πενήντα δίσκους και ένα θέατρο στον Λόφο Φιλοπάππου που χορεύει ακόμη κάθε καλοκαίρι.</p>'
+);
+$person(
+	'Άλκης Ράφτης',
+	2,
+	'board',
+	array(
+		'ds_featured'      => true,
+		'ds_role'          => 'Πρόεδρος',
+		'ds_kicker'        => 'Ο πρόεδρος · από το 1987',
+		'ds_facts'         => "1987 = Πρόεδρος του Θεάτρου\n20+ = Βιβλία\n100+ = Άρθρα\n6 = Γλώσσες",
+		'ds_photo_caption' => '[Φωτογραφία · έτος]',
+	),
+	'Πρόεδρος του Θεάτρου «Δώρα Στράτου» από το 1987, ερευνητής και δάσκαλος του χορού.',
+	'<p>Δίδαξε στα πανεπιστήμια της Πάτρας και του Παρισιού και προεδρεύει του Διεθνούς Συμβουλίου Χορού (CID). Έχει γράψει πάνω από 20 βιβλία και 100 άρθρα.</p>'
+);
+foreach ( array( 'Αγγελική Χριστοφιλοπούλου', 'Στέργιος Θεοχαρίδης', 'Αδαμαντία Αγγελή', 'Μαρίνα Χριστοφάκη', 'Σταμάτης Θεοχαρίδης', 'Εύα Ροδίτου', 'Μίνως Κοροβέσης', 'Αθανάσιος Καλαντζής' ) as $i => $name ) {
+	$person( $name, 10 + $i, 'board' );
+}
+foreach ( array( array( 'Μαρία Κρητσιώτη', 'Διαλέξεις' ), array( 'Δήμητρα Παπουτσοπούλου', 'Κέντημα' ), array( 'Άννα Λάζου', 'Αρχαία όρχηση' ), array( 'Λαμπρινή Ράικου', '' ), array( 'Αναστασία Αναστασοπούλου', '' ), array( 'Κατερίνα Σταύρου', '' ) ) as $i => [ $name, $role ] ) {
+	$person( $name, 30 + $i, 'associates', $role ? array( 'ds_role' => $role ) : array() );
+}
 
 flush_rewrite_rules();
 echo "Demo content created.\n";

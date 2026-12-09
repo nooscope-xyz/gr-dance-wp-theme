@@ -1,6 +1,6 @@
 <?php
 /**
- * Post meta for programme entries and stories, plus a plain meta box.
+ * Post meta for programme entries, stories and people, plus a plain meta box.
  *
  * Every field is registered with show_in_rest so the secretariat assistant
  * (planned as a separate Nooscope module) can read and write it over REST.
@@ -11,7 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Field definitions. type: date | time | text | url | select | bool.
+ * Field definitions. type: date | time | text | textarea | url | select | bool.
  */
 function ds_core_event_fields(): array {
 	return array(
@@ -98,17 +98,24 @@ function ds_core_sanitize_field( $value, array $field ) {
 			return array_key_exists( (string) $value, $field['choices'] ) ? (string) $value : ( $field['default'] ?? '' );
 		case 'bool':
 			return (bool) $value;
+		case 'textarea':
+			return sanitize_textarea_field( (string) $value );
 		default:
 			return sanitize_text_field( (string) $value );
 	}
 }
 
-function ds_core_register_meta(): void {
-	$sets = array(
-		'ds_event' => ds_core_event_fields(),
-		'ds_story' => ds_core_story_fields(),
+/** Every post type with fields, and its field definitions. */
+function ds_core_field_sets(): array {
+	return array(
+		'ds_event'  => ds_core_event_fields(),
+		'ds_story'  => ds_core_story_fields(),
+		'ds_person' => ds_core_person_fields(),
 	);
-	foreach ( $sets as $post_type => $fields ) {
+}
+
+function ds_core_register_meta(): void {
+	foreach ( ds_core_field_sets() as $post_type => $fields ) {
 		foreach ( $fields as $key => $field ) {
 			register_post_meta(
 				$post_type,
@@ -136,6 +143,7 @@ add_action(
 	static function () {
 		add_meta_box( 'ds_event_details', __( 'Programme details', 'dora-stratou' ), 'ds_core_render_box', 'ds_event', 'normal', 'high', array( 'fields' => ds_core_event_fields() ) );
 		add_meta_box( 'ds_story_details', __( 'Story details', 'dora-stratou' ), 'ds_core_render_box', 'ds_story', 'side', 'default', array( 'fields' => ds_core_story_fields() ) );
+		add_meta_box( 'ds_person_details', __( 'Person details', 'dora-stratou' ), 'ds_core_render_box', 'ds_person', 'normal', 'high', array( 'fields' => ds_core_person_fields() ) );
 	}
 );
 
@@ -163,6 +171,8 @@ function ds_core_render_box( WP_Post $post, array $box ): void {
 					printf( '<option value="%s" %s>%s</option>', esc_attr( $k ), selected( $value, $k, false ), esc_html( $label ) );
 				}
 				echo '</select>';
+			} elseif ( 'textarea' === $field['type'] ) {
+				printf( '<textarea class="widefat" rows="5" id="%1$s" name="%2$s">%3$s</textarea>', esc_attr( $id ), esc_attr( $key ), esc_textarea( (string) $value ) );
 			} else {
 				$type = array(
 					'date' => 'date',
@@ -188,7 +198,7 @@ add_action(
 		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
-		$fields = 'ds_event' === $post->post_type ? ds_core_event_fields() : ( 'ds_story' === $post->post_type ? ds_core_story_fields() : array() );
+		$fields = ds_core_field_sets()[ $post->post_type ] ?? array();
 		foreach ( $fields as $key => $field ) {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per field type.
 			$raw = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : ( 'bool' === $field['type'] ? false : '' );

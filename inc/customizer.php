@@ -203,6 +203,27 @@ add_action(
 				),
 			)
 		);
+		$c->add_setting(
+			'ds_people_frame',
+			array(
+				'default'           => 'round',
+				'sanitize_callback' => static fn( $v ) => in_array( $v, array( 'round', 'arch', 'square' ), true ) ? $v : 'round',
+			)
+		);
+		$c->add_control(
+			'ds_people_frame',
+			array(
+				'label'       => __( 'People: photo frame', 'dora-stratou' ),
+				'description' => __( 'Shape of the photos on the People page.', 'dora-stratou' ),
+				'section'     => 'ds_look',
+				'type'        => 'radio',
+				'choices'     => array(
+					'round'  => __( 'Round', 'dora-stratou' ),
+					'arch'   => __( 'Arch', 'dora-stratou' ),
+					'square' => __( 'Square', 'dora-stratou' ),
+				),
+			)
+		);
 
 		/* Hero, one section per season. */
 		foreach ( array(
