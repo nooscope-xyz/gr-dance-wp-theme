@@ -643,3 +643,15 @@ msgstr "Στρογγυλό"
 
 msgid "Square"
 msgstr "Τετράγωνο"
+
+msgid "Search and sharing"
+msgstr "Αναζήτηση και κοινοποίηση"
+
+msgid "Description"
+msgstr "Περιγραφή"
+
+msgid "Shown by search engines and when the page is shared. About 150 characters. Empty uses the excerpt."
+msgstr "Εμφανίζεται στις μηχανές αναζήτησης και όταν η σελίδα κοινοποιείται. Περίπου 150 χαρακτήρες. Αν μείνει κενό, χρησιμοποιείται το απόσπασμα."
+
+msgid "Hide from search engines"
+msgstr "Απόκρυψη από τις μηχανές αναζήτησης"

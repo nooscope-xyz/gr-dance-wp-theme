@@ -26,6 +26,7 @@ require DS_THEME_DIR . '/inc/content/polylang.php';
 require DS_THEME_DIR . '/inc/setup.php';
 require DS_THEME_DIR . '/inc/i18n.php';
 require DS_THEME_DIR . '/inc/season.php';
+require DS_THEME_DIR . '/inc/seo.php';
 require DS_THEME_DIR . '/inc/customizer.php';
 require DS_THEME_DIR . '/inc/assets.php';
 require DS_THEME_DIR . '/inc/template-tags.php';
