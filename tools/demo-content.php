@@ -77,7 +77,7 @@ foreach ( $news as $i => $title ) {
 	}
 }
 
-$pages = array( 'Σχολή', 'Εργαστήρια', 'Επίσκεψη', 'Το θέατρο', 'Γραφεία ταξιδιών' );
+$pages = array( 'Εργαστήρια', 'Επίσκεψη', 'Γραφεία ταξιδιών' );
 $ids   = array();
 foreach ( $pages as $i => $title ) {
 	$ids[ $title ] = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'menu_order' => $i, 'post_content' => '<p>Κείμενο σελίδας.</p>', 'meta_input' => array( '_ds_demo' => 1 ) ) );
@@ -89,10 +89,12 @@ update_option( 'page_on_front', $home );
 update_option( 'page_for_posts', $blog );
 set_theme_mod( 'ds_groups_url', get_permalink( $ids['Γραφεία ταξιδιών'] ) );
 
-// The two chapters.
-$theatre = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Το Θέατρο', 'post_content' => '<p>Παραστάσεις και σχολή.</p>', 'meta_input' => array( '_ds_demo' => 1 ) ) );
-$inst    = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Το Σωματείο', 'post_excerpt' => 'Όσοι κράτησαν ζωντανό τον ελληνικό χορό από το 1953: η ιδρύτρια, ο πρόεδρος, η διοίκηση και οι στενοί συνεργάτες.', 'post_content' => '', 'page_template' => 'page-templates/people.php', 'meta_input' => array( '_ds_demo' => 1 ) ) );
+// The three chapters: Theatre, School, Association, each with its own map pin.
+$theatre = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Το Θέατρο', 'menu_order' => -3, 'post_content' => '<p>Παραστάσεις στο κηποθέατρο του Φιλοπάππου.</p>', 'meta_input' => array( '_ds_demo' => 1, 'ds_map_place' => 'theatre' ) ) );
+$school  = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Η Σχολή', 'menu_order' => -2, 'post_content' => '<p>Μαθήματα ελληνικών χορών για ενήλικες και παιδιά.</p>', 'meta_input' => array( '_ds_demo' => 1, 'ds_map_place' => 'school' ) ) );
+$inst    = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Το Σωματείο', 'menu_order' => -1, 'post_excerpt' => 'Όσοι κράτησαν ζωντανό τον ελληνικό χορό από το 1953: η ιδρύτρια, ο πρόεδρος, η διοίκηση και οι στενοί συνεργάτες.', 'post_content' => '', 'page_template' => 'page-templates/people.php', 'meta_input' => array( '_ds_demo' => 1, 'ds_map_place' => 'association' ) ) );
 set_theme_mod( 'ds_ch_theatre_page', $theatre );
+set_theme_mod( 'ds_ch_school_page', $school );
 set_theme_mod( 'ds_ch_inst_page', $inst );
 
 // People: groups in Greek, two featured people, the two grids (names from grdance.org).

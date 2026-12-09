@@ -120,6 +120,7 @@ while ( have_posts() ) :
 	<?php if ( trim( get_the_content() ) ) : ?>
 		<div class="wrap sec rule-top"><div class="prose"><?php the_content(); ?></div></div>
 	<?php endif; ?>
+	<?php ds_page_map(); ?>
 </main>
 	<?php
 endwhile;

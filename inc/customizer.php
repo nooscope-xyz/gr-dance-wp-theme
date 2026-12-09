@@ -51,10 +51,14 @@ function ds_mod_defaults_el(): array {
 		'ds_map_directions'     => 'Οδηγίες',
 		'ds_newsletter_text'    => 'Πρόγραμμα, εγγραφές και νέα από το θέατρο, μία φορά τον μήνα.',
 		// Chapters (home cards).
-		'ds_ch_theatre_kicker'  => 'Παραστάσεις · Σχολή',
+		'ds_ch_theatre_kicker'  => 'Παραστάσεις · Φιλοπάππου',
 		'ds_ch_theatre_title'   => 'Το Θέατρο',
-		'ds_ch_theatre_text'    => 'Οι παραστάσεις στον Φιλοπάππου και τα μαθήματα παραδοσιακού χορού.',
+		'ds_ch_theatre_text'    => 'Οι παραστάσεις στο κηποθέατρο του Φιλοπάππου, απέναντι από την Ακρόπολη.',
 		'ds_ch_theatre_cta'     => 'Ανακαλύψτε',
+		'ds_ch_school_kicker'   => 'Μαθήματα · Σχολή χορού',
+		'ds_ch_school_title'    => 'Η Σχολή',
+		'ds_ch_school_text'     => 'Μαθήματα ελληνικών χορών για ενήλικες και παιδιά, σε όλα τα επίπεδα.',
+		'ds_ch_school_cta'      => 'Ανακαλύψτε',
 		'ds_ch_inst_kicker'     => 'Σωματείο · από το 1953',
 		'ds_ch_inst_title'      => 'Το Σωματείο',
 		'ds_ch_inst_text'       => 'Η διοίκηση, η ιστορία, οι συλλογές και τα έγγραφα του φορέα.',
@@ -62,6 +66,7 @@ function ds_mod_defaults_el(): array {
 		// Hero buttons (order follows the season).
 		'ds_cta_lessons_title'  => 'Μαθήματα χορού',
 		'ds_ch_theatre_url'     => '',
+		'ds_ch_school_url'      => '',
 		'ds_ch_inst_url'        => '',
 		'ds_cta_lessons_url'    => '',
 		'ds_cta_shows_title'    => 'Παραστάσεις χορού',
@@ -101,10 +106,14 @@ function ds_mod_defaults_en(): array {
 		'ds_map_directions'       => 'Directions',
 		'ds_newsletter_text'      => 'Programme, registrations and news from the theatre, once a month.',
 		// Chapters (home cards).
-		'ds_ch_theatre_kicker'    => 'Performances · School',
+		'ds_ch_theatre_kicker'    => 'Performances · Philopappou',
 		'ds_ch_theatre_title'     => 'The Theatre',
-		'ds_ch_theatre_text'      => 'Performances on Philopappou Hill and classes in traditional dance.',
+		'ds_ch_theatre_text'      => 'Performances in the garden theatre on Philopappou Hill, facing the Acropolis.',
 		'ds_ch_theatre_cta'       => 'Discover',
+		'ds_ch_school_kicker'     => 'Classes · Dance school',
+		'ds_ch_school_title'      => 'The School',
+		'ds_ch_school_text'       => 'Greek dance classes for adults and children, at every level.',
+		'ds_ch_school_cta'        => 'Discover',
 		'ds_ch_inst_kicker'       => 'Association · since 1953',
 		'ds_ch_inst_title'        => 'The Association',
 		'ds_ch_inst_text'         => 'Governance, history, collections and the association\'s documents.',
@@ -112,6 +121,7 @@ function ds_mod_defaults_en(): array {
 		// Hero buttons (order follows the season).
 		'ds_cta_lessons_title'    => 'Dance lessons',
 		'ds_ch_theatre_url'       => '',
+		'ds_ch_school_url'        => '',
 		'ds_ch_inst_url'          => '',
 		'ds_cta_lessons_url'      => '',
 		'ds_cta_shows_title'      => 'Dance performances',
@@ -289,17 +299,18 @@ add_action(
 			}
 		}
 
-		/* Home: the two chapters, Theatre and Association. */
+		/* Home: the three chapters, Theatre, School and Association. */
 		$c->add_section(
 			'ds_chapters',
 			array(
-				'title'       => __( 'Home: Theatre and Association cards', 'dora-stratou' ),
-				'description' => __( 'Two large cards under the hero, leading to the two main chapters of the site. Each card links to the chosen page; without one, to the link below; without either, to a published page with the same title as the card.', 'dora-stratou' ),
+				'title'       => __( 'Home: Theatre, School and Association cards', 'dora-stratou' ),
+				'description' => __( 'Three large cards under the hero, leading to the three main parts of the site. Each card links to the chosen page; without one, to the link below; without either, to a published page with the same title as the card.', 'dora-stratou' ),
 				'panel'       => 'ds_panel',
 			)
 		);
 		foreach ( array(
 			'theatre' => __( 'Theatre', 'dora-stratou' ),
+			'school'  => __( 'School', 'dora-stratou' ),
 			'inst'    => __( 'Association', 'dora-stratou' ),
 		) as $ch => $name ) {
 			$k = 'ds_ch_' . $ch . '_';
@@ -358,12 +369,12 @@ add_action(
 			ds_customizer_text( $c, 'ds_cta_' . $cta . '_url', sprintf( __( '%1$s: %2$s', 'dora-stratou' ), $name, __( 'button link', 'dora-stratou' ) ), 'ds_ctas', 'url' );
 		}
 
-		/* Home: map with the two locations. */
+		/* Map: the theatre and school venue, and the offices. */
 		$c->add_section(
 			'ds_map',
 			array(
-				'title'       => __( 'Home: map', 'dora-stratou' ),
-				'description' => __( 'Two pins: the theatre and school, and the offices. Names and addresses come from the footer fields. Coordinates: right-click the spot in Google Maps and copy the numbers. The defaults are approximate.', 'dora-stratou' ),
+				'title'       => __( 'Map', 'dora-stratou' ),
+				'description' => __( 'The home page shows all places: the Theatre and the School share one pin at the venue, the Association has its own at the offices. A page shows one place when chosen in its Map box. Names and addresses come from the footer fields. Coordinates: right-click the spot in Google Maps and copy the numbers. The defaults are approximate.', 'dora-stratou' ),
 				'panel'       => 'ds_panel',
 			)
 		);
@@ -410,8 +421,8 @@ add_action(
 				$key,
 				array(
 					'label'   => array(
-						'ds_map_venue_lat'  => __( 'Theatre: latitude', 'dora-stratou' ),
-						'ds_map_venue_lng'  => __( 'Theatre: longitude', 'dora-stratou' ),
+						'ds_map_venue_lat'  => __( 'Theatre and school: latitude', 'dora-stratou' ),
+						'ds_map_venue_lng'  => __( 'Theatre and school: longitude', 'dora-stratou' ),
 						'ds_map_office_lat' => __( 'Offices: latitude', 'dora-stratou' ),
 						'ds_map_office_lng' => __( 'Offices: longitude', 'dora-stratou' ),
 					)[ $key ],

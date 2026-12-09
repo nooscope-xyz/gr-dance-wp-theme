@@ -265,10 +265,10 @@ function ds_season_ctas(): array {
 }
 
 /**
- * Where a home chapter card leads ('theatre' or 'inst').
+ * Where a home chapter card leads ('theatre', 'school' or 'inst').
  * 1. The page chosen in the Customizer (its translation with Polylang).
  * 2. The link typed in the Customizer.
- * 3. A published page titled like the card ("Το Θέατρο", "Το Σωματείο"), in the current language.
+ * 3. A published page titled like the card ("Το Θέατρο", "Η Σχολή", "Το Σωματείο"), in the current language.
  * 4. For editors only: the Customizer section, so the card shows it still needs a page.
  *
  * @param string $ch Chapter key.

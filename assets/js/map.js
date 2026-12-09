@@ -1,11 +1,14 @@
 /**
- * "Find us" map: two square icon pins (theatre, offices) in the theme colour, CARTO tiles
- * that follow the dark / light theme. Leaflet is bundled with the theme.
+ * "Find us" maps: square icon pins in the theme colour (a place sharing a spot
+ * with another shows both icons in one pin), CARTO tiles that follow the dark /
+ * light theme. Leaflet is bundled with the theme. One or more maps per page.
  */
 (function () {
 	'use strict';
-	var el = document.getElementById('ds-map');
-	if (!el || !window.L) return;
+	if (!window.L) return;
+	document.querySelectorAll('.findus__map[data-pins]').forEach(setup);
+
+	function setup(el) {
 	var pins = [];
 	try { pins = JSON.parse(el.dataset.pins || '[]'); } catch (e) { return; }
 	if (!pins.length) return;
@@ -53,21 +56,29 @@
 
 	var bounds = [];
 	pins.forEach(function (p) {
-		var icon = L.divIcon({ className: 'pin', html: '<span>' + (p.icon || p.n) + '</span>', iconSize: [40, 40], iconAnchor: [20, 46], popupAnchor: [0, -46] });
+		var icons = p.icons && p.icons.length ? p.icons : [String(p.n)];
+		var w = 40 * icons.length;
+		var html = '<span>' + icons.map(function (i) { return '<i>' + i + '</i>'; }).join('') + '</span>';
+		var icon = L.divIcon({ className: 'pin', html: html, iconSize: [w, 40], iconAnchor: [w / 2, 46], popupAnchor: [0, -46] });
 		var m = L.marker([p.lat, p.lng], { icon: icon, title: p.title, alt: p.title }).addTo(map);
 		m.bindPopup(popup(p));
 		bounds.push([p.lat, p.lng]);
-		var item = document.querySelector('.findus__item[data-pin="' + p.n + '"]');
+		var item = el.parentNode.querySelector('.findus__item[data-pin="' + p.n + '"]');
 		if (item) {
 			item.addEventListener('mouseenter', function () { m.openPopup(); });
 			item.addEventListener('focusin', function () { m.openPopup(); });
 		}
 	});
-	map.fitBounds(bounds, { padding: [56, 56], maxZoom: 16 });
-	// One step wider than the tight fit, so both pins sit well inside the frame.
-	map.setZoom(map.getZoom() - 1, { animate: false });
+	if (bounds.length === 1) {
+		map.setView(bounds[0], 16);
+	} else {
+		map.fitBounds(bounds, { padding: [56, 56], maxZoom: 16 });
+		// One step wider than the tight fit, so every pin sits well inside the frame.
+		map.setZoom(map.getZoom() - 1, { animate: false });
+	}
 
 	// Swap tiles when the colour theme changes.
 	new MutationObserver(function () { tiles.setUrl(tileUrl()); })
 		.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+	}
 })();

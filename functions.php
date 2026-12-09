@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DS_THEME_VERSION', '0.9.1' );
+define( 'DS_THEME_VERSION', '0.10.0' );
 define( 'DS_THEME_DIR', get_template_directory() );
 define( 'DS_THEME_URI', get_template_directory_uri() );
 
@@ -34,6 +34,7 @@ require DS_THEME_DIR . '/inc/seo.php';
 require DS_THEME_DIR . '/inc/customizer.php';
 require DS_THEME_DIR . '/inc/assets.php';
 require DS_THEME_DIR . '/inc/template-tags.php';
+require DS_THEME_DIR . '/inc/places.php';
 
 /* On activation: create the default kinds and refresh permalinks. */
 add_action(

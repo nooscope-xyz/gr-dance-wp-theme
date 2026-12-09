@@ -1,8 +1,9 @@
 <?php
 /**
- * The two chapters of the site: the Theatre (artistic: performances, school)
- * and the Association (σωματείο, the non-profit body: governance, history, documents).
- * Two large photo cards; pages and photos are set in the Customizer.
+ * The three parts of the site: the Theatre (performances), the School (dance
+ * classes; same venue, different offer) and the Association (σωματείο, the
+ * non-profit body: people, history, documents).
+ * Three large photo cards; pages and photos are set in the Customizer.
  *
  * @package DoraStratou
  */
@@ -10,7 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $ds_chapters = array();
-foreach ( array( 'theatre', 'inst' ) as $ds_ch ) {
+foreach ( array( 'theatre', 'school', 'inst' ) as $ds_ch ) {
 	$ds_k      = 'ds_ch_' . $ds_ch . '_';
 	$ds_target = ds_chapter_target( $ds_ch );
 	$ds_page   = $ds_target['page'];
@@ -30,7 +31,7 @@ foreach ( array( 'theatre', 'inst' ) as $ds_ch ) {
 	);
 }
 ?>
-<section class="chapters" aria-label="<?php esc_attr_e( 'Theatre and Association', 'dora-stratou' ); ?>">
+<section class="chapters" aria-label="<?php esc_attr_e( 'Theatre, School and Association', 'dora-stratou' ); ?>">
 	<div class="wrap chapters__grid">
 		<?php foreach ( $ds_chapters as $ds_c ) : ?>
 			<?php $ds_tag = $ds_c['url'] ? 'a' : 'div'; ?>
