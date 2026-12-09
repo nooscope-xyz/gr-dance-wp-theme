@@ -617,3 +617,5 @@ h3.timetable__dayname, .prose h3.timetable__dayname { font-weight: 500; line-hei
 	.timetable__days { display: none; }
 }
 @media print { .timetable__grid { display: table; } .timetable__days { display: none; } }
+.entry-sessions { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.entry-sessions li { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); }

@@ -847,3 +847,9 @@ msgstr "Για ακύρωση μίας συνάντησης τακτικού μ�
 
 msgid "Cancelled on %s"
 msgstr "Ακυρώνεται %s"
+
+msgid "Fee"
+msgstr "Κόστος"
+
+msgid "How to take part"
+msgstr "Πώς να συμμετάσχετε"

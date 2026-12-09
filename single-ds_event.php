@@ -19,8 +19,15 @@ while ( have_posts() ) :
 			__( 'When', 'dora-stratou' )  => ds_event_date_range( $ds_id ),
 			__( 'Time', 'dora-stratou' )  => (string) get_post_meta( $ds_id, 'ds_time', true ),
 			__( 'Where', 'dora-stratou' ) => (string) get_post_meta( $ds_id, 'ds_venue', true ),
+			__( 'Fee', 'dora-stratou' )   => (string) get_post_meta( $ds_id, 'ds_fee', true ),
+			__( 'How to take part', 'dora-stratou' ) => (string) get_post_meta( $ds_id, 'ds_registration', true ),
 		)
 	);
+	// A past activity is a record of past work: no dates.
+	if ( 'past' === get_post_meta( $ds_id, 'ds_availability', true ) ) {
+		unset( $ds_facts[ __( 'When', 'dora-stratou' ) ], $ds_facts[ __( 'Time', 'dora-stratou' ) ] );
+	}
+	$ds_sessions = function_exists( 'ds_event_sessions' ) ? ds_event_sessions( $ds_id ) : array();
 	?>
 <main id="main">
 	<article class="wrap">
@@ -39,6 +46,13 @@ while ( have_posts() ) :
 					<div><dt class="lbl muted"><?php echo esc_html( $ds_k ); ?></dt><dd style="margin:0"><?php echo esc_html( $ds_v ); ?></dd></div>
 				<?php endforeach; ?>
 			</dl>
+		<?php endif; ?>
+		<?php if ( $ds_sessions && 'past' !== get_post_meta( $ds_id, 'ds_availability', true ) ) : ?>
+			<ul class="entry-sessions">
+				<?php foreach ( $ds_sessions as $ds_s ) : ?>
+					<li><span><?php echo esc_html( wp_date( 'l j F Y', strtotime( $ds_s['date'] ) ) ); ?></span> <span class="muted"><?php echo esc_html( trim( $ds_s['start'] . ( $ds_s['end'] ? '–' . $ds_s['end'] : '' ) ) ); ?></span></li>
+				<?php endforeach; ?>
+			</ul>
 		<?php endif; ?>
 		<?php if ( has_post_thumbnail() ) : ?>
 			<figure class="entry-media"><?php the_post_thumbnail( 'ds-hero' ); ?></figure>
