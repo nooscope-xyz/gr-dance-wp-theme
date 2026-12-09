@@ -207,7 +207,7 @@ add_action(
 			'ds_people_frame',
 			array(
 				'default'           => 'round',
-				'sanitize_callback' => static fn( $v ) => in_array( $v, array( 'round', 'arch', 'square' ), true ) ? $v : 'round',
+				'sanitize_callback' => static fn( $v ) => in_array( $v, array( 'round', 'square' ), true ) ? $v : 'round',
 			)
 		);
 		$c->add_control(
@@ -219,7 +219,6 @@ add_action(
 				'type'        => 'radio',
 				'choices'     => array(
 					'round'  => __( 'Round', 'dora-stratou' ),
-					'arch'   => __( 'Arch', 'dora-stratou' ),
 					'square' => __( 'Square', 'dora-stratou' ),
 				),
 			)

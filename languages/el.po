@@ -641,8 +641,5 @@ msgstr "Σχήμα των φωτογραφιών στη σελίδα Πρόσω�
 msgid "Round"
 msgstr "Στρογγυλό"
 
-msgid "Arch"
-msgstr "Αψίδα"
-
 msgid "Square"
 msgstr "Τετράγωνο"

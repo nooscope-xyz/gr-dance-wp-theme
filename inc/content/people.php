@@ -327,10 +327,10 @@ function ds_person_initials( string $name ): string {
 	return mb_strtoupper( $first . $last );
 }
 
-/** Photo frame from the Customizer: round, arch or square. */
+/** Photo frame from the Customizer: round or square. */
 function ds_people_frame(): string {
 	$f = get_theme_mod( 'ds_people_frame', 'round' );
-	return in_array( $f, array( 'round', 'arch', 'square' ), true ) ? $f : 'round';
+	return in_array( $f, array( 'round', 'square' ), true ) ? $f : 'round';
 }
 
 /** Label of a featured person: the kicker, else the role, else the name. */
