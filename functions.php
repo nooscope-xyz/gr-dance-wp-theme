@@ -22,6 +22,7 @@ require DS_THEME_DIR . '/inc/content/taxonomies.php';
 require DS_THEME_DIR . '/inc/content/courses.php';
 require DS_THEME_DIR . '/inc/content/publications.php';
 require DS_THEME_DIR . '/inc/content/programme.php';
+require DS_THEME_DIR . '/inc/content/shows.php';
 require DS_THEME_DIR . '/inc/content/queries.php';
 require DS_THEME_DIR . '/inc/content/booking.php';
 require DS_THEME_DIR . '/inc/content/polylang.php';

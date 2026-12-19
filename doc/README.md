@@ -11,5 +11,6 @@ How the Dora Stratou theme looks from the WordPress dashboard: what each content
 7. [Lessons and the timetable](lessons.md): regular lessons, weekly schedule, moving a class
 8. [Page building blocks](patterns.md): patterns for writing pages
 9. [Search and sharing](seo.md): SEO, link previews, sitemap, trying an SEO plugin
+10. [Summer shows and opening hours](shows.md): show nights, programme runs, one-night changes, hours
 
 Developer setup is in the repository [README](../README.md).

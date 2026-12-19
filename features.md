@@ -56,6 +56,9 @@ See [roadmap.md](roadmap.md) for order and phases.
 - Shared taxonomies on Lessons and Programme: Location (Filopappou Hill, Plaka, Online) and Audience (adults, children, teens, schools, agencies, researchers); programme filters `?location=` and `?audience=`; timetable shows a lesson's location when it isn't Filopappou.
 - `ds_publication` catalogue (books, CDs, DVDs, journals, research): cover grid with type tabs, detail page, schema.org Book / MusicAlbum / Movie / Periodical. Guide: doc/content-types.md.
 
+### Summer shows and opening hours (v0.11.0)
+- Show nights per weekday (Customizer → Summer shows), programme runs as Performance entries with start/end dates, gaps shown as "Programme to be announced", one-night changes or cancellations (Programme entry with "Applies to the show night"). `[ds_shows]` / pattern: season, nights, prices, tonight or next show, changes notice, programme table; print-friendly. Opening hours for theatre and offices per season (Customizer → Opening hours), in the footer and `[ds_opening_hours]`. `GET /wp-json/ds/v1/shows`. Guide: doc/shows.md.
+
 ### Booking
 - Placeholder only: every Book/Register button goes through `ds_core_booking_url()`; `/wp-json/ds/v1/booking/<id>` answers 501 until a ticketing integration replaces it.
 

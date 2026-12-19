@@ -383,7 +383,10 @@ function ds_timetable_data( string $date = '' ): array {
 	);
 }
 
-/** Timetable HTML: a table (desktop) and a list per day (mobile). */
+/**
+ * Timetable HTML: a table and a list per day. CSS shows the table only when
+ * its box is wide enough for all day columns (container query), else the list.
+ */
 function ds_timetable_html( array $atts = array() ): string {
 	$data = ds_timetable_data( (string) ( $atts['date'] ?? '' ) );
 	if ( ! $data['rows'] ) {
@@ -419,7 +422,11 @@ function ds_timetable_html( array $atts = array() ): string {
 						<?php if ( 'on_request' === $r['avail'] ) : ?><span class="timetable__note"><?php esc_html_e( 'On request', 'dora-stratou' ); ?></span><?php endif; ?>
 					</th>
 					<?php foreach ( $data['days'] as $d ) : ?>
-						<td><?php echo isset( $r['cells'][ $d ] ) ? implode( '<br>', array_map( 'esc_html', $r['cells'][ $d ] ) ) : ''; ?></td>
+						<td>
+							<?php foreach ( $r['cells'][ $d ] ?? array() as $time ) : ?>
+								<span class="timetable__slot"><?php echo esc_html( $time ); ?></span>
+							<?php endforeach; ?>
+						</td>
 					<?php endforeach; ?>
 				</tr>
 				<?php endforeach; ?>
@@ -445,7 +452,7 @@ function ds_timetable_html( array $atts = array() ): string {
 					<h3 class="timetable__dayname"><?php echo esc_html( $long[ $d ] ); ?></h3>
 					<ul>
 						<?php foreach ( $items as $it ) : ?>
-						<li><span class="timetable__time"><?php echo esc_html( $it[0] ); ?></span> <span class="timetable__name"><?php echo esc_html( $it[1]['title'] ); ?></span><?php echo '' !== $it[1]['level'] ? ' <span class="timetable__level">' . esc_html( $it[1]['level'] ) . '</span>' : ''; ?><?php echo '' !== $it[1]['place'] ? ' <span class="timetable__place">' . esc_html( $it[1]['place'] ) . '</span>' : ''; ?></li>
+						<li><span class="timetable__time"><?php echo esc_html( $it[0] ); ?></span> <span class="timetable__what"><span class="timetable__name"><?php echo esc_html( $it[1]['title'] ); ?></span><?php echo '' !== $it[1]['level'] ? ' <span class="timetable__level">' . esc_html( $it[1]['level'] ) . '</span>' : ''; ?><?php echo '' !== $it[1]['place'] ? ' <span class="timetable__place">' . esc_html( $it[1]['place'] ) . '</span>' : ''; ?></span></li>
 						<?php endforeach; ?>
 					</ul>
 				</section>

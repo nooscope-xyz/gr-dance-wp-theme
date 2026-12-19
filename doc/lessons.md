@@ -26,4 +26,6 @@ The weekly schedule stays the same all year, so you only edit it when something 
 
 ## Showing the timetable
 
-Put the shortcode `[ds_timetable]` on the School page, inside a Shortcode block. Desktop shows a table with one row per lesson and one column per weekday (Saturday and Sunday appear only when a class meets then). Mobile shows a list per day. The timetable PDF and the school rules stay as attachments on the page.
+Put the shortcode `[ds_timetable]` on the School page, inside a Shortcode block. Wide screens show a table with one row per lesson and one column per weekday (Saturday and Sunday appear only when a class meets then); the table may run wider than the text, up to the page width. Phones, tablets and phones held sideways show a list per day instead (two columns of days on tablets), so the page never scrolls sideways.
+
+The School page imported from the old site still holds the old timetable as a plain **Table** block. Delete that block and use `[ds_timetable]` (or the *Timetable* pattern): the plain table only scrolls sideways on phones, with the class names pinned on the left, and it does not follow lesson changes or cancellations. The timetable PDF and the school rules stay as attachments on the page.
