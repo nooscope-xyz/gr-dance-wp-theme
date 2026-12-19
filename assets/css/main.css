@@ -53,6 +53,8 @@
 	--serif: "Noto Serif Display", "Noto Serif", Georgia, serif;
 	--sans: Commissioner, "Noto Sans", system-ui, sans-serif;
 	--wrap: 1320px;
+	/* Width a block may take beyond the text column: the page's content width. */
+	--breakout: min(calc(100vw - 2 * var(--pad)), calc(var(--wrap) - 2 * var(--pad)));
 	--pad: 20px;
 	--sec: 64px;
 	--bar-h: 80px;
@@ -306,6 +308,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 .event__date { width: 72px; display: flex; flex-direction: column; }
 .event__day { font-family: var(--serif); font-size: 36px; line-height: 38px; font-weight: 300; }
 .event__mon { color: var(--muted); }
+.event__until { margin-top: 2px; font-size: 13px; line-height: 18px; color: var(--muted); white-space: nowrap; }
+/* Phones: date stays in a narrow left column instead of wrapping above the title. */
+@media (max-width: 599px) {
+	.event { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px 16px; align-items: start; }
+	.event__date { width: auto; }
+	.event__day { font-size: 30px; line-height: 32px; }
+	.event > .lnk { grid-column: 2; justify-self: start; }
+}
 .event__body { flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px; }
 .event__kind { color: var(--acc); }
 .event__title { font-family: var(--serif); font-size: 22px; line-height: 28px; font-weight: 400; }
@@ -595,33 +605,73 @@ ul { margin: 0; padding: 0; list-style: none; }
 	.people-grid--sm { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 48px 32px; }
 }
 
-/* Timetable ([ds_timetable]): a table from 800px, a list per day below. */
-.timetable { margin-block: 32px; }
-.timetable__grid { display: none; width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; font-variant-numeric: tabular-nums; }
-.timetable__grid caption { text-align: left; font-family: var(--serif); font-size: 22px; line-height: 30px; padding-bottom: 16px; }
-.timetable__grid th, .timetable__grid td { padding: 12px 10px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
-.timetable__grid thead th { border-top: 0; color: var(--muted); font-weight: 500; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+/* Timetable ([ds_timetable]).
+   The box may run wider than the 68ch text column, up to the page width.
+   It is a container: the class × day table shows only when the box is wide
+   enough for every day column; narrower boxes (phones, tablets, landscape
+   phones) get one list per day. */
+.timetable { margin-block: 40px; container: timetable / inline-size; font-variant-numeric: tabular-nums; }
+.prose .timetable { width: var(--breakout); max-width: none; }
+.timetable__grid { display: none; width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; table-layout: fixed; }
+.timetable__grid caption, .timetable__caption { text-align: left; font-family: var(--serif); font-size: 24px; line-height: 32px; margin: 0; padding-bottom: 16px; }
+.timetable__grid th, .timetable__grid td { padding: 10px 6px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.timetable__grid thead th { border-top: 0; padding-bottom: 8px; color: var(--muted); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: .1em; text-transform: uppercase; }
+.timetable__grid thead th:first-child { width: 24%; }
 .timetable__grid thead abbr { text-decoration: none; }
-.timetable__grid tbody th { font-weight: 600; min-width: 200px; }
+.timetable__grid tbody th { font-weight: 600; padding: 14px 16px 10px 0; }
 .timetable__grid tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
-.timetable__grid td { color: var(--fg); white-space: nowrap; }
+.timetable__grid td { color: var(--fg); }
+.timetable__slot { display: block; padding: 4px 6px; background: var(--tile-d); font-size: 14px; line-height: 20px; white-space: nowrap; }
+.timetable__slot + .timetable__slot { margin-top: 4px; }
 .timetable__name { display: inline; }
-.timetable__level { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--muted); }
-.timetable__note { display: block; font-weight: 400; font-size: 13px; color: var(--warn); }
-.timetable__caption { font-family: var(--serif); font-size: 22px; line-height: 30px; margin: 0 0 8px; }
-.timetable__day { border-top: 1px solid var(--line); padding: 16px 0; }
-h3.timetable__dayname, .prose h3.timetable__dayname { font-weight: 500; line-height: 20px; font-family: var(--sans); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.timetable__level { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--line2); border-radius: 999px; font-size: 12px; line-height: 18px; font-weight: 500; color: var(--muted); vertical-align: 1px; }
+.timetable__place { display: inline-block; margin-left: 6px; font-size: 12px; font-weight: 500; color: var(--season-winter); }
+.timetable__note { display: block; font-weight: 400; font-size: 13px; line-height: 18px; color: var(--warn); }
+
+/* List per day */
+.timetable__days { display: grid; gap: 0 40px; }
+.timetable__caption { grid-column: 1 / -1; }
+.timetable__day { border-top: 1px solid var(--line2); padding: 14px 0 18px; break-inside: avoid; }
+h3.timetable__dayname, .prose h3.timetable__dayname { font-family: var(--sans); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: .1em; text-transform: uppercase; color: var(--fg); margin: 0 0 6px; }
 .timetable__day ul, .timetable__notes, .prose .timetable__day ul, .prose ul.timetable__notes { list-style: none; margin: 0; padding: 0; }
 .prose .timetable li { margin: 0; padding-left: 0; }
 .prose .timetable li::before { content: none; }
-.timetable__day li { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 4px 0; }
-.timetable__time { min-width: 104px; font-variant-numeric: tabular-nums; color: var(--muted); }
-.timetable__notes, .prose ul.timetable__notes { border-top: 1px solid var(--line); padding-top: 16px; font-size: 14px; color: var(--warn); }
-@media (min-width: 800px) {
+.timetable__day li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 0 12px; padding: 7px 0; border-top: 1px dotted var(--line); font-size: 16px; line-height: 22px; }
+.timetable__day li:first-child { border-top: 0; }
+.timetable__time { color: var(--muted); white-space: nowrap; }
+.timetable__what { min-width: 0; }
+.timetable__notes, .prose ul.timetable__notes { grid-column: 1 / -1; border-top: 1px solid var(--line2); padding-top: 14px; font-size: 14px; line-height: 20px; color: var(--warn); }
+.timetable__notes li + li { margin-top: 4px; }
+
+@container timetable (min-width: 600px) {
+	.timetable__days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container timetable (min-width: 880px) {
 	.timetable__grid { display: table; }
 	.timetable__days { display: none; }
 }
-@media print { .timetable__grid { display: table; } .timetable__days { display: none; } }
+@supports not (container-type: inline-size) {
+	@media (min-width: 1000px) { .timetable__grid { display: table; } .timetable__days { display: none; } }
+}
+@media print { .timetable__grid { display: table; } .timetable__days { display: none; } .timetable__slot { background: none; padding: 0; } }
+
+/* Tables typed in the editor (Table block, imported pages). Wide tables
+   (5+ columns) may use the page width and scroll sideways on small screens
+   with the first column pinned, instead of pushing the whole page wider. */
+.prose .wp-block-table { margin-block: 2em; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.prose .wp-block-table:has(tr > :nth-child(5)) {
+	width: var(--breakout); max-width: none;
+	/* Edge shadow while more columns are hidden to the right. */
+	background: linear-gradient(to left, var(--bg) 40%, transparent) right / 48px 100% no-repeat local, linear-gradient(to left, var(--line2), transparent) right / 12px 100% no-repeat scroll;
+}
+.prose .wp-block-table table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; font-variant-numeric: tabular-nums; }
+.prose .wp-block-table th, .prose .wp-block-table td { padding: 10px 12px; border: 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.prose .wp-block-table thead th, .prose .wp-block-table thead td { border-top: 0; color: var(--muted); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.prose .wp-block-table tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
+.prose .wp-block-table:has(tr > :nth-child(5)) td { white-space: nowrap; }
+.prose .wp-block-table:has(tr > :nth-child(5)) td:has(a) { white-space: normal; min-width: 10em; }
+.prose .wp-block-table:has(tr > :nth-child(5)) tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--bg); white-space: normal; min-width: 9em; font-weight: 600; box-shadow: 1px 0 0 var(--line); }
+.prose .wp-block-table figcaption { position: sticky; left: 0; }
 .entry-sessions { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 .entry-sessions li { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
 
@@ -658,8 +708,6 @@ h3.timetable__dayname, .prose h3.timetable__dayname { font-weight: 500; line-hei
 .prose .ds-subnav a { text-decoration: none; font-size: 14px; letter-spacing: .04em; }
 .prose .ds-card > * + *, .prose .ds-section > * + * { margin-top: 12px; }
 .prose .ds-card > .wp-block-buttons { margin-top: 20px; }
-.timetable__place { display: inline-block; margin-left: 6px; font-size: 12px; font-weight: 500; color: var(--season-winter); }
-
 /* Publications catalogue */
 .pubs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
 @media (min-width: 700px) { .pubs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -689,10 +737,14 @@ h3.timetable__dayname, .prose h3.timetable__dayname { font-weight: 500; line-hei
 .shows__facts > div { display: flex; flex-direction: column; gap: 2px; }
 .shows__night { font-weight: 600; }
 .shows__next { background: var(--bg); padding: 16px; }
-.shows__next .lbl { color: var(--season-summer); }
+.shows__next { border-left: 3px solid var(--season-summer); }
+.shows__next .lbl { color: var(--muted); }
 .shows__next--off .lbl, .shows__off { color: var(--warn); font-weight: 600; }
 .shows__changes { border-left: 0; background: var(--tile-c); padding: 14px 16px; font-size: 15px; line-height: 22px; }
-.shows__changes ul, .prose .shows__changes ul { list-style: none; margin: 4px 0 0; padding: 0; }
+.shows__changes ul, .prose .shows__changes ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.shows__changes li, .prose .shows__changes li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 0 12px; margin: 0; padding: 2px 0; }
+.prose .shows__changes li::before { content: none; }
+.shows__cdate { white-space: nowrap; }
 .shows__table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 24px; }
 .shows__table caption { text-align: left; font-family: var(--serif); font-size: 22px; line-height: 30px; padding-bottom: 12px; }
 .shows__table th, .shows__table td { text-align: left; vertical-align: top; padding: 14px 12px; border-top: 1px solid var(--line); }
@@ -703,7 +755,7 @@ h3.timetable__dayname, .prose h3.timetable__dayname { font-weight: 500; line-hei
 .shows__row--past td { color: var(--muted); }
 .shows__row--now td { background: var(--tile-b); font-weight: 600; }
 .shows__row--tba .shows__title { color: var(--muted); }
-.shows__now { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--season-summer); }
+.shows__now { display: inline-block; padding: 1px 8px; background: var(--season-summer); color: #1f1a14; font-size: 11px; line-height: 18px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .shows__note { display: block; font-weight: 400; font-size: 14px; color: var(--warn); }
 .shows__title a { color: inherit; }
 @media (max-width: 640px) {

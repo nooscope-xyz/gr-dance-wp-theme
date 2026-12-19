@@ -365,10 +365,15 @@ function ds_shows_html( $atts = array() ): string {
 				<ul>
 					<?php foreach ( $changes as $c ) : ?>
 						<li>
-							<?php if ( 'cancelled' === $c['status'] ) : ?><span class="shows__off"><?php esc_html_e( 'Cancelled', 'dora-stratou' ); ?></span> · <?php endif; ?>
-							<?php echo esc_html( wp_date( 'D j M', strtotime( $c['date'] ) ) ); ?>
-							<?php echo 'cancelled' !== $c['status'] && '' !== $c['time'] ? ' · ' . esc_html( $c['time'] ) : ''; ?>
-							<?php echo '' !== $c['note'] ? ' · ' . esc_html( $c['note'] ) : ''; ?>
+							<span class="shows__cdate"><?php echo esc_html( wp_date( 'D j M', strtotime( $c['date'] ) ) ); ?></span>
+							<span>
+								<?php if ( 'cancelled' === $c['status'] ) : ?>
+									<span class="shows__off"><?php esc_html_e( 'Cancelled', 'dora-stratou' ); ?></span>
+								<?php elseif ( '' !== $c['time'] ) : ?>
+									<strong><?php echo esc_html( $c['time'] ); ?></strong>
+								<?php endif; ?>
+								<?php echo '' !== $c['note'] ? ' · ' . esc_html( $c['note'] ) : ''; ?>
+							</span>
 						</li>
 					<?php endforeach; ?>
 				</ul>

@@ -19,6 +19,17 @@ $ds_cls    = 'event rv' . ( 'cancelled' === get_post_meta( $ds_id, 'ds_status', 
 	<time class="event__date" datetime="<?php echo esc_attr( $ds_date['datetime'] ); ?>">
 		<span class="event__day"><?php echo esc_html( $ds_date['day'] ); ?></span>
 		<span class="event__mon lbl"><?php echo esc_html( $ds_date['month'] ); ?></span>
+		<?php
+		$ds_end = (string) get_post_meta( $ds_id, 'ds_end', true );
+		if ( $ds_end && $ds_end !== $ds_date['datetime'] ) :
+			?>
+			<span class="event__until">
+				<?php
+				/* translators: %s: last date of a run, e.g. 22 Dec */
+				echo esc_html( sprintf( __( 'until %s', 'dora-stratou' ), wp_date( 'j M', strtotime( $ds_end . ' 12:00:00' ) ) ) );
+				?>
+			</span>
+		<?php endif; ?>
 	</time>
 	<div class="event__body">
 		<?php if ( $ds_kind ) : ?>
